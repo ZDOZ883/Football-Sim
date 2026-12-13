@@ -164,6 +164,43 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .mini{border-radius:10px;overflow:hidden;margin:4px 0 10px}.mini svg{display:block;width:100%;height:auto}
 .try{margin-top:12px;background:var(--turf);color:#fff;border-color:var(--turf)}
 </style>
+<style>
+.vplayer{max-width:660px}
+.vplayer .field{border-radius:14px 14px 0 0}
+.vcap{background:#0f3a21;color:#fff;padding:14px 16px 6px;min-height:120px}
+.vstep{display:inline-block;font:700 12px Barlow,sans-serif;background:var(--acc);color:#1a0a00;border-radius:5px;padding:2px 8px;margin-bottom:6px}
+.vcap p{margin:0;font-size:16px;line-height:1.5}
+.vctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0f3a21;padding:8px 16px 14px;border-radius:0 0 14px 14px}
+.vctl button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.vctl .go{background:var(--acc);color:#1a0a00;border:0;min-width:110px}
+.vctl #vprog{color:#cfe3d5;font-size:14px;margin-left:auto}
+.vgrp h3{font-size:22px;margin:18px 0 10px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.vid{background:var(--card);border-radius:14px;overflow:hidden}
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#14492a center/cover no-repeat;border:0;border-radius:0;padding:0;cursor:pointer}
+.vthumb::after{content:"▶";position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:24px;display:grid;place-items:center;padding-left:4px}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vid div{padding:12px 14px}.vid b{display:block;font-size:16px;line-height:1.3}.vid span{display:block;color:var(--mute);font-size:14px;margin:4px 0 6px}
+.vid a{font-weight:600;font-size:14px;color:var(--turf)}
+:root[data-theme=dark] .vid a{color:#7de3a1}
+@media (prefers-color-scheme:dark){.vid a{color:#7de3a1}}
+</style>
+<section class="view" id="videos"><div class="wrap">
+<h2>Videos</h2>
+<p class="lede">Watch a play broken down step by step, or coaching clips from real coaches.</p>
+<div class="tabs" id="vtabs"></div>
+<div class="tp" data-t="Play breakdowns">
+<div class="tabs sub" id="vsys"></div>
+<div class="tabs sub" id="vplays"></div>
+<div class="vplayer">
+<svg class="field" id="vfield" viewBox="0 0 360 300" role="img" aria-label="Animated play breakdown"></svg>
+<div class="vcap" aria-live="polite"><span class="vstep" id="vstep">Ready</span><p id="vtext">Pick a play and press Play. Each breakdown walks through every look the simulator has for that play.</p></div>
+<div class="vctl"><button class="go" id="vplay">▶ Play</button><button id="vrestart">Restart</button><button id="vvoice">Voice: on</button><span id="vprog"></span></div>
+</div>
+</div>
+<div class="tp" data-t="Coaching videos"><p class="lede">Free clips from coaches and the NFL. Tap to play; if one won't play here, use the YouTube link.</p><div class="tabs sub" id="cvtabs"></div><div id="cvids"></div></div>
+</div></section>
+
 <section class="view" id="formations"><div class="wrap">
 <h2>Her role in each formation</h2>
 <p class="lede">Pick a formation to see where she lines up and what it asks of her.</p>
@@ -957,10 +994,109 @@ tabs($('#frtabs'),document.querySelectorAll('#fronts .tp2'));
 tabs($('#futabs'),document.querySelectorAll('#fund .tp'));
 tabs($('#htabs'),document.querySelectorAll('#her-game .tp'));
 
+/* ---------- Videos ---------- */
+const CV=[
+['Ball security & footwork',[
+['NwriG8DTzlo','RB drills with Saquon Barkley: agility and ball security','NFL · Nike 11-Online training series'],
+['g9V6Rf6xPNg','RB drills with Christian McCaffrey: quickness and footwork','NFL · ladders, cutting, three-step cadence'],
+['cltrPy14Rh0','Ball security drill for running backs','USA Football · protecting the ball through changes of direction'],
+['aahMl70b0F0','Jump-cut drills','Brad Salem, Michigan State running backs coach']]],
+['Vision & reads',[
+['2XEZ6pDfJmQ','Running back vision drills','Coach Jack Farr · zone, gap and open-field reads'],
+['MtyKpA6JEDQ','Second-level read drill','USA Football and Northwestern · eyes up for the second cut'],
+['jS3U_fGpkGg','Football 101: Inside zone','How the play is blocked and where the back reads'],
+['RL8kn63AnuE','Football 101: Outside zone','The stretch play and its reads'],
+['IzOMy6wql3E','Coaching the mesh point for inside zone read','QB and RB footwork at the handoff']]],
+['Pass protection',[
+['wvkil64vaNo','RB pass protection technique and drill','Dante Warren, University of South Dakota'],
+['G7OWQj795tw','Teaching running backs pass protection','Coach AJ Steward']]],
+['Catching',[
+['FTKIPtf_ZX0','Running back pass-catching drills','Ohio State · swing passes and wheel routes'],
+['9YHgNKFPYVg','RB route running against linebackers','How backs win on routes from the backfield']]],
+['Women\'s football',[
+['ugGnQ9l_z5I','2023 WNFC season highlights','Women\'s National Football Conference'],
+['FknFyeqBrQY','Inside the first women\'s pro football combine','WNFC combine, Miami']]]];
+$('#cvids').innerHTML=CV.map(([g,l])=>`<div class="vgrp tp2" data-t="${g}"><div class="vids">${l.map(([id,t,s])=>`<div class="vid"><button class="vthumb" data-v="${id}" aria-label="Play: ${t}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"></button><div><b>${t}</b><span>${s}</span><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube ›</a></div></div>`).join('')}</div></div>`).join('');
+$('#cvids').addEventListener('click',e=>{const b=e.target.closest('.vthumb');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f)});
+
+const VS=$('#vfield');
+const vmk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||VS).appendChild(e);return e};
+const V={sys:'pi',i:0,tok:0,paused:false,running:false,voice:store.get('rbVoice',true),pos:{},els:{}};
+const hasTTS='speechSynthesis' in window;
+function vdraw(P,f){
+ VS.innerHTML='';V.pos={};V.els={};
+ vmk('rect',{x:0,y:0,width:360,height:300,fill:'#22703f'});
+ if(SYS[V.sys].gl){vmk('rect',{x:0,y:0,width:360,height:184,fill:'#1a5a33'});vmk('line',{x1:0,y1:184,x2:360,y2:184,stroke:'#fff','stroke-width':3})}
+ for(let y=20;y<300;y+=40)vmk('line',{x1:0,y1:y,x2:360,y2:y,stroke:'#fff','stroke-opacity':.22,'stroke-width':1.5});
+ vmk('line',{x1:0,y1:200,x2:360,y2:200,stroke:'#9fd0ff','stroke-width':2,'stroke-dasharray':'6 5','stroke-opacity':.8});
+ V.bl=vmk('g',{});V.tr=vmk('g',{});
+ for(const id of new Set(Object.keys(BASE).concat(Object.keys(P.form)))){
+  V.pos[id]=[...(OFF.includes(id)?(P.form[id]||BASE[id]):dpos(f,id))];
+  const g=vmk('g',{});
+  if(OFF.includes(id))vmk('circle',{r:id==='RB'?9:7.5,fill:id==='RB'?'#ff6a13':'#22703f',stroke:'#fff','stroke-width':2.2},g);
+  else{if(id===P.key)vmk('circle',{r:12,fill:'none',stroke:'#ff9a5c','stroke-width':2,'stroke-dasharray':'3 3'},g);const t=vmk('text',{'text-anchor':'middle',y:5,fill:'#fff','font-family':'Barlow Condensed,sans-serif','font-weight':700,'font-size':15},g);t.textContent=DL[id]}
+  V.els[id]=g;
+ }
+ vplace();
+}
+function vplace(){for(const id in V.els)V.els[id].setAttribute('transform',`translate(${V.pos[id][0].toFixed(1)},${V.pos[id][1].toFixed(1)})`)}
+function vwait(ms){const tok=V.tok;return new Promise(res=>{let left=ms,last=performance.now();const tick=now=>{if(tok!==V.tok)return res(false);if(!V.paused)left-=now-last;last=now;left<=0?res(true):requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+function vtween(moves,dur){const tok=V.tok;return new Promise(res=>{
+ const paths={};for(const id in moves){if(!V.pos[id])continue;const pts=[[...V.pos[id]],...moves[id]];let L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));paths[id]={pts,L}}
+ let el=0,last=performance.now();
+ const step=now=>{if(tok!==V.tok)return res(false);if(!V.paused)el+=now-last;last=now;const t=RM?1:Math.min(1,el/dur),e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
+  for(const id in paths){const {pts,L}=paths[id],tot=L[L.length-1];if(!tot)continue;const d=e*tot;let i=1;while(i<L.length-1&&L[i]<d)i++;const f=(d-L[i-1])/((L[i]-L[i-1])||1);V.pos[id]=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]}
+  vplace();t<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
+function vsay(step,text){
+ $('#vstep').textContent=step;$('#vtext').textContent=text;
+ const base=Math.max(2400,text.length*60);
+ if(!(V.voice&&hasTTS))return vwait(base);
+ const tok=V.tok;
+ return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res(tok===V.tok)}};
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\$/g,'strong safety'));u.rate=1.03;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){}
+  vwait(base*1.6+3000).then(fin);
+ }).then(ok=>ok&&vwait(400));
+}
+function vstop(){V.tok++;V.running=false;V.paused=false;try{hasTTS&&speechSynthesis.cancel()}catch(e){}$('#vplay').textContent='▶ Play'}
+async function vrun(){
+ vstop();const tok=V.tok;V.running=true;$('#vplay').textContent='❚❚ Pause';
+ const P=resolve(V.sys,V.i),f0=SYS[V.sys].front||'43';
+ const idx=P.sc.map((s,i)=>i),list=idx.filter(i=>!P.sc[i].fr||P.sc[i].fr===f0).concat(idx.filter(i=>P.sc[i].fr&&P.sc[i].fr!==f0));
+ for(let n=0;n<list.length;n++){
+  if(tok!==V.tok)return;
+  const sc=P.sc[list[n]],f=sc.fr||f0,ok=sc.opts.find(o=>o.ok);
+  vdraw(P,f);$('#vprog').textContent=`Look ${n+1} of ${list.length}`;
+  if(!await vsay('Pre-snap',`${P.name}, against a ${FR[f].n} front. ${P.read} ${P.role}`))return;
+  const flow={};if(!sc.fr)for(const d of DIDS)if(FR[f].p[d])flow[d]=[BASE[d]];
+  const r=await Promise.all([vtween({...flow,...P.base,...sc.m},2000),vsay('The snap','Ball is snapped. Eyes on the key.')]);if(!r[0]||tok!==V.tok)return;
+  for(const [a,b] of sc.blocks||[])if(V.pos[a]&&V.pos[b])vmk('line',{x1:V.pos[a][0],y1:V.pos[a][1],x2:V.pos[b][0],y2:V.pos[b][1],stroke:'#fff','stroke-width':3,'stroke-opacity':.5,'stroke-linecap':'round'},V.bl);
+  if(!await vsay('The read',`The right read: ${ok.t}.`))return;
+  vmk('polyline',{points:[[...V.pos.RB],...ok.p].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ff9a5c','stroke-width':2.5,'stroke-dasharray':'5 4'},V.tr);
+  const r2=await Promise.all([vtween({RB:ok.p,...(ok.d||{})},1800),vsay('Why',sc.ex)]);if(!r2[0]||tok!==V.tok)return;
+  if(!await vwait(700))return;
+ }
+ V.running=false;$('#vplay').textContent='▶ Play';$('#vstep').textContent='Done';$('#vtext').textContent='That\'s every look for this play. Pick another play, or press Play to watch it again.';
+}
+function vchips(){
+ $('#vsys').innerHTML=Object.entries(SYS).map(([k,s])=>`<button data-s="${k}" aria-pressed="${k===V.sys}">${s.name}</button>`).join('');
+ $('#vplays').innerHTML=SYS[V.sys].plays.map((v,i)=>`<button data-i="${i}" aria-pressed="${i===V.i}">${v.name||PLAYS[v.k].name}</button>`).join('');
+}
+function vload(){vstop();vchips();const P=resolve(V.sys,V.i);vdraw(P,SYS[V.sys].front||'43');$('#vstep').textContent='Ready';$('#vtext').textContent=`${P.name}. Press Play to watch every look for this play, narrated step by step.`;$('#vprog').textContent=`${P.sc.length} looks`}
+$('#vsys').onclick=e=>{const b=e.target.closest('button');if(!b)return;V.sys=b.dataset.s;V.i=0;vload()};
+$('#vplays').onclick=e=>{const b=e.target.closest('button');if(!b)return;V.i=+b.dataset.i;vload()};
+$('#vplay').onclick=()=>{if(!V.running)return vrun();V.paused=!V.paused;$('#vplay').textContent=V.paused?'▶ Resume':'❚❚ Pause';try{if(hasTTS)V.paused?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}};
+$('#vrestart').onclick=vrun;
+const vv=()=>{$('#vvoice').textContent=hasTTS?`Voice: ${V.voice?'on':'off'}`:'Captions only';$('#vvoice').disabled=!hasTTS};
+$('#vvoice').onclick=()=>{V.voice=!V.voice;store.set('rbVoice',V.voice);vv();if(!V.voice)try{speechSynthesis.cancel()}catch(e){}};
+vv();vload();
+tabs($('#vtabs'),document.querySelectorAll('#videos > .wrap > .tp'));
+tabs($('#cvtabs'),document.querySelectorAll('#cvids .tp2'));
+
 /* ---------- Home + router ---------- */
 const VIEWS=[
 ['simulator','Simulator','Practice','Snap the ball, watch the defense, make the read.',()=>`${Object.keys(SYS).length} formations · ${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} plays · 6 fronts`,'#ff6a13'],
 ['quiz','Quiz','Practice','Terms, rules and reads she\'ll hear in the huddle.',()=>`${Q.length} questions`,'#ff6a13'],
+['videos','Videos','Learn','Plays broken down step by step, plus coaching clips.',()=>`${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} breakdowns · ${CV.reduce((a,g)=>a+g[1].length,0)} coaching videos`,'#1b5e34'],
 ['formations','Formations','Learn','Where she lines up and what each system asks of her.',()=>`${FM.length} formations`,'#1b5e34'],
 ['defenses','Defenses','Learn','Fronts, run fits, coverages and pressures from her side of the ball.',()=>`${DF.length} fronts · coverages · pressures`,'#1b5e34'],
 ['reads','Gaps & reads','Learn','Gap names, aiming points and the read for every play.',()=>'Cheat sheet','#1b5e34'],
@@ -982,6 +1118,7 @@ function route(){
  $('#homebtn').hidden=id==='home';$('#menubtn').hidden=id==='home';
  $('#bartitle').textContent=id==='home'?'Running back playbook':VIEWS.find(v=>v[0]===id)[1];
  if(id==='home')home();
+ if(id!=='videos'&&typeof vstop==='function'&&V.running)vstop();
  window.scrollTo(0,0);
 }
 function menu(open){$('#menu').hidden=!open;$('#menubtn').setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(open){const h=location.hash.slice(1);$('#mlist').innerHTML=`<a href="#home" class="${h===''||h==='home'?'cur':''}">Home</a>`+['Practice','Learn','Train','For a tough day'].map(G=>`<h4>${G}</h4>`+VIEWS.filter(v=>v[2]===G).map(v=>`<a href="#${v[0]}" class="${v[0]===h?'cur':''}">${v[1]}</a>`).join('')).join('')}}
