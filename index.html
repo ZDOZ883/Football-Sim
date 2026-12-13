@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Running back playbook</title>
-<meta name="claude:search" content="An interactive training tool for a football player learning the running back position. It has a play simulator with Power I, West Coast and shotgun formations, where you snap the ball, watch the defense move and choose the right cut, route break or blitz pickup against several defensive fronts, plus formation and defense guides, plus fundamentals, a gap chart, a filterable drill library, a six-week plan with checkboxes and a quiz. It looks like a coach's playbook and practice binder.">
+<meta name="claude:search" content="An interactive training app for a football player learning the running back position. A home screen of tiles opens each section: a play simulator on a green field across Power I, West Coast, shotgun and goal-line formations and several defensive fronts, formation and defense guides, reads, fundamentals, drills, a six-week plan, a quiz, coach notes and an encouragement page. It looks like a coach's playbook turned into a phone app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .hero{background:var(--turf);color:#fff;padding:22px 0 30px}
 .hero h1{font-size:clamp(36px,7vw,52px)}
 .hero p{margin:0 0 16px;color:#d4e8da;max-width:60ch}
-nav{position:sticky;top:0;z-index:5;background:var(--turf2);}
+nav[hidden]{display:none}
+.bar{position:sticky;top:0;z-index:6;background:var(--turf2);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.homebtn{color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.12);flex:none}
+.homebtn:hover{background:rgba(255,255,255,.2)}
+#bartitle{font:700 21px "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{display:none;border-top:0}.view.on{display:block}#home{padding:0}.bar[hidden]{display:none}
+.hero h2{font-size:clamp(34px,6vw,46px);margin-bottom:6px}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding-top:26px;margin-top:30px;border-top:1px solid var(--line)}
+.nextnav a{font-weight:700;text-decoration:none;color:var(--turf);padding:10px 0}
+.hero .nextnav{border-color:rgba(255,255,255,.2)}.hero .nextnav a{color:#fff}
+@media (prefers-color-scheme:dark){.nextnav a{color:#7de3a1}}
+:root[data-theme=dark] .nextnav a{color:#7de3a1}:root[data-theme=light] .nextnav a{color:var(--turf)}
 nav .scroll{display:flex;gap:4px;padding:6px 12px;max-width:1240px;margin:0 auto;white-space:nowrap}
 nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;flex:none}
 nav a:hover{background:rgba(255,255,255,.12)}
@@ -77,9 +89,42 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .ar small{color:#cfe3d5}.accbox p{font-size:14px;color:#cfe3d5}
 .legend{font-size:14px;color:#cfe3d5;margin:4px 0 10px}
 </style>
-<header class="hero">
-<div class="wrap">
+<header class="bar"><div class="wrap"><a href="#home" id="homebtn" class="homebtn">‹ Home</a><span id="bartitle">Running back playbook</span></div></header>
+
+<style>
+.homehero{background:var(--turf);color:#fff;padding:34px 0 30px}
+.homehero h1{font-size:clamp(40px,8vw,58px);margin-bottom:8px}
+.homehero p{color:#d4e8da;margin:0 0 20px;max-width:56ch;font-size:17px}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px}
+.hstats div{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
+.hstats b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
+.hstats span{font-size:14px;color:#cfe3d5}
+.grp{margin-top:30px}
+.grp>h3{font-size:15px;font-family:Barlow,sans-serif;font-weight:700;color:var(--mute);margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:16px;padding:18px;border-left:6px solid var(--c,var(--turf));transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile b{display:block;font:700 25px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.tile span{color:var(--mute);font-size:15px;display:block}
+.tile small{display:block;margin-top:10px;font-weight:600;color:var(--c,var(--turf));font-size:13px}
+.tile.big{grid-column:1/-1;background:var(--turf);color:#fff;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.tile.big span{color:#d4e8da}.tile.big small{color:#ffb07a}
+.tile.big .art{border-radius:12px;overflow:hidden;justify-self:end;width:100%;max-width:440px}.tile.big .art svg{display:block;width:100%;height:auto}
+.tile.big .go{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px}
+@media(max-width:600px){.tile.big{grid-template-columns:minmax(0,1fr)}.tile.big .art{order:-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;border-left-width:5px}.tile b{font-size:21px}.tile span{font-size:14px}.tile small{margin-top:8px}}
+</style>
+<section class="view" id="home">
+<div class="homehero"><div class="wrap">
 <h1>Running back playbook</h1>
+<p>From defense to the backfield: the reads, routes and protections of the position, and the training behind them.</p>
+<div class="hstats" id="hstats"></div>
+</div></div>
+<div class="wrap" id="hgroups" style="padding-bottom:40px"></div>
+</section>
+
+<section class="view hero" id="simulator">
+<div class="wrap">
+<h2>Simulator</h2>
 <p>Pick a formation and a play, snap it, watch the defense, make the read.</p>
 <div class="sim" id="sim">
 <div class="pick">
@@ -105,14 +150,14 @@ nav a:hover{background:rgba(255,255,255,.12)}
 </div>
 </div>
 </div>
-</header>
-<nav aria-label="Sections"><div class="scroll"><a href="#sim">Simulator</a><a href="#forms-sec">Formations</a><a href="#edge">Your edge</a><a href="#basics">Fundamentals</a><a href="#gaps">Gaps &amp; reads</a><a href="#defense">Defenses</a><a href="#drills">Drills</a><a href="#plan">6-week plan</a><a href="#quiz">Quiz</a><a href="#coach">For the coach</a></div></nav>
+</section>
+<nav hidden aria-label="Sections"><div class="scroll"><a href="#sim">Simulator</a><a href="#forms-sec">Formations</a><a href="#edge">Your edge</a><a href="#basics">Fundamentals</a><a href="#gaps">Gaps &amp; reads</a><a href="#defense">Defenses</a><a href="#drills">Drills</a><a href="#plan">6-week plan</a><a href="#quiz">Quiz</a><a href="#coach">For the coach</a></div></nav>
 
 <style>
 .mini{border-radius:10px;overflow:hidden;margin:4px 0 10px}.mini svg{display:block;width:100%;height:auto}
 .try{margin-top:12px;background:var(--turf);color:#fff;border-color:var(--turf)}
 </style>
-<section id="forms-sec"><div class="wrap">
+<section class="view" id="formations"><div class="wrap">
 <h2>Her role in each formation</h2>
 <p class="lede">Where she lines up, what the offense asks of her, and where her speed fits. Each formation has its own set of plays in the simulator.</p>
 <div class="cards" id="forms"></div>
@@ -125,7 +170,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .box.hi{background:var(--turf);color:#fff}
 .box.hi li::marker{color:#9be3b3}
 </style>
-<section id="edge"><div class="wrap">
+<section class="view" id="her-game"><div class="wrap">
 <h2>Your defensive years are an advantage</h2>
 <p class="lede">Most new backs have to learn what the defense is thinking. You already know. The work is adding the skills a defender never needed.</p>
 <div class="two">
@@ -166,7 +211,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .card .cue{font:700 20px/1.15 "Barlow Condensed",sans-serif;color:var(--acc);margin:0 0 8px}
 .card ul{margin:0;padding-left:18px}.card li{margin:5px 0}
 </style>
-<section id="basics"><div class="wrap">
+<section class="view" id="fundamentals"><div class="wrap">
 <h2>Fundamentals, with the cue to remember</h2>
 <p class="lede">Every rep in the drills comes back to these. Coach one cue at a time.</p>
 <div class="cards" id="fund"></div>
@@ -183,7 +228,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .tbl th{font-family:"Barlow Condensed",sans-serif;font-size:18px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
 </style>
-<section id="gaps"><div class="wrap">
+<section class="view" id="reads"><div class="wrap">
 <h2>Gaps, aiming points and the reads</h2>
 <p class="lede">Gaps are named by letter outward from the center on both sides. Many teams also number holes (often odd left, even right), but numbering varies, so learn your team's system.</p>
 <div class="gapfig"><svg viewBox="0 0 360 120" role="img" aria-label="Offensive line with a tight end on the right; gaps labeled C B A on the left and A B C D on the right">
@@ -207,7 +252,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .card .meta{font-weight:600;margin:0 0 6px}
 .dl{display:grid;gap:10px}.dl div{border-top:1px solid var(--line);padding-top:8px}.dl b{display:block}
 </style>
-<section id="defense"><div class="wrap">
+<section class="view" id="defenses"><div class="wrap">
 <h2>Read the defense</h2>
 <p class="lede">The fronts, fits, coverages and pressures she'll see, from the running back's point of view. Every front below can be selected in the simulator's options (the goal-line front comes with the Goal line formation), and several have reads built for them.</p>
 <h3 class="dsub">Fronts</h3>
@@ -225,7 +270,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .tag.cat{background:var(--turf);color:#fff;border-color:var(--turf)}
 .drill p{margin:6px 0}.drill .pts{color:var(--mute)}
 </style>
-<section id="drills"><div class="wrap">
+<section class="view" id="drills"><div class="wrap">
 <h2>Drill library</h2>
 <p class="lede">Each one lists a setup, reps and what to coach. "Solo" drills she can do alone; "Partner" needs you or a teammate.</p>
 <div class="filt" id="filt" role="group" aria-label="Filter drills"></div>
@@ -242,7 +287,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .sess input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--turf)}
 .sess label{cursor:pointer}.sess small{display:block;color:var(--mute);font-size:14px}
 </style>
-<section id="plan"><div class="wrap">
+<section class="view" id="plan"><div class="wrap">
 <h2>Six weeks from defender to ball carrier</h2>
 <p class="lede">Three sessions a week of 45–60 minutes, on top of team practice. Tick sessions off as she finishes them; your ticks stay on this device.</p>
 <div id="progtxt" style="font-weight:600"></div>
@@ -258,13 +303,26 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .quiz .opts button.right{background:#7de3a1;color:#0b2a16}.quiz .opts button.wrong{background:#ffb4a8;color:#3a0b06}
 .quiz .why{margin:8px 0 14px}
 </style>
-<section id="quiz"><div class="wrap">
+<section class="view" id="quiz"><div class="wrap">
 <h2>Know it cold</h2>
 <p class="lede">Seventeen questions on terms and rules she'll hear in the huddle and the film room.</p>
 <div class="quiz" id="qbox"></div>
 </div></section>
 
-<section id="coach"><div class="wrap">
+<style>
+.lift{background:var(--acc);color:#1a0a00;min-height:calc(100vh - 56px);align-items:center}.lift .nextnav{padding-inline:0}.view.lift.on{display:flex}
+.lift .wrap{padding-block:48px}
+.lift p{font:700 clamp(34px,8vw,60px)/1.1 "Barlow Condensed",sans-serif;margin:0 0 18px;max-width:18ch}
+.lift p.sm{font-size:clamp(26px,5.5vw,40px);opacity:.85}
+.lift .nextnav{border-color:rgba(0,0,0,.2)}.lift .nextnav a{color:#1a0a00}
+</style>
+<section class="view lift" id="pick-me-up"><div class="wrap">
+<p>I'm so proud of you, and I love ya.</p>
+<p class="sm">You can do anything.</p>
+<p class="sm">You are good inside.</p>
+</div></section>
+
+<section class="view" id="coach"><div class="wrap">
 <h2>Notes for you, the coach</h2>
 <div class="two">
 <div class="box"><ul>
@@ -776,7 +834,7 @@ function miniD(f){
  return `<svg viewBox="0 60 360 220" role="img" aria-label="${FR[f].n} front against a single-back formation"><rect x="0" y="60" width="360" height="220" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${oi.map(id=>`<circle cx="${o[id][0]}" cy="${o[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#ff6a13':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}${DIDS.map(id=>{const p=dpos(f,id);return `<text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15">${DL[id]}</text>`}).join('')}</svg>`;
 }
 $('#fronts').innerHTML=DF.map(([k,n,w,m])=>`<div class="card"><h3>${n}</h3><div class="mini">${miniD(k)}</div><p class="meta">${boxN(k)} in the box · ${shell(k)}-high</p><p>${w}</p><p class="cue" style="font-size:17px;margin-top:8px">What it means for her</p><p>${m}</p><button class="try" data-f="${k}">Practice vs. ${n}</button></div>`).join('');
-$('#fronts').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;opt.front=b.dataset.f;store.set('rbOpt',opt);optui();ready();$('#sim').scrollIntoView({behavior:RM?'auto':'smooth'})});
+$('#fronts').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;opt.front=b.dataset.f;store.set('rbOpt',opt);optui();ready();go('simulator')});
 const DC=[
 ['Run fits',[['Gap control','Every gap gets one defender. When someone over-runs his gap there\'s a crease, and that\'s the bend in bang-bend-bounce.'],['Spill vs. squeeze','A spill player wrong-arms blocks to push the ball wide to the alley defender. A squeeze player closes the gap from outside. Spill: bounce. Squeeze: cut up.'],['Scrape exchange','Against zone read, the end crashes inside and a linebacker loops outside for the QB. If she gets the ball against a crashing end, the cutback is often there.'],['Force and alley','The force defender turns runs back inside; the alley player fills between him and the box. On perimeter runs, find both before committing.']]],
 ['Coverages: where she can win',[['Cover 0','Man everywhere, nobody deep, usually a blitz. She\'s blocking, and the ball comes out hot.'],['Cover 1','Man with one deep safety. A linebacker usually has her, so option and wheel routes are her mismatch.'],['Cover 2','Two deep, five underneath zones. Sit in the windows between linebackers; the corner has the flat.'],['Cover 3','Three deep, four underneath. Flats and check-downs open early as linebackers drop to their hook zones.'],['Cover 4 (quarters)','Four deep, and safeties fill fast against the run. Light underneath: quick check-downs and runs at the box.']]],
@@ -795,7 +853,7 @@ function mini(s){
  return `<svg viewBox="0 150 360 140" role="img" aria-label="${SYS[s].name} formation, running back in orange"><rect x="0" y="150" width="360" height="140" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${ids.map(id=>`<circle cx="${f[id][0]}" cy="${f[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#ff6a13':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}<text x="${f.RB[0]<180?f.RB[0]-14:f.RB[0]+14}" text-anchor="${f.RB[0]<180?'end':'start'}" y="${f.RB[1]+5}" fill="#fff" font-family="Barlow Condensed" font-size="14" font-weight="700">her</text></svg>`;
 }
 $('#forms').innerHTML=FM.map(([k,n,a,d,l])=>`<div class="card"><h3>${n}</h3><div class="mini">${mini(k)}</div><p class="cue">${a}</p><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="try" data-s="${k}">Practice ${n} plays</button></div>`).join('');
-$('#forms').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;sys=b.dataset.s;store.set('rbSys',sys);cur=0;chips();ready();$('#sim').scrollIntoView({behavior:RM?'auto':'smooth'})});
+$('#forms').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;sys=b.dataset.s;store.set('rbSys',sys);cur=0;chips();ready();go('simulator')});
 
 /* ---------- Read table ---------- */
 const RT=[['Inside zone','Outside hip of the guard','Playside DT','Bang, bend, bounce. Press the aiming point, one cut.'],['Outside zone','Outside leg of the TE','Edge defender','Hooked edge: press outside. Widened edge: cut up inside. Overflow: bend back.'],['Power','Inside the kick-out, on the puller\'s hip','Kick-out block','Kicked out: inside. Wrong-armed or spilled: bounce outside the pile.'],['Counter','Same as power, after the counter step','Kick-out block','Sell the counter step. Kick: inside. Log: outside. Never cut back.'],['Draw','The space the pass rush leaves','Mike linebacker','Sell the pass set, then run where the rushers aren\'t.'],['Iso','B gap, behind the fullback','Mike + fullback\'s block','Run off the block: linebacker inside, go outside, and the reverse.'],['Toss','Outside the TE','Force defender (Sam)','Kicked out: inside the fullback. Logged: outside him.'],['Play-action','Through the line on the fake','Mike after the mesh','Sell the fake, eyes inside. Leaker: block him. Nobody: release.'],['Option route','5–6 yds, then away from the LB','Covering linebacker','Inside leverage: out. Outside leverage: in. Zone: sit.'],['Screen','Behind the rush, then the convoy','First defender outside','Kick-out: inside. Log: outside. Never cut back into the rush.'],['Goal-line iso','The crease behind the fullback','Playside linebacker','Low pile: over the top. High linebacker: get skinny under.'],['RPO','Inside zone track','The QB reads it, not you','Run it like a real run every time. Ball: read the DT. No ball: your fake holds the linebackers.'],['Hot route','Option-route release','Your linebacker','He blitzes: head around now. He drops: full route. Sim pressure: still full route.'],['Pass protection','Gap of the first threat','Mike, then Sam','Inside-out, most dangerous first. Nobody comes: check-release.']];
@@ -900,6 +958,37 @@ function quiz(){
   if(i===a)qs++;$('#qw').innerHTML=`<p class="why">${w}</p><button class="go" id="qn">Next</button>`;$('#qn').onclick=()=>{qi++;quiz()}};
 }
 quiz();
+
+/* ---------- Home + router ---------- */
+const VIEWS=[
+['simulator','Simulator','Practice','Snap the ball, watch the defense, make the read.',()=>`${Object.keys(SYS).length} formations · ${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} plays · 6 fronts`,'#ff6a13'],
+['quiz','Quiz','Practice','Terms, rules and reads she\'ll hear in the huddle.',()=>`${Q.length} questions`,'#ff6a13'],
+['formations','Formations','Learn','Where she lines up and what each system asks of her.',()=>`${FM.length} formations`,'#1b5e34'],
+['defenses','Defenses','Learn','Fronts, run fits, coverages and pressures from her side of the ball.',()=>`${DF.length} fronts · coverages · pressures`,'#1b5e34'],
+['reads','Gaps & reads','Learn','Gap names, aiming points and the read for every play.',()=>'Cheat sheet','#1b5e34'],
+['fundamentals','Fundamentals','Learn','Stance, mesh, ball security, vision, cuts, contact, protection, catching.',()=>`${F.length} skills`,'#1b5e34'],
+['her-game','Her game','Learn','What carries over from defense, and how a fast, tough back wins.',()=>'Defense to offense','#1b5e34'],
+['drills','Drills','Train','Setups, reps and coaching points, solo or with a partner.',()=>`${DR.length} drills`,'#0b5d8a'],
+['plan','6-week plan','Train','Three sessions a week, from foundations to game ready.',()=>{let n=0,t=0;W.forEach((w,wi)=>w[2].forEach((x,si)=>{t++;if(done['w'+wi+'s'+si])n++}));return `${n} of ${t} sessions done`},'#0b5d8a'],
+['coach','Coach notes','Coach','How to coach her through the switch.',()=>'8 notes','#6b4fa0'],
+['pick-me-up','Pick-me-up','For a tough day','Open this one when you need it.',()=>'Read me','#ff6a13']];
+function home(){
+ const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';let n=0,t=0;W.forEach((w,wi)=>w[2].forEach((x,si)=>{t++;if(done['w'+wi+'s'+si])n++}));
+ $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>read accuracy</span></div><div><b>${n}/${t}</b><span>plan sessions</span></div>`;
+ const g=['Practice','Learn','Train','Coach','For a tough day'];
+ $('#hgroups').innerHTML=g.map(G=>`<div class="grp"><h3>${G}</h3><div class="tiles">${VIEWS.filter(v=>v[2]===G).map(([id,t,,d,m,c])=>id==='simulator'?`<a class="tile big" href="#${id}" style="--c:${c}"><div><b>${t}</b><span>${d}</span><small>${m()}</small><span class="go">Start a rep</span></div><div class="art">${miniD('43')}</div></a>`:`<a class="tile" href="#${id}" style="--c:${c}"><b>${t}</b><span>${d}</span><small>${m()}</small></a>`).join('')}</div></div>`).join('');
+}
+VIEWS.forEach(([id],i)=>{const sec=id==='pick-me-up'?$('#pick-me-up .wrap'):$('#'+id);if(!sec)return;const nx=VIEWS[i+1];const d=document.createElement('div');d.className='wrap nextnav';d.innerHTML=`<a href="#home">‹ All sections</a>${nx?`<a href="#${nx[0]}">Next: ${nx[1]} ›</a>`:''}`;sec.appendChild(d)});
+function route(){
+ const h=location.hash.slice(1),id=VIEWS.some(v=>v[0]===h)?h:'home';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+ document.querySelector('.bar').hidden=id==='home';
+ $('#bartitle').textContent=id==='home'?'Running back playbook':VIEWS.find(v=>v[0]===id)[1];
+ if(id==='home')home();
+ window.scrollTo(0,0);
+}
+function go(id){if(location.hash.slice(1)===id)route();else location.hash=id}
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
