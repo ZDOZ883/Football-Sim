@@ -47,7 +47,7 @@ nav[hidden]{display:none}
 .menu a{display:block;color:#fff;text-decoration:none;font:700 24px "Barlow Condensed",sans-serif;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .menu a.cur{color:#ffb07a}
 #bartitle{font:700 21px "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.view{display:none;border-top:0}.view.on{display:block}#home{padding:0}.bar[hidden]{display:none}
+.view>.wrap>h2{display:none}.view{display:none;border-top:0}.view.on{display:block}#home{padding:0}.bar[hidden]{display:none}
 .hero h2{font-size:clamp(34px,6vw,46px);margin-bottom:6px}
 .nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding-top:26px;margin-top:30px;border-top:1px solid var(--line)}
 .nextnav a{font-weight:700;text-decoration:none;color:var(--turf);padding:10px 0}
@@ -109,10 +109,10 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .homehero h1{font-size:clamp(40px,8vw,58px);margin-bottom:8px}
 .homehero p{color:#d4e8da;margin:0 0 20px;max-width:56ch;font-size:17px}
 .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px}
-.hstats div{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
+.hstats div{background:var(--card);border-radius:12px;padding:10px 12px}
 .hstats b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
-.hstats span{font-size:14px;color:#cfe3d5}
-.grp{margin-top:30px}
+.hstats span{font-size:14px;color:var(--mute)}
+.grp{margin-top:22px}
 .grp>h3{font-size:15px;font-family:Barlow,sans-serif;font-weight:700;color:var(--mute);margin:0 0 10px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
 .tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:16px;padding:18px;border-left:6px solid var(--c,var(--turf));transition:transform .15s}
@@ -124,15 +124,11 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .tile.big span{color:#d4e8da}.tile.big small{color:#ffb07a}
 .tile.big .art{border-radius:12px;overflow:hidden;justify-self:end;width:100%;max-width:440px}.tile.big .art svg{display:block;width:100%;height:auto}
 .tile.big .go{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px}
-@media(max-width:600px){.tile.big{grid-template-columns:minmax(0,1fr)}.tile.big .art{order:-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;border-left-width:5px}.tile b{font-size:21px}.tile span{font-size:14px}.tile small{margin-top:8px}}
+@media(max-width:600px){.tile.big{grid-template-columns:minmax(0,1fr)}.tile.big .art{display:none}.tile.big .go{margin-top:10px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;border-left-width:5px}.tile b{font-size:21px}.tile span{font-size:14px}.tile small{margin-top:8px}}
 </style>
 <section class="view" id="home">
-<div class="homehero"><div class="wrap">
-<h1>Running back playbook</h1>
-<p>From defense to the backfield: the reads, routes and protections of the position, and the training behind them.</p>
-<div class="hstats" id="hstats"></div>
-</div></div>
-<div class="wrap" id="hgroups" style="padding-bottom:40px"></div>
+<div class="wrap" style="padding-bottom:40px"><div id="hgroups"></div>
+<div class="grp"><h3>Your progress</h3><div class="hstats" id="hstats"></div></div></div>
 </section>
 
 <section class="view hero" id="simulator">
@@ -983,7 +979,7 @@ VIEWS.forEach(([id],i)=>{const sec=id==='pick-me-up'?$('#pick-me-up .wrap'):$('#
 function route(){
  const h=location.hash.slice(1),id=VIEWS.some(v=>v[0]===h)?h:'home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
- document.querySelector('.bar').hidden=id==='home';
+ $('#homebtn').hidden=id==='home';$('#menubtn').hidden=id==='home';
  $('#bartitle').textContent=id==='home'?'Running back playbook':VIEWS.find(v=>v[0]===id)[1];
  if(id==='home')home();
  window.scrollTo(0,0);
