@@ -201,6 +201,26 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <div class="tp" data-t="Coaching videos"><p class="lede">Free clips from coaches and the NFL. Tap to play; if one won't play here, use the YouTube link.</p><div class="tabs sub" id="cvtabs"></div><div id="cvids"></div></div>
 </div></section>
 
+<style>
+.howto{background:var(--card);border-radius:14px;padding:4px 16px;margin-bottom:16px}
+.howto summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.howto ol{margin:0 0 12px;padding-left:20px}.howto li{margin:6px 0}
+.howto code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:14px}
+.fvid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.fempty{background:var(--card);border-radius:14px;padding:20px;color:var(--mute)}
+</style>
+<section class="view" id="film"><div class="wrap">
+<h2>Her film</h2>
+<p class="lede">Her game clips and highlights.</p>
+<details class="howto"><summary>How to add a clip</summary>
+<ol>
+<li><b>Short clip (under 25 MB):</b> on GitHub, open the repo's <code>film</code> folder, tap <b>Add file → Upload files</b>, and upload the video. It shows up here automatically, titled from the file name (<code>week-1-td-run.mp4</code> becomes "Week 1 td run").</li>
+<li><b>Longer video or highlight reel:</b> upload it to YouTube as <b>Unlisted</b> (or use a Hudl link), then add a line to <code>film/film.json</code> with a title, date and the link. Or just send me the link and I'll add it.</li>
+<li>Anything in the repo is public to anyone with the link, so only add clips she's happy to share.</li>
+</ol></details>
+<div id="flist"><div class="fempty"><b style="display:block;font:700 26px Barlow Condensed,sans-serif;color:var(--ink)">Coming soon</b>Her game film and highlights will live here.</div></div>
+</div></section>
+
 <section class="view" id="formations"><div class="wrap">
 <h2>Her role in each formation</h2>
 <p class="lede">Pick a formation to see where she lines up and what it asks of her.</p>
@@ -235,6 +255,13 @@ nav a:hover{background:rgba(255,255,255,.12)}
 </ul></div>
 </div>
 <div class="box tp" data-t="Her strengths"><ul><li><b>Make speed the threat.</b> Outside zone, toss and stretch are her best plays: pressing the edge fast makes linebackers overrun, which opens the cutback.</li><li><b>Get skinny.</b> Turn her shoulders through tight holes so she offers less surface to hit. Small backs fit through creases big backs can't.</li><li><b>Be patient, then go.</b> Fast backs outrun their blocks. Press the aiming point at controlled speed, then hit top gear after the cut.</li><li><b>Win the mismatch in the passing game.</b> A fast back on a linebacker in the flat or on a wheel route is a coverage problem for the defense.</li><li><b>Pad level is natural leverage.</b> Being shorter means she can get under defenders. Lower, with a shoulder and forearm leading, beats bigger every time.</li><li><b>Pick her collisions.</b> Toughness wins short yardage. In the open field, a sharp cut or a step out of bounds saves her body for 20 more carries.</li><li><b>Pass pro: strike, don't catch.</b> Step up into the gap and hit first, low and square, before the blitzer builds speed. Chop or cut technique only if the league and her coach allow it.</li><li><b>Ball security is non-negotiable.</b> Fast backs out in space draw gang tackles and strip attempts. Two hands on the ball whenever she's wrapped up.</li></ul></div>
+<div class="box tp" data-t="Her league"><h3>Playing running back in the WNFC</h3><ul>
+<li><b>Pick 9.</b> In the WNFC, an interception or fumble the defense scores on is worth nine points. Ball security matters even more than usual.</li>
+<li><b>1, 2 or 3 after a touchdown.</b> Teams choose a one-, two- or three-point try from different yard lines. More short-yardage snaps near the goal line, so the Goal line plays in the simulator are worth extra reps.</li>
+<li><b>Kickoffs from the 45.</b> Kickoffs start at the 45-yard line, and touchbacks go to the 25. If she returns kicks, expect a lot of them.</li>
+<li><b>A short season.</b> The 2026 season was six regular-season games, starting March 28. Every game counts, so start the six-week plan about two months before her opener.</li>
+<li><b>Check her rules.</b> These are league announcements. Her coaches will have the current rulebook, including what blocking techniques are legal.</li>
+</ul></div>
 </div></section>
 
 <style>
@@ -658,6 +685,7 @@ SYS.wc.plays.push({k:'hot'});
 SYS.sg.plays.splice(4,0,{k:'rpo'},{k:'hot'});
 SYS.gl={name:'Goal line',front:'gl',gl:true,form:{Y:[94,210],TE:[266,210],WR1:[60,210],WR2:[298,216],QB:[180,222],H:[180,242],RB:[180,264]},plays:[{k:'gliso'},{k:'pw',name:'Short-yardage power',form:{H:[180,242],RB:[180,264],QB:[180,222]}},{k:'glpa'}]};
 const SIT=[
+{sb:['Q4 2:40','Up 5','2nd & 7','Opp 30','Opp TOs: 1'],q:'You break a tackle and get stood up by two defenders, one reaching for the ball.',o:['Keep spinning for extra yards','Two hands on the ball and go down','Try to pitch it to a teammate'],a:1,w:'In the WNFC a fumble the defense scores on is a Pick 9: nine points, enough to flip this game. Cover the ball with both hands and go down. Protecting the lead matters more than two extra yards.'},
 {sb:['Q4 1:48','Up 3','2nd & 6','Opp 40','Opp TOs: 0'],q:'You break into the open along the sideline at their 25. Two defenders are closing.',o:['Step out of bounds before the hit','Cut back inside and stay in bounds','Lower your shoulder at the sideline for extra yards'],a:1,w:'You\'re ahead and they have no timeouts, so the clock is your friend. Stay in bounds to keep it running, and protect the ball. Stepping out stops the clock and gives them time back.'},
 {sb:['Q4 0:38','Down 4','1st & 10','Own 45','Your TOs: 1'],q:'You catch a check-down and turn upfield near the sideline.',o:['Get out of bounds','Cut inside for more yards','Go down where you are'],a:0,w:'Down 4 with 38 seconds left, you need a touchdown and time to get it. Getting out of bounds stops the clock and saves your last timeout. Give up the extra yard if you have to.'},
 {sb:['Q4 3:00','Up 10','2nd & 8','Own 30','Opp TOs: 2'],q:'You\'re wrapped up by two defenders and still driving your legs.',o:['Keep fighting for extra yards','Two hands on the ball and go down','Spin out and try to bounce'],a:1,w:'Up two scores late, the only way to lose is a turnover. When more than one defender has you, cover the ball with both hands and go down. The second and third defenders are there to strip it.'},
@@ -871,7 +899,7 @@ $('#dconc').innerHTML=DC.map(([t,l])=>`<div class="cards tp" data-t="${t.split('
 const FM=[
 ['pi','Power I','Tailback, about 7 yards deep behind the fullback','Downhill and physical: iso, power and toss behind a lead blocker. In the passing game: play-action fakes, check-downs and protection.',['Read the fullback\'s block and run off it. That\'s most of the job.','Patience: let the fullback get to the hole first.','Toss is her best Power I play. Ask for it.','Lower pad level makes up for size in short yardage.']],
 ['wc','West Coast','Single back, about 6–7 yards deep','Short, timed passing that treats the back as a receiver, with zone runs. She\'ll run option and angle routes, screens and check-downs, and protect on deeper drops.',['Her speed against a linebacker in space is the matchup to build plays around.','Routes are timed: right depth, head around on time.','Screens need acting: sell the block, then leak out late.','Catch first, then run. The yards come after the catch.']],
-['gl','Goal line','Tailback behind a fullback, with two tight ends','Short yardage and goal line: iso, power and play-action from a heavy set, against a loaded front with the end zone two yards away.',['Ball high and tight with both arms, every snap.','Low pile: go over the top. Linebacker waiting high: get skinny underneath.','Small backs win here with pad level and leg drive, not size.','The play-action leak is often the easiest touchdown of the day.']],
+['gl','Goal line','Tailback behind a fullback, with two tight ends','Short yardage and goal line: iso, power and play-action from a heavy set, against a loaded front with the end zone two yards away.',['Ball high and tight with both arms, every snap.','Low pile: go over the top. Linebacker waiting high: get skinny underneath.','Small backs win here with pad level and leg drive, not size.','The play-action leak is often the easiest touchdown of the day.','In the WNFC teams can go for 1, 2 or 3 after a touchdown, so short-yardage snaps come up a lot.']],
 ['sg','Shotgun','Beside the QB, at roughly the QB\'s depth','Zone read, counter and draw from the gun, plus pass protection on almost every drop-back and releases into routes.',['The mesh: soft pocket, let the QB ride and decide.','She\'s in protection on most passes. Learn the scan cold.','Speed plays well on draws: rushers get upfield, she runs past them.','Lined up beside the QB, she\'ll be in the flat fast on check-releases.']]
 ];
 function mini(s){
@@ -889,7 +917,7 @@ $('#readtbl').innerHTML=RT.map(([n,a,k,r])=>`<div class="rc"><h3>${n}</h3><dl><d
 const F=[
 ['Stance','"Balanced, no tells."',['Feet about shoulder width, weight on the balls of the feet, knees bent.','Hands on thighs (pistol/gun) or a light three-point if the system uses I-form.','Same stance every snap. Leaning or staring at the hole tips the play.']],
 ['The mesh (handoff)','"Pocket open, eyes on the key."',['Inside arm up, elbow at shoulder height; outside arm low, palm up, making a pocket.','Let the QB put the ball in. Never reach or look down for it.','Clamp down the moment it hits your belly; eyes stay on your read key the whole time.']],
-['Ball security','"High and tight, five points."',['Five points of pressure: fingertips over the point, palm, forearm, inside of bicep, chest.','Carry it in the arm away from the nearest defender (the sideline arm). Switch after the cut.','In traffic or when wrapped up: two hands over the ball, and go down.']],
+['Ball security','"High and tight, five points."',['Five points of pressure: fingertips over the point, palm, forearm, inside of bicep, chest.','Carry it in the arm away from the nearest defender (the sideline arm). Switch after the cut.','In traffic or when wrapped up: two hands over the ball, and go down.','In the WNFC a fumble the defense scores on is a Pick 9, worth nine points. One loose ball can swing a game.']],
 ['Vision and patience','"Slow to, fast through."',['Press the aiming point so blocks can develop and linebackers commit.','Eyes on the key, not the ball or the ground. Let the key tell you where to go.','Make your decision at the line, then run hard. Indecision is the enemy.']],
 ['Footwork and cuts','"One cut and go."',['Zone: open-step and gain ground; don\'t drift flat.','Plant on the outside foot, cut at a 45° angle, accelerate out of it.','Short, choppy steps when approaching the hole; long strides once you\'re through it.']],
 ['Contact and finishing','"Low pad level wins."',['Lower your pad level before contact, not at it.','Lead with your shoulder and forearm (off arm) to protect the ball arm.','Keep your feet moving; fall forward every time. Two extra yards per carry adds up.']],
@@ -973,6 +1001,8 @@ const Q=[
 ,
 ['On a free release, your linebacker blitzes and nobody blocks him. You…',['Run your full route','Get your head around immediately: you\'re the hot throw','Go back and block him'],1,'An unblocked rusher means the ball has to come out now, and you\'re the outlet. Turn your head as you clear the line.'],
 ['On an RPO, the QB pulls the ball to throw. Your job is to…',['Stop and watch the throw','Keep selling the run through the line','Release into a route'],1,'Your fake holds the linebackers in place. If you slow down or drift out, they drop into the throwing lane.']
+,
+['In the WNFC, what is a defensive touchdown off a fumble or interception worth?',['6 points','7 points','9 points'],2,'It\'s a Pick 9. One fumble can swing a game by nine, so two hands in traffic, every time.']
 ];
 let qi=0,qs=0;
 function quiz(){
@@ -1012,10 +1042,7 @@ const CV=[
 ['G7OWQj795tw','Teaching running backs pass protection','Coach AJ Steward']]],
 ['Catching',[
 ['FTKIPtf_ZX0','Running back pass-catching drills','Ohio State · swing passes and wheel routes'],
-['9YHgNKFPYVg','RB route running against linebackers','How backs win on routes from the backfield']]],
-['Women\'s football',[
-['ugGnQ9l_z5I','2023 WNFC season highlights','Women\'s National Football Conference'],
-['FknFyeqBrQY','Inside the first women\'s pro football combine','WNFC combine, Miami']]]];
+['9YHgNKFPYVg','RB route running against linebackers','How backs win on routes from the backfield']]]];
 $('#cvids').innerHTML=CV.map(([g,l])=>`<div class="vgrp tp2" data-t="${g}"><div class="vids">${l.map(([id,t,s])=>`<div class="vid"><button class="vthumb" data-v="${id}" aria-label="Play: ${t}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"></button><div><b>${t}</b><span>${s}</span><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube ›</a></div></div>`).join('')}</div></div>`).join('');
 $('#cvids').addEventListener('click',e=>{const b=e.target.closest('.vthumb');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f)});
 
@@ -1092,10 +1119,27 @@ vv();vload();
 tabs($('#vtabs'),document.querySelectorAll('#videos > .wrap > .tp'));
 tabs($('#cvtabs'),document.querySelectorAll('#cvids .tp2'));
 
+/* ---------- Her film ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null};
+let filmLoaded=false;
+async function loadFilm(){
+ if(filmLoaded)return;filmLoaded=true;let items=[];
+ try{const r=await fetch('film/film.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))items=j.filter(x=>x&&x.url)}}catch(e){}
+ try{const r=await fetch('https://api.github.com/repos/ZDOZ883/Football-Sim/contents/film');if(r.ok){const fs=await r.json();for(const f of fs){if(!/\.(mp4|m4v|mov|webm)$/i.test(f.name))continue;const u='film/'+f.name;if(items.some(x=>x.url===u||x.url===f.name))continue;items.push({title:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase()),url:u})}}}catch(e){}
+ items.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ if(!items.length){$('#flist').innerHTML='<div class="fempty"><b style="display:block;font:700 26px Barlow Condensed,sans-serif;color:var(--ink)">Coming soon</b>Her game film and highlights will live here.</div>';return}
+ $('#flist').innerHTML='<div class="vids">'+items.map(x=>{const id=ytId(x.url),meta=[x.date,x.notes].filter(Boolean).map(esc).join(' · ');
+  const media=id?`<button class="vthumb" data-v="${esc(id)}" aria-label="Play: ${esc(x.title||'clip')}" style="background-image:url(https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg)"></button>`:/\.(mp4|m4v|mov|webm)(\?|$)/i.test(x.url)?`<video controls playsinline preload="metadata" src="${esc(x.url)}"></video>`:'';
+  return `<div class="vid fvid">${media}<div><b>${esc(x.title||'Clip')}</b>${meta?`<span>${meta}</span>`:'<span></span>'}<a href="${esc(x.url)}" target="_blank" rel="noopener">Open ›</a></div></div>`}).join('')+'</div>';
+}
+$('#flist').addEventListener('click',e=>{const b=e.target.closest('.vthumb');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)});
+
 /* ---------- Home + router ---------- */
 const VIEWS=[
 ['simulator','Simulator','Practice','Snap the ball, watch the defense, make the read.',()=>`${Object.keys(SYS).length} formations · ${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} plays · 6 fronts`,'#ff6a13'],
 ['quiz','Quiz','Practice','Terms, rules and reads she\'ll hear in the huddle.',()=>`${Q.length} questions`,'#ff6a13'],
+['film','Her film','Practice','Her game clips and highlights.',()=>'Coming soon','#ff6a13'],
 ['videos','Videos','Learn','Plays broken down step by step, plus coaching clips.',()=>`${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} breakdowns · ${CV.reduce((a,g)=>a+g[1].length,0)} coaching videos`,'#1b5e34'],
 ['formations','Formations','Learn','Where she lines up and what each system asks of her.',()=>`${FM.length} formations`,'#1b5e34'],
 ['defenses','Defenses','Learn','Fronts, run fits, coverages and pressures from her side of the ball.',()=>`${DF.length} fronts · coverages · pressures`,'#1b5e34'],
@@ -1118,6 +1162,7 @@ function route(){
  $('#homebtn').hidden=id==='home';$('#menubtn').hidden=id==='home';
  $('#bartitle').textContent=id==='home'?'Running back playbook':VIEWS.find(v=>v[0]===id)[1];
  if(id==='home')home();
+ if(id==='film')loadFilm();
  if(id!=='videos'&&typeof vstop==='function'&&V.running)vstop();
  window.scrollTo(0,0);
 }
