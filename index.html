@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#121614,#e9efe9);--mute:light-dark(#55605a,#9fb0a5);--turf:#1b5e34;--turf2:#14492a;--acc:#ff6a13;--card:light-dark(#f2f5f1,#15211a);--line:light-dark(#d6ddd6,#2a3a30);--ok:light-dark(#137a3c,#5fd38a);--bad:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#121614,#e9efe9);--mute:light-dark(#55605a,#9fb0a5);--turf:#1b5e34;--turf2:#14492a;--acc:#f5b700;--card:light-dark(#f2f5f1,#15211a);--line:light-dark(#d6ddd6,#2a3a30);--ok:light-dark(#137a3c,#5fd38a);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -103,7 +103,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .ar small{color:#cfe3d5}.accbox p{font-size:14px;color:#cfe3d5}
 .legend{font-size:14px;color:#cfe3d5;margin:4px 0 10px}
 </style>
-<header class="bar"><div class="wrap"><a href="#home" id="homebtn" class="homebtn">‹ Home</a><span id="bartitle">Running back playbook</span><button id="menubtn" class="homebtn menubtn" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
+<header class="bar"><div class="wrap"><a href="#home" id="homebtn" class="homebtn">‹ Home</a><span id="bartitle">Playbook</span><button id="menubtn" class="homebtn menubtn" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
 <nav id="menu" class="menu" hidden aria-label="All sections"><div class="wrap"><div class="mhead"><b>Sections</b><button id="menuclose" class="homebtn">Close</button></div><div id="mlist"></div></div></nav>
 
 <style>
@@ -322,7 +322,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <line x1="10" y1="62" x2="350" y2="62" stroke="#fff" stroke-dasharray="4 4" opacity=".5"/>
 <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="94" cy="80" r="11"/><circle cx="134" cy="80" r="11"/><circle cx="180" cy="80" r="11"/><circle cx="226" cy="80" r="11"/><circle cx="266" cy="80" r="11"/><circle cx="306" cy="82" r="11"/></g>
 <g fill="#cfe3d5" font-size="12"><text x="94" y="107">LT</text><text x="134" y="107">LG</text><text x="180" y="107">C</text><text x="226" y="107">RG</text><text x="266" y="107">RT</text><text x="306" y="109">TE</text></g>
-<g fill="#ff9a5c" font-size="24" font-weight="700"><text x="62" y="44">C</text><text x="114" y="44">B</text><text x="157" y="44">A</text><text x="203" y="44">A</text><text x="246" y="44">B</text><text x="286" y="44">C</text><text x="334" y="44">D</text></g>
+<g fill="#ffd25c" font-size="24" font-weight="700"><text x="62" y="44">C</text><text x="114" y="44">B</text><text x="157" y="44">A</text><text x="203" y="44">A</text><text x="246" y="44">B</text><text x="286" y="44">C</text><text x="334" y="44">D</text></g>
 </g></svg></div>
 <div class="bbb">
 <div><b>Bang</b>Press the aiming point and hit the front-side hole if your key gives it to you. First choice on zone.</div>
@@ -420,6 +420,86 @@ nav a:hover{background:rgba(255,255,255,.12)}
 
 
 
+<style id="theme">
+/* ---- Theme: charcoal + gold. Swap --acc / --acc2 for team colors. ---- */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0e1013;--card:#171a20;--card2:#1f232b;--ink:#eef0f3;--mute:#98a1b0;--line:#272c35;--acc:#f5b700;--acc2:#ffd25c;--on:#141414;--turf:#1f232b;--turf2:#0e1013;--ok:#5fd38a;--bad:#ff8a80}
+body{background:var(--bg);color:var(--ink);font-size:16px}
+h1,h2,h3{color:var(--ink);letter-spacing:.005em}
+section{border-top:0;padding:20px 0 36px}
+.lede{color:var(--mute);font-size:15px;margin-bottom:14px}
+button{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+button:hover{border-color:#3a414d}
+.go,.vctl .go{background:var(--acc);color:var(--on);border:0;font-weight:700}
+.ghost,.vctl button:not(.go){background:transparent;color:var(--ink);border:1px solid var(--line)}
+/* bar + menu */
+.bar{background:rgba(14,16,19,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.homebtn{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+#bartitle{font-size:20px}
+.menu{background:var(--bg)}.menu h4{color:var(--mute);letter-spacing:.02em}.menu a{border-color:var(--line);font-size:22px}.menu a.cur{color:var(--acc)}
+/* home */
+.homecap{padding:22px 0 4px}.homecap h1{font-size:clamp(34px,7vw,48px);margin:0 0 4px}.homecap p{color:var(--mute);margin:0}
+.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.start a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.start a b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:6px 0 4px}
+.start a span{color:var(--mute);font-size:14px;display:block}
+.start a i{font-style:normal;display:inline-block;font-size:12px;font-weight:700;color:var(--on);background:var(--acc);border-radius:6px;padding:2px 8px}
+.start a.def i{background:var(--ink)}
+.start a:hover{border-color:var(--acc)}
+.grp>h3{color:var(--mute);font-size:13px;letter-spacing:.03em;margin-top:26px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-left:1px solid var(--line);border-radius:14px;color:var(--ink);padding:14px 16px}
+.tile:hover{border-color:var(--acc);transform:none}
+.tile b{font-size:22px}.tile span{color:var(--mute)}.tile small{color:var(--acc)}
+.hstats div{background:var(--card);border:1px solid var(--line)}.hstats b{color:var(--ink)}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile span{display:none}.tile b{font-size:19px}.tile{padding:12px 14px}.start a b{font-size:21px}.start a span{display:none}}
+/* simulator */
+.hero{background:var(--bg);color:var(--ink);padding-top:12px}
+.chips button{background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.sysrow button[aria-pressed=true],.siderow button[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.ty{background:rgba(255,255,255,.08);color:inherit}.chips button[aria-pressed=true] .ty{background:rgba(0,0,0,.15)}
+.head h3{font-size:26px}
+.front{color:var(--mute);font-weight:600}
+.key{color:var(--ink)}.key.job{color:var(--ink)}
+.key>span:first-child{background:var(--acc);color:var(--on)}.key.job>span:first-child{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.field{border-radius:16px;box-shadow:none}
+.console,.optbox,.accbox{background:var(--card);border:1px solid var(--line)}
+.fb{color:var(--ink)}
+.opts button,.quiz .opts button{background:var(--card2);color:var(--ink);border:1px solid var(--line);text-align:left}
+.opts button.right,.quiz .opts button.right{background:#173826;color:#c9f5d9;border-color:var(--ok)}
+.opts button.wrong,.quiz .opts button.wrong{background:#3b1a1a;color:#ffd1cc;border-color:var(--bad)}
+.score{color:var(--mute);border-color:var(--line)}.score strong{color:var(--ink)}
+.seg button{background:var(--card2);color:var(--mute);border-color:var(--line)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.orow{border-color:var(--line)}.orow span,.legend,.accbox p,.reps span{color:var(--mute)}
+.sb span{background:var(--card2);color:var(--ink);border:1px solid var(--line)}.sb span.dd{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.clock{background:var(--card2)}.clock i{background:var(--acc)}
+.ab{background:var(--card2)}.ar small{color:var(--mute)}
+/* tabs */
+.tabs button{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.tabs.sides{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;display:inline-flex;gap:4px}
+.tabs.sides button{border:0;border-radius:9px;min-height:36px}
+.tabs.sides button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+/* cards */
+.card,.box,.box.hi,.rc,.drill,.week,.quiz,.vid,.howto,.fempty,.bbb div{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.card{border-top:1px solid var(--line)}
+.card .cue,.bbb b{color:var(--acc)}
+.box.hi li::marker{color:var(--acc)}
+.tag{background:var(--card2);border-color:var(--line);color:var(--mute)}.tag.cat{background:transparent;color:var(--acc);border-color:var(--acc)}
+.drill .pts,.rc dt,.cov dt,.week h3 span,.sess small,.quiz .qn{color:var(--mute)}
+.sess{border-color:var(--line)}.sess input{accent-color:var(--acc)}
+.prog{background:var(--card2)}.prog i{background:var(--acc)}
+.vid a,.nextnav a,:root[data-theme=dark] .nextnav a,:root[data-theme=light] .nextnav a,:root[data-theme=dark] .vid a{color:var(--acc)}
+.nextnav{border-color:var(--line)}.hero .nextnav a{color:var(--acc)}
+.vthumb{background-color:var(--card2)}
+.vcap,.vctl{background:var(--card);border:1px solid var(--line)}.vcap{border-bottom:0}.vctl{border-top:0}
+.vstep{background:var(--acc);color:var(--on)}
+.try{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.try:hover{border-color:var(--acc)}
+.gapfig{border-radius:16px}
+.lift{background:var(--acc);color:var(--on)}.lift .nextnav a{color:var(--on)}
+.homehero{display:none}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1011,10 +1091,10 @@ function draw(){
 }
 function figure(mk,g,id,P){
  const me=id===P.me,off=OFF.includes(id);
- if(id===P.key&&opt.key==='on')mk('circle',{r:12.5,fill:'none',stroke:'#ff9a5c','stroke-width':2,'stroke-dasharray':'3 3'},g);
+ if(id===P.key&&opt.key==='on')mk('circle',{r:12.5,fill:'none',stroke:'#ffd25c','stroke-width':2,'stroke-dasharray':'3 3'},g);
  if(off&&!me)mk('circle',{r:7.5,fill:'#22703f',stroke:'#fff','stroke-width':2.2},g);
- if(me)mk('circle',{r:10,fill:'#ff6a13',stroke:'#fff','stroke-width':2.2},g);
- if(!off){const t=mk('text',{'text-anchor':'middle',y:5,fill:me?'#1a0a00':'#fff','font-family':'Barlow Condensed,sans-serif','font-weight':700,'font-size':me?14:15},g);t.textContent=DL[id]}
+ if(me)mk('circle',{r:10,fill:'#f5b700',stroke:'#fff','stroke-width':2.2},g);
+ if(!off){const t=mk('text',{'text-anchor':'middle',y:5,fill:me?'#141414':'#fff','font-family':'Barlow Condensed,sans-serif','font-weight':700,'font-size':me?14:15},g);t.textContent=DL[id]}
 }
 function place(){for(const id in els)els[id].setAttribute('transform',`translate(${pos[id][0].toFixed(1)},${pos[id][1].toFixed(1)})`)}
 function tween(moves,dur,cb){
@@ -1105,13 +1185,13 @@ function choose(i){
  };
  if(late){const ok=sc.opts.find(x=>x.ok);tween(Mm(ok.d||{}),600,fin);return}
  const pts=[[...pos[P.me]],...op.p.map(Mp)].map(p=>p.join(',')).join(' ');
- mk('polyline',{points:pts,fill:'none',stroke:'#ff9a5c','stroke-width':2.5,'stroke-dasharray':'5 4'},window._tr);
+ mk('polyline',{points:pts,fill:'none',stroke:'#ffd25c','stroke-width':2.5,'stroke-dasharray':'5 4'},window._tr);
  tween(Mm({[P.me]:op.p,...(op.d||{})}),1300,fin);
 }
 function reveal(){
  if(busy)return;busy=true;const ok=sc.opts.find(x=>x.ok);
  const pts=[[...pos.RB],...ok.p.map(Mp)].map(p=>p.join(',')).join(' ');
- mk('polyline',{points:pts,fill:'none',stroke:'#ff9a5c','stroke-width':2.5,'stroke-dasharray':'5 4'},window._tr);
+ mk('polyline',{points:pts,fill:'none',stroke:'#ffd25c','stroke-width':2.5,'stroke-dasharray':'5 4'},window._tr);
  tween(Mm({RB:ok.p,...(ok.d||{})}),1300,()=>{
   stage(`<p class="fb"><b style="color:#7de3a1">${sw(ok.t)}</b>${sw(sc.ex)}</p><div class="opts" id="grade"><button data-g="1">She got it</button><button data-g="0">She missed it</button></div>`);
   $('#grade').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g==='1';
@@ -1163,7 +1243,7 @@ const DF=[['43','4-3 Over','Four down linemen, three linebackers, two deep safet
 ['pr','Pressure look','Linebackers walked up into the gaps, a safety rolled down, one deep.','They\'re showing blitz, and some of it is fake. Know the protection, watch the linebackers at the snap, and be ready to check-release.']];
 function miniD(f){
  const o={...BASE,QB:[180,222],RB:[180,262]},oi=['WR1','LT','LG','C','RG','RT','TE','QB','RB','WR2'];
- return `<svg viewBox="0 60 360 220" role="img" aria-label="${FR[f].n} front against a single-back formation"><rect x="0" y="60" width="360" height="220" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${oi.map(id=>`<circle cx="${o[id][0]}" cy="${o[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#ff6a13':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}${DIDS.map(id=>{const p=dpos(f,id);return `<text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15">${DL[id]}</text>`}).join('')}</svg>`;
+ return `<svg viewBox="0 60 360 220" role="img" aria-label="${FR[f].n} front against a single-back formation"><rect x="0" y="60" width="360" height="220" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${oi.map(id=>`<circle cx="${o[id][0]}" cy="${o[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#f5b700':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}${DIDS.map(id=>{const p=dpos(f,id);return `<text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15">${DL[id]}</text>`}).join('')}</svg>`;
 }
 $('#fronts').innerHTML=DF.map(([k,n,w,m])=>`<div class="card tp2" data-t="${n}"><h3>${n}</h3><div class="mini">${miniD(k)}</div><p class="meta">${boxN(k)} in the box · ${shell(k)}-high</p><p>${w}</p><p class="cue" style="font-size:17px;margin-top:8px">What it means for her</p><p>${m}</p><button class="try" data-f="${k}">Practice vs. ${n}</button></div>`).join('');
 $('#fronts').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;opt.front=b.dataset.f;store.set('rbOpt',opt);optui();ready();go('simulator')});
@@ -1182,7 +1262,7 @@ const FM=[
 ];
 function mini(s){
  const f={...BASE,...SYS[s].form},ids=['WR1','LT','LG','C','RG','RT','TE','QB','RB','WR2'].concat(f.H?['H']:[],f.Y?['Y']:[]);
- return `<svg viewBox="0 150 360 140" role="img" aria-label="${SYS[s].name} formation, running back in orange"><rect x="0" y="150" width="360" height="140" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${ids.map(id=>`<circle cx="${f[id][0]}" cy="${f[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#ff6a13':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}<text x="${f.RB[0]<180?f.RB[0]-14:f.RB[0]+14}" text-anchor="${f.RB[0]<180?'end':'start'}" y="${f.RB[1]+5}" fill="#fff" font-family="Barlow Condensed" font-size="14" font-weight="700">her</text></svg>`;
+ return `<svg viewBox="0 150 360 140" role="img" aria-label="${SYS[s].name} formation, running back in orange"><rect x="0" y="150" width="360" height="140" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${ids.map(id=>`<circle cx="${f[id][0]}" cy="${f[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#f5b700':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}<text x="${f.RB[0]<180?f.RB[0]-14:f.RB[0]+14}" text-anchor="${f.RB[0]<180?'end':'start'}" y="${f.RB[1]+5}" fill="#fff" font-family="Barlow Condensed" font-size="14" font-weight="700">her</text></svg>`;
 }
 $('#forms').innerHTML=FM.map(([k,n,a,d,l])=>`<div class="card tp" data-t="${n}" style="max-width:640px"><h3>${n}</h3><div class="mini">${mini(k)}</div><p class="cue">${a}</p><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="try" data-s="${k}">Practice ${n} plays</button></div>`).join('');
 $('#forms').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;sys=b.dataset.s;store.set('rbSys',sys);cur=0;chips();ready();go('simulator')});
@@ -1445,7 +1525,7 @@ async function vrun(){
   const r=await Promise.all([vtween({...flow,...P.base,...sc.m},2000),vsay('The snap','Ball is snapped. Eyes on the key.')]);if(!r[0]||tok!==V.tok)return;
   for(const [a,b] of sc.blocks||[])if(V.pos[a]&&V.pos[b])vmk('line',{x1:V.pos[a][0],y1:V.pos[a][1],x2:V.pos[b][0],y2:V.pos[b][1],stroke:'#fff','stroke-width':3,'stroke-opacity':.5,'stroke-linecap':'round'},V.bl);
   if(!await vsay('The read',`The right read: ${ok.t}.`))return;
-  vmk('polyline',{points:[[...V.pos[P.me]],...ok.p].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ff9a5c','stroke-width':2.5,'stroke-dasharray':'5 4'},V.tr);
+  vmk('polyline',{points:[[...V.pos[P.me]],...ok.p].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ffd25c','stroke-width':2.5,'stroke-dasharray':'5 4'},V.tr);
   const r2=await Promise.all([vtween({[P.me]:ok.p,...(ok.d||{})},1800),vsay('Why',sc.ex)]);if(!r2[0]||tok!==V.tok)return;
   if(!await vwait(700))return;
  }
@@ -1569,10 +1649,10 @@ function covSvg(c){
  for(const [x,y,rx,ry,l] of c.zones)el.push(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".45" stroke-dasharray="4 4"/><text x="${x}" y="${y-ry+12}" text-anchor="middle" fill="#fff" fill-opacity=".85" font-size="10" font-family="Barlow,sans-serif">${l}</text>`);
  const d=id=>c.pos[id]||BASE[id];
  for(const [a,b] of c.man){const p=d(a),q=o[b];el.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#ffd27a" stroke-width="2" stroke-dasharray="3 4"/>`)}
- for(const a of c.blitz){const p=d(a);el.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${(p[0]+180)/2}" y2="${(p[1]+226)/2}" stroke="#ff9a5c" stroke-width="2.5" marker-end="url(#ar)"/>`)}
+ for(const a of c.blitz){const p=d(a);el.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${(p[0]+180)/2}" y2="${(p[1]+226)/2}" stroke="#ffd25c" stroke-width="2.5" marker-end="url(#ar)"/>`)}
  for(const id of ['WR1','LT','LG','C','RG','RT','TE','QB','RB','WR2'])el.push(`<circle cx="${o[id][0]}" cy="${o[id][1]}" r="7" fill="#22703f" stroke="#fff" stroke-width="2"/>`);
  for(const id of DIDS){const p=d(id);el.push(`<text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-weight="700" font-size="14" font-family="Barlow Condensed,sans-serif">${DL[id]}</text>`)}
- return `<svg viewBox="0 20 360 220" role="img" aria-label="${c.t} diagram"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a5c"/></marker></defs>${el.join('')}</svg>`;
+ return `<svg viewBox="0 20 360 220" role="img" aria-label="${c.t} diagram"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd25c"/></marker></defs>${el.join('')}</svg>`;
 }
 $('#covcards').innerHTML=COV.map(c=>c.mz?`<div class="card tp" data-t="${c.t}"><h3>Man vs zone</h3><div class="two">
 <div><p class="cue" style="font-size:18px">Man</p><p>Each defender covers one player wherever he goes.</p><p><b>Tells:</b> defenders follow motion across the formation; corners press or align with eyes on the receiver.</p><p><b>For a back:</b> a linebacker usually has you. Win with speed and leverage.</p></div>
@@ -1583,34 +1663,36 @@ tabs($('#covtabs'),document.querySelectorAll('#covcards .tp'));
 
 /* ---------- Home + router ---------- */
 const VIEWS=[
-['simulator','Simulator','Practice','Snap the ball, watch the defense, make the read.',()=>`${Object.values(SYS).filter(s=>!s.def).length} formations · ${Object.values(SYS).filter(s=>!s.def).reduce((a,s)=>a+s.plays.length,0)} plays · 6 fronts`,'#ff6a13'],
-['quiz','Quiz','Practice','Terms, rules and reads she\'ll hear in the huddle.',()=>`${QO.length+QD.length} questions`,'#ff6a13'],
-['film','Her film','Practice','Her game clips and highlights.',()=>'Coming soon','#ff6a13'],
-['videos','Videos','Learn','Plays broken down step by step, plus coaching clips.',()=>`${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} breakdowns · ${CV.reduce((a,g)=>a+g[1].length,0)} coaching videos`,'#1b5e34'],
+['simulator','Simulator','Practice','Snap the ball, watch the defense, make the read.',()=>`${Object.values(SYS).filter(s=>!s.def).length} formations · ${Object.values(SYS).filter(s=>!s.def).reduce((a,s)=>a+s.plays.length,0)} plays · 6 fronts`,'#f5b700'],
+['quiz','Quiz','Practice','Terms, rules and reads she\'ll hear in the huddle.',()=>`${QO.length+QD.length} questions`,'#f5b700'],
+['film','Her film','Practice','Her game clips and highlights.',()=>'Coming soon','#f5b700'],
+['videos','Videos','Learn','Plays broken down step by step, plus coaching clips.',()=>`${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} breakdowns · ${[...CVO,...CVD].reduce((a,g)=>a+g[1].length,0)} coaching videos`,'#1b5e34'],
 ['formations','Formations','Learn','Where she lines up and what each system asks of her.',()=>`${FM.length} formations`,'#1b5e34'],
-['defenses','Defenses','Learn','Fronts, run fits, coverages and pressures from her side of the ball.',()=>`${DF.length} fronts · coverages · pressures`,'#1b5e34'],
+['defenses','Fronts & fits','Defense','Fronts, run fits, coverages and pressures from her side of the ball.',()=>`${DF.length} fronts · coverages · pressures`,'#1b5e34'],
 ['reads','Gaps & reads','Learn','Gap names, aiming points and the read for every play.',()=>'Cheat sheet','#1b5e34'],
 ['fundamentals','Fundamentals','Learn','Stance, mesh, ball security, vision, cuts, contact, protection, catching.',()=>`${F.length} skills`,'#1b5e34'],
 ['her-game','Her game','Learn','What carries over from defense, and how a fast, tough back wins.',()=>'Defense to offense','#1b5e34'],
 ['drills','Drills','Train','Setups, reps and coaching points, solo or with a partner.',()=>`${DR.filter(d=>!d[7]).length} offense · ${DR.filter(d=>d[7]).length} defense`,'#0b5d8a'],
 ['plan','6-week plan','Train','Three sessions a week, from foundations to game ready.',()=>{let n=0,t=0;W.forEach((w,wi)=>w[2].forEach((x,si)=>{t++;if(done['w'+wi+'s'+si])n++}));return `${n} of ${t} sessions done`},'#0b5d8a'],
-['coverages','Coverages','Learn','Man vs zone, Cover 0 to 4 and Tampa 2, with diagrams.',()=>'7 coverages','#1b5e34'],
+['coverages','Coverages','Defense','Man vs zone, Cover 0 to 4 and Tampa 2, with diagrams.',()=>'7 coverages','#1b5e34'],
 ['dsim','Defense simulator','Defense','Outside linebacker, corner and safety: read the offense, make the fit.',()=>`3 positions · ${['olb','cb','sf'].reduce((a,k)=>a+SYS[k].plays.length,0)} plays`,'#b3261e'],
 ['roles','Defensive roles','Defense','Alignment, keys, run fits and coverage for each position.',()=>'OLB · corner · safety','#b3261e'],
-['pick-me-up','Pick-me-up','For a tough day','Open this one when you need it.',()=>'Read me','#ff6a13']];
+['pick-me-up','Pick-me-up','For a tough day','Open this one when you need it.',()=>'Read me','#f5b700']];
 function home(){
- const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';let n=0,t=0;W.forEach((w,wi)=>w[2].forEach((x,si)=>{t++;if(done['w'+wi+'s'+si])n++}));
- $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>read accuracy</span></div><div><b>${n}/${t}</b><span>plan sessions</span></div>`;
+ const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';let n=0,t=0;[[W,''],[WD,'d']].forEach(([WW,pre])=>WW.forEach((w,wi)=>w[2].forEach((x,si)=>{t++;if(done[pre+'w'+wi+'s'+si])n++})));
+ $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>accuracy</span></div><div><b>${n}/${t}</b><span>sessions</span></div>`;
  const g=['Practice','Learn','Defense','Train','For a tough day'];
- $('#hgroups').innerHTML=g.map(G=>`<div class="grp"><h3>${G}</h3><div class="tiles">${VIEWS.filter(v=>v[2]===G).map(([id,t,,d,m,c])=>id==='simulator'?`<a class="tile big" href="#${id}" style="--c:${c}"><div><b>${t}</b><span>${d}</span><small>${m()}</small><span class="go">Start a rep</span></div><div class="art">${miniD('43')}</div></a>`:`<a class="tile" href="#${id}" style="--c:${c}"><b>${t}</b><span>${d}</span><small>${m()}</small></a>`).join('')}</div></div>`).join('');
+ $('#hgroups').innerHTML=`<div class="homecap"><h1>Playbook</h1><p>Pick up where you left off, or start a rep.</p></div>
+ <div class="start"><a href="#simulator"><i>Offense</i><b>Running back</b><span>${Object.values(SYS).filter(s=>!s.def).reduce((a,s)=>a+s.plays.length,0)} plays · 4 formations</span></a><a href="#dsim" class="def"><i>Defense</i><b>OLB · Corner · Safety</b><span>${['olb','cb','sf'].reduce((a,k)=>a+SYS[k].plays.length,0)} plays · 7 coverages</span></a></div>`+
+ g.map(G=>{const L=VIEWS.filter(v=>v[2]===G&&v[0]!=='simulator'&&v[0]!=='dsim');return L.length?`<div class="grp"><h3>${G}</h3><div class="tiles">${L.map(([id,t,,d,m])=>`<a class="tile" href="#${id}"><b>${t}</b><span>${d}</span><small>${m()}</small></a>`).join('')}</div></div>`:''}).join('');
 }
 VIEWS.forEach(([id],i)=>{const sec=id==='pick-me-up'?$('#pick-me-up .wrap'):$('#'+id);if(!sec)return;const nx=VIEWS[i+1];const d=document.createElement('div');d.className='wrap nextnav';d.innerHTML=`<a href="#home">‹ All sections</a>${nx?`<a href="#${nx[0]}">Next: ${nx[1]} ›</a>`:''}`;sec.appendChild(d)});
 function route(){
  const h=location.hash.slice(1),id=VIEWS.some(v=>v[0]===h)?h:'home',el=id==='dsim'?'simulator':id;
  if(id==='dsim')setSide('def');else if(id==='simulator')setSide('off');
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===el));
- $('#homebtn').hidden=id==='home';$('#menubtn').hidden=id==='home';
- $('#bartitle').textContent=id==='home'?'Running back playbook':VIEWS.find(v=>v[0]===id)[1];
+ document.querySelector('.bar').hidden=id==='home';
+ $('#bartitle').textContent=id==='home'?'Playbook':VIEWS.find(v=>v[0]===id)[1];
  if(id==='home')home();
  if(id==='film')loadFilm();
  if(id!=='videos'&&typeof vstop==='function'&&V.running)vstop();
