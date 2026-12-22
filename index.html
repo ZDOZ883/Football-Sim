@@ -341,7 +341,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <details class="hsec"><summary>5. Coverage reps (the defense decides)</summary>
 <p>On offense, the play is set, but the <b>defense picks the coverage</b>: Cover 0, 1, 2, 3, 4 or Tampa 2. The same concept needs a different answer against each one.</p>
 <ul>
-<li><b>Quarterback:</b> Practice → <b>Dropback</b>, <b>Quick game</b> and <b>Play-action & screens</b>. Every concept has one look per coverage.</li>
+<li><b>Quarterback:</b> Practice → <b>Dropback</b>, <b>Quick game</b>, <b>Play-action & screens</b>, <b>Disguise & motion</b> and <b>Red zone</b> (a compressed field with the ball at the 10). Every concept has one look per coverage.</li>
 <li><b>Receiver and tight end:</b> the plays ending in "vs coverage". Against zone, sit down in the window. Against man, break away from the defender.</li>
 <li><b>Corner, safety and linebacker:</b> the <b>Coverage calls</b> groups (corner, strong safety, free safety, Mike and Sam), plus <b>Run fits by coverage</b>: your run job (force, alley, deep or man) changes with the call, on runs toward you and away.</li>
 <li><b>Left side:</b> set Options → <b>Direction</b> to Random and every rep can flip, so you learn both sides.</li>
@@ -2416,6 +2416,74 @@ qmot:{type:'Pass',name:'Motion: man or zone?',me:'QB',key:'$',read:'Watch who go
 for(const k of ['qcf','qsm','qfv','qdag'])PLAYS['dg'+k]=disgGen(k);
 SYS.qbd={name:'Disguise & motion',pos:'qb',form:{QB:[180,236],RB:[206,236]},plays:[{k:'qmot'},...['qcf','qsm','qfv','qdag'].map(k=>({k:'dg'+k}))]};
 
+/* ---------- Red zone: compressed field (ball at the 10, goal line y=150, end line y=100) ---------- */
+const CVGRZ={
+ c0:{...CVG.c0,df:{C1:[26,180],C2:[334,180],F:[204,162],$:[262,172],W:[134,164],M:[182,166],S:[250,166]}},
+ c1:{...CVG.c1,deep:{F:[180,120]},rob:{M:[182,176]},df:{C1:[26,180],C2:[334,180],F:[180,132],$:[262,164],W:[134,164],M:[182,162],S:[250,164]}},
+ c2:{...CVG.c2,z:{C1:[40,176],C2:[320,176],F:[96,120],$:[264,120],W:[110,168],M:[182,166],S:[254,168]},df:{C1:[30,178],C2:[330,178],F:[110,132],$:[250,132]}},
+ c3:{...CVG.c3,z:{C1:[40,120],C2:[320,120],F:[180,114],W:[76,178],M:[150,170],S:[220,170],$:[300,178]},df:{C1:[30,166],C2:[330,166],F:[180,132],$:[268,166]}},
+ c4:{...CVG.c4,z:{C1:[40,118],C2:[320,118],F:[130,120],$:[236,120],W:[86,178],M:[182,170],S:[286,178]},df:{C1:[30,166],C2:[330,166],F:[124,136],$:[236,136]}},
+ t2:{...CVG.t2,z:{C1:[40,176],C2:[320,176],F:[96,120],$:[264,120],W:[120,170],M:[182,132],S:[244,170]},df:{C1:[30,178],C2:[330,178],F:[110,132],$:[250,132]}}};
+function withRZ(fn){const s={};for(const k in CVGRZ){s[k]=CVG[k];CVG[k]=CVGRZ[k]}try{return fn()}finally{for(const k in s)CVG[k]=s[k]}}
+const RZC={
+rzfade:{name:'Fade and back shoulder',me:'QB',key:'C2',read:'The corner on the fade: is he underneath, on top, or is there help over the top?',role:'One-on-one outside. Corner trailing underneath: throw the fade over him. Corner on top: throw the back shoulder. Help over the top: throw the flat.',
+ form:FQH,base:{...QPASS,RB:[[206,236],[150,228]],WR2:[[338,160],[340,122]],H:[[318,200],[342,194]],TE:[[268,206]]},rec:['WR1','WR2','H','RB'],
+ opts:[{t:'Throw the fade',r:'WR2',at:[342,112]},{t:'Throw the back shoulder',r:'WR2',at:[336,142]},{t:'Throw the flat',r:'H',at:[342,194]}],
+ tab:{c0:{a:0,ex:'Zero: nobody over the top. Throw the fade and let your receiver go get it.'},
+  c1:{a:1,m:{C2:[[340,150],[342,126]]},ex:'The corner is on top of the fade. Throw the back shoulder: your receiver stops and turns, and the corner can\'t recover.'},
+  c2:{a:1,ex:'The corner squats on the flat and the safety is over the top. The back shoulder lands in the hole between them, short of the safety.'},
+  c3:{a:2,ex:'The corner bailed and is sitting on the fade in the end zone. Take the flat underneath.'},
+  c4:{a:2,ex:'Quarters: the corner is on top and the safety caps the fade. Take the flat.'},
+  t2:{a:0,m:{$:[[256,122]]},ex:'The corner squatted on the flat and the safety stayed inside to help the Mike. The fade along the sideline is open.'}}},
+rzsnag:{name:'Snag (red zone)',me:'QB',key:'$',read:'The flat defender in the triangle.',role:'Corner route into the end zone, a snag sitting at the goal line, and the back to the flat. Throw opposite of the flat defender.',
+ form:FQH,base:{...QPASS,RB:[[240,232],[300,214]],WR2:[[330,184],[316,182]],H:[[300,170],[334,132]],TE:[[268,206]]},rec:['WR1','WR2','H','RB'],
+ opts:[{t:'Throw the corner route',r:'H',at:[336,128]},{t:'Throw the snag',r:'WR2',at:[316,182]},{t:'Throw the flat',r:'RB',at:[302,212]}],
+ tab:{c3:{a:1,m:{$:[[304,208]]},ex:'The flat defender widened with the back. The snag sits open inside him.'},
+  c2:{a:0,m:{C2:[[310,206]]},ex:'The corner squatted on the flat. The corner route lands in the end zone behind him.'},
+  c4:{a:1,m:{S:[[300,206]],$:[[322,132]]},ex:'The safety carried the corner route and the apex jumped the flat. The snag is open between them.'},
+  t2:{a:0,m:{C2:[[310,206]]},ex:'The corner jumped the flat: throw the corner route behind him.'},
+  c1:{a:2,m:{W:[[214,230],[268,216]]},ex:'Man: the linebacker on the back can\'t get to the flat in time.'},
+  c0:{a:2,ex:'Zero blitz: the flat is the hot throw.'}}},
+rzsmash:{name:'Smash (red zone)',me:'QB',key:'C2',read:'The corner: does he squat on the hitch or sink with the corner route?',role:'Hitch at the goal line, corner route into the end zone. Corner squats: throw the corner. Corner sinks: throw the hitch.',
+ form:FQH,base:{...QPASS,RB:[[206,236],[150,228]],WR2:[[338,190]],H:[[300,168],[332,132]],TE:[[268,206]]},rec:['WR1','WR2','H','RB'],
+ opts:[{t:'Throw the corner route',r:'H',at:[338,126]},{t:'Throw the hitch',r:'WR2',at:[338,188]},{t:'Check down to the back',r:'RB',at:[150,228]}],
+ tab:{c2:{a:0,m:{C2:[[334,188]]},ex:'The corner squatted on the hitch. The corner route is open in the back of the end zone.'},
+  c3:{a:1,m:{$:[[296,174]]},ex:'The corner sank into the end zone with the corner route. The hitch is open at the goal line: catch it and fall forward.'},
+  c4:{a:1,m:{$:[[318,132]]},ex:'The safety carried the corner route and the corner stayed deep. Take the hitch.'},
+  t2:{a:0,m:{C2:[[334,188]]},ex:'The corner jumped the hitch: throw the corner route over him.'},
+  c1:{a:0,m:{$:[[296,180],[318,140]]},ex:'Man: the nickel has inside leverage, and the corner route breaks away from him.'},
+  c0:{a:1,ex:'Zero blitz: the hitch is the hot throw.'}}},
+rzmesh:{name:'Mesh (red zone)',me:'QB',key:'M',read:'Man or zone, then the linebackers on the crossers.',role:'Shallow crossers rub at the goal line with a corner route behind them. Man: hit the crosser running away. Zone: hit the one sitting down. Linebackers jump the crossers: throw the corner.',
+ form:FQ,base:{...QPASS,RB:[[206,236],[296,214]],WR1:[[50,190],[170,184]],TE:[[262,190],[190,178]],WR2:[[338,170],[332,140]]},rec:['WR1','WR2','TE','RB'],
+ opts:[{t:'Throw the crossing route',r:'WR1',at:[246,184]},{t:'Throw the corner route',r:'WR2',at:[346,128]},{t:'Check down to the back',r:'RB',at:[300,212]}],
+ tab:{c1:{a:0,m:{C1:[[60,190],[140,192]]},ex:'The corner chasing the crosser got caught in the rub. Hit the crosser running away from him.'},
+  c3:{a:0,at:{0:[188,184]},ex:'The linebackers sat in their areas. The crosser settles in the window between them at the goal line.'},
+  c2:{a:1,m:{W:[[166,184]],M:[[190,180]],S:[[222,182]],C2:[[322,190]]},ex:'The linebackers jumped the crossers and the corner squatted. The corner route is open in the end zone.'},
+  c4:{a:2,m:{W:[[160,186]],S:[[232,184]],C2:[[332,130]]},ex:'The underneath defenders squeezed the crossers and the corner capped the corner route. Check it down.'},
+  t2:{a:0,at:{0:[194,184]},ex:'The Mike dropped into the end zone, emptying the middle at the goal line. The crosser sits right there.'},
+  c0:{a:0,at:{0:[200,184]},ex:'Zero blitz: the first crosser is your hot throw.'}}},
+rzslant:{name:'Slant-flat at the goal line',me:'QB',key:'$',read:'The defender between the slant and the flat.',role:'Quick slant inside, flat outside. Throw opposite of the flat defender. The slant has to be on time: the window is tiny.',
+ form:FQH,base:{...QPASS,RB:[[206,236],[150,228]],WR2:[[330,192],[302,176]],H:[[318,202],[340,198]],TE:[[268,206]]},rec:['WR1','WR2','H','RB'],
+ opts:[{t:'Throw the slant',r:'WR2',at:[300,176]},{t:'Throw the flat',r:'H',at:[342,198]},{t:'Check down to the back',r:'RB',at:[150,228]}],
+ tab:{c3:{a:1,m:{$:[[298,178]]},ex:'The flat defender walled off the slant, so the flat is open outside him.'},
+  c2:{a:0,m:{S:[[262,174]]},ex:'The corner squatted on the flat and the Sam is late under the slant. Throw it on time.'},
+  c4:{a:1,m:{$:[[302,174]]},ex:'The safety drove down on the slant. The flat is open.'},
+  c1:{a:0,m:{C2:[[336,196],[330,190]]},ex:'Man with outside leverage: the slant breaks away from the corner.'},
+  t2:{a:2,m:{S:[[296,176]],C2:[[332,196]]},ex:'The slant and the flat are both covered: check it down.'},
+  c0:{a:0,ex:'Zero blitz: the slant is the quickest throw. Get it out right away.'}}},
+rzstack:{name:'Stack release',me:'QB',key:'C2',read:'Man or zone on the stacked receivers.',role:'Two receivers stacked: the front one runs a corner route, the back one runs an out underneath. Against man the stack creates a rub; against zone, read the corner.',
+ form:{...FQ,H:[334,218]},base:{...QPASS,RB:[[206,236],[150,228]],WR2:[[338,176],[340,136]],H:[[322,200],[344,192]],TE:[[268,206]]},rec:['WR1','WR2','H','RB'],
+ opts:[{t:'Throw the out',r:'H',at:[346,190]},{t:'Throw the corner route',r:'WR2',at:[346,126]},{t:'Check down to the back',r:'RB',at:[150,228]}],
+ tab:{c1:{a:0,m:{$:[[336,210],[330,200]]},ex:'Man: the defender on the back receiver got caught behind the stack. The out is wide open.'},
+  c0:{a:0,ex:'Zero blitz: the out is quick and the stack frees it.'},
+  c2:{a:1,m:{C2:[[334,192]]},ex:'The corner squatted on the out. The corner route is open behind him in the end zone.'},
+  t2:{a:1,m:{C2:[[334,192]]},ex:'The corner jumped the out: throw the corner route over him.'},
+  c3:{a:0,ex:'The corner sank with the corner route into the end zone. The out is open underneath.'},
+  c4:{a:2,m:{C2:[[334,132]],S:[[330,192]]},ex:'The corner capped the corner route and the apex sat on the out. Check it down.'}}}};
+for(const [k,C] of Object.entries(RZC)){PLAYS[k]=withRZ(()=>covGen(C));PLAYS[k].sc.forEach(x=>x.rz=1)}
+PLAYS.rzfade.rn.WR2='fade';
+SYS.qbrz={name:'Red zone',pos:'qb',rz:true,form:{QB:[180,236],RB:[206,236]},plays:Object.keys(RZC).map(k=>({k}))};
+
 SYS.rbx={name:'More run schemes',pos:'rb',form:{QB:[180,228],RB:[180,262]},plays:['trp','wham','duo','spz','ppl'].map(k=>({k}))};
 PLAYS.dopt.carrier='QB';SYS.qbr.plays.push({k:'spo'},{k:'tro'});SYS.wr1.plays.push({k:'jet'});SYS.samrun.plays.push({k:'dopt'});
 
@@ -2471,6 +2539,7 @@ function field(){
  for(let y=20;y<300;y+=40)mk('line',{x1:0,y1:y,x2:360,y2:y,stroke:'#fff','stroke-opacity':.22,'stroke-width':1.5});
  for(let y=28;y<300;y+=8){mk('line',{x1:138,y1:y,x2:146,y2:y,stroke:'#fff','stroke-opacity':.18});mk('line',{x1:214,y1:y,x2:222,y2:y,stroke:'#fff','stroke-opacity':.18})}
  if(P&&SYS[sys].gl){mk('rect',{x:0,y:0,width:360,height:184,fill:'#1a5a33'});mk('line',{x1:0,y1:184,x2:360,y2:184,stroke:'#fff','stroke-width':3});const t=mk('text',{x:180,y:120,'text-anchor':'middle',fill:'#fff','fill-opacity':.25,'font-family':'Barlow Condensed','font-weight':700,'font-size':34});t.textContent='END ZONE'}
+ if(P&&SYS[sys].rz){mk('rect',{x:0,y:0,width:360,height:100,fill:'#18291e'});mk('rect',{x:0,y:100,width:360,height:50,fill:'#1a5a33'});mk('line',{x1:0,y1:150,x2:360,y2:150,stroke:'#fff','stroke-width':3});mk('line',{x1:0,y1:100,x2:360,y2:100,stroke:'#fff','stroke-width':2});const t=mk('text',{x:180,y:132,'text-anchor':'middle',fill:'#fff','fill-opacity':.25,'font-family':'Barlow Condensed','font-weight':700,'font-size':26});t.textContent='END ZONE';const u=mk('text',{x:352,y:96,'text-anchor':'end',fill:'#fff','fill-opacity':.45,'font-size':9,'font-family':'Barlow Condensed,sans-serif','font-weight':700});u.textContent='END LINE · ball at the 10';const v=mk('text',{x:352,y:146,'text-anchor':'end',fill:'#fff','fill-opacity':.45,'font-size':9,'font-family':'Barlow Condensed,sans-serif','font-weight':700});v.textContent='GOAL LINE'}
  mk('line',{x1:0,y1:200,x2:360,y2:200,stroke:'#9fd0ff','stroke-width':2,'stroke-dasharray':'6 5','stroke-opacity':.8});
 }
 function draw(){
@@ -2504,8 +2573,8 @@ function preCov(g){const c=sc.cov,K=CVG[c],me=P.me,Z=ZLAB[c]||{},my=sc.my||{},ov
  for(const d of BLZ||[]){if(!pos[d]||!pos.QB)continue;const a=pos[d],b=pos.QB,mine=d===me,ex=a[0]+(b[0]-a[0])*.55,ey=a[1]+(b[1]-a[1])*.55;mk('line',{x1:a[0],y1:a[1],x2:ex,y2:ey,stroke:mine?'#d4af37':'#ff8a80','stroke-opacity':.9,'stroke-width':1.8,'marker-end':'url(#rarr)'},g)}
  const lg=mk('text',{x:6,y:294,fill:'#fff','fill-opacity':.8,'font-size':9,'font-family':'Barlow Condensed,sans-serif','font-weight':700},g);lg.textContent=`${K.n}: ${K.man?'man (lines to each receiver)'+(BLZ&&BLZ.length?', blitzers (arrows)':''):'zone (bubbles of responsibility)'+(BLZ&&BLZ.length?', pressure (arrow)':'')}`}
 function preRoutes(){window._pre&&window._pre.remove();window._pre=null;if(opt.routes==='off')return;
- if(SYS[sys].def){if(!sc||!sc.cov)return;const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,svg.children[1]||null);preDefs();preCov(g);return}
- const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,svg.children[1]||null);preDefs();
+ if(SYS[sys].def){if(!sc||!sc.cov)return;const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,window._bx||svg.children[1]||null);preDefs();preCov(g);return}
+ const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,window._bx||svg.children[1]||null);preDefs();
  if(false){const d=mk('defs',{});const m=mk('marker',{id:'rarr',viewBox:'0 0 8 8',refX:6,refY:4,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},d);mk('path',{d:'M0,0 L8,4 L0,8 z',fill:'#f0dfa0'},m);svg.insertBefore(d,svg.firstChild)}
  const ids=['WR1','WR2','H','Y','TE','RB'].concat(ballMode()==='run'&&P.me!=='QB'?[]:[]);
  for(const id of ids){const mv=P.base[id];if(!mv||!pos[id])continue;const pts=[pos[id],...mv.map(Mp)];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(L<14)continue;
