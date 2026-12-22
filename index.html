@@ -340,7 +340,9 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <ul>
 <li><b>Quarterback:</b> Practice → <b>Pass game</b>. Curl-flat, smash, four verticals, mesh, stick and flood each have one look per coverage.</li>
 <li><b>Receiver and tight end:</b> the plays ending in "vs coverage". Against zone, sit down in the window. Against man, break away from the defender.</li>
-<li><b>Corner, safety and linebacker:</b> the <b>Coverage calls</b> group. You get the call before the snap ("Call: Cover 3"); the offense runs a random concept, and your job comes from the call plus the routes.</li>
+<li><b>Corner, safety and linebacker:</b> the <b>Coverage calls</b> groups (corner, strong safety, free safety, Mike and Sam), plus <b>Run fits by coverage</b>: your run job (force, alley, deep or man) changes with the call, on runs toward you and away.</li>
+<li><b>Left side:</b> set Options → <b>Direction</b> to Random and every rep can flip, so you learn both sides.</li>
+<li> You get the call before the snap ("Call: Cover 3"); the offense runs a random concept, and your job comes from the call plus the routes.</li>
 <li><b>Drill one coverage:</b> Options → <b>Coverage</b> → pick it. Set it back to <b>Mixed</b> for game-like variety.</li>
 <li>With <b>Pre-snap ID</b> on, offensive coverage reps ask "one-high or two-high?" before the snap. That's the first clue to the coverage.</li>
 </ul>
@@ -1866,9 +1868,9 @@ const DROLE={
 function dcovGen(k,me){
  const C=CONC[k],D=DESC[k],R0=DROLE[me],sc=[];
  for(const c of Object.keys(C.tab)){
-  const {df,m,rpath}=defMoves(C,c);delete m[me];
+  const {df,m,rpath}=defMoves(C,c);const mm=m[me];delete m[me];
   const end=r=>{const p=rpath(r);return p[p.length-1]};
-  const R=R0.rule(c,D,C,end);R.trail=(rpath(me==='$'?D.r2:'WR2').slice(1).map(p=>[p[0]+5,p[1]+7]));R.p2=end(D.r2);
+  const R=R0.rule(c,D,C,end);R.trail=(me==='C2'||me==='$')?rpath(me==='$'?D.r2:'WR2').slice(1).map(p=>[p[0]+5,p[1]+7]):(mm&&mm.length?mm:[[BASE[me][0],BASE[me][1]-10]]);R.p2=end(D.r2);
   let open=R.open,to;if(!open){const q=C.opts[C.tab[c].a];open=q.r;to=(C.tab[c].at&&C.tab[c].at[C.tab[c].a])||q.at}else to=end(open);
   const opts=R0.opts.map((t,i)=>{const p=R0.path(i,c,R),e=p[p.length-1];
    if(i===R.a)return me==='M'&&i===3?o(t,p,1,{QB:[[182,250]]}):o(t,p,1,{BALL:[[e[0]-2,e[1]-2]]});
@@ -1881,6 +1883,93 @@ for(const [me,pos,sk] of [['C2','cb','cbcov'],['$','s','scov'],['M','lb','lbcov'
  const ks=Object.keys(CONC).filter(k=>k[0]==='q');
  for(const k of ks)PLAYS['d'+me.replace('$','S')+k]=dcovGen(k,me);
  SYS[sk]={name:'Coverage calls',def:true,front:'43',me,pos,form:{},plays:ks.map(k=>({k:'d'+me.replace('$','S')+k}))};
+}
+/* ---------- Coverage engine, part 3: more QB concepts, Sam and free safety, run fits by coverage ---------- */
+Object.assign(CONC,{
+qsf:{name:'Slant-flat',me:'QB',key:'$',read:'The defender between the slant and the flat.',role:'High-low on the flat defender: he widens, throw the slant; he walls the slant, throw the flat. Nothing open: check it down.',
+ form:FQH,base:{...QPASS,RB:[[206,236],[150,228]],WR2:[[330,190],[302,172]],H:[[318,202],[340,196]],TE:[[268,206]]},rec:['WR1','WR2','H','RB'],
+ opts:[{t:'Throw the slant',r:'WR2',at:[300,172]},{t:'Throw the flat',r:'H',at:[342,196]},{t:'Check down to the back',r:'RB',at:[150,228]}],
+ tab:{c3:{a:1,m:{$:[[298,174]]},ex:'The curl-flat defender walled off the slant, so the flat is open outside him.'},
+  c2:{a:0,m:{S:[[262,168]]},ex:'The corner squatted on the flat and the Sam is late getting under the slant. Throw the slant into the window behind him.'},
+  c4:{a:1,m:{$:[[302,170]]},ex:'The safety saw #2 go flat and drove down on the slant. The flat is open.'},
+  c1:{a:0,m:{C2:[[336,196],[330,186]]},ex:'Man with outside leverage: the corner is playing outside, so the slant breaks away from him.'},
+  t2:{a:2,m:{S:[[296,172]],C2:[[332,190]]},ex:'The Sam sank under the slant and the corner squatted on the flat. Both are covered: check it down.'},
+  c0:{a:0,ex:'Zero blitz: the slant is the quickest throw. Get it out before the rush arrives.'}}},
+qhot:{name:'Hot read',me:'QB',key:'S',read:'Count the rushers before and after the snap. More rushers than blockers means throw hot.',role:'If a blitzer comes free, throw hot to the slot right away. No blitz: work the dig, then the go.',
+ form:FQH,base:{...QPASS,RB:[[206,236]],WR2:[[336,150],[312,146]],H:[[300,186]],WR1:[[30,120],[34,60]],TE:[[268,206]]},rec:['WR1','WR2','H'],
+ opts:[{t:'Throw hot to the slot',r:'H',at:[300,184]},{t:'Throw the dig',r:'WR2',at:[272,146]},{t:'Throw the go to the left',r:'WR1',at:[34,60]}],
+ tab:{c0:{a:0,ex:'Zero blitz: more rushers than blockers and nobody free in coverage. Throw hot right away.'},
+  c1:{a:0,m:{W:[[200,214],[192,236]]},ex:'The Will blitzed and nobody blocked him. The slot is your hot throw: get it out now.'},
+  c3:{a:0,m:{S:[[230,214],[200,236]]},ex:'A fire zone: the Sam blitzed and a lineman dropped. The slot is hot in the space the Sam left.'},
+  c2:{a:1,m:{S:[[236,168]]},ex:'No blitz. The dig settles in the hole behind the linebackers and in front of the safeties.'},
+  t2:{a:1,m:{S:[[236,168]]},ex:'No blitz, and the Mike ran to the deep middle. The dig sits underneath him.'},
+  c4:{a:0,m:{S:[[322,184]]},ex:'No blitz, and the outside linebacker widened. The slot\'s quick route sits in the open window inside him.'}}},
+qps:{name:'Play-action shot',me:'QB',key:'F',read:'The safeties after the run fake: did they bite?',role:'Sell the fake, then read the safeties. They bite: throw the post behind them. They stay deep: take the crosser underneath.',
+ form:{QB:[180,228],RB:[180,262]},base:{...QPASS,QB:[[188,232],[180,250]],RB:[[196,250],[214,232]],WR2:[[336,150],[300,96]],TE:[[262,190],[200,170]]},rec:['WR1','WR2','TE','RB'],
+ opts:[{t:'Throw the post',r:'WR2',at:[296,90]},{t:'Throw the crosser',r:'TE',at:[196,168]},{t:'Throw it away',r:'WR1',at:[10,150]}],
+ tab:{c3:{a:0,m:{F:[[186,124]]},ex:'The free safety bit on the run fake and came downhill. The post is open behind him.'},
+  c1:{a:1,ex:'The free safety stayed deep over the post. Take the crosser underneath: he\'s running away from his man.'},
+  c2:{a:0,ex:'Two-high: the post splits the safeties and the middle of the field is open.'},
+  t2:{a:1,m:{M:[[190,96]]},ex:'The Mike ran to the deep middle and took the post away. The crosser is open in the space he left.'},
+  c4:{a:0,m:{$:[[250,150]],F:[[150,150]]},ex:'Quarters safeties are run defenders. Both bit on the fake, so the post is wide open.'},
+  c0:{a:0,ex:'Zero: nobody deep. The post is one-on-one with no help over the top.'}}}});
+for(const k of ['qsf','qhot','qps'])PLAYS[k]=covGen(CONC[k]);
+Object.assign(DESC,{qsf:{n1:'slant',v1:0,n2:'flat',r2:'H',v2:0},qhot:{n1:'dig',v1:0,n2:'quick slant',r2:'H',v2:0},qps:{n1:'post',v1:1,n2:'crosser',r2:'TE',v2:0}});
+DROLE.F={name:'Free safety',key:'QB',read:'The call first, then the quarterback and the deepest routes.',role:'Know your job in the call: deep middle (Cover 1 and 3), deep half (Cover 2 and Tampa 2), quarters (read #2) or man (Cover 0).',
+ opts:['Play the deep middle','Take your deep half','Read #2 and play quarters','Run with your man'],
+ rule(c){return {c1:{a:0,ex:'Cover 1: you\'re the only deep defender. Stay in the middle, deeper than the deepest route, and help everyone.'},c3:{a:0,ex:'Cover 3: you own the deep middle third. Stay between the seams and break when the ball is thrown.'},c2:{a:1,ex:'Cover 2: you have the deep half on your side. Stay over the top of the widest vertical.'},t2:{a:1,ex:'Tampa 2: you have the deep half; the Mike takes the middle between you and the other safety.'},c4:{a:2,ex:'Quarters: read #2 on your side. Vertical, carry him; short, help over #1.'},c0:{a:3,ex:'Cover 0: no deep safety. You\'re in man on your receiver, with no help behind you.'}}[c]},
+ path:(a,c,R)=>[[[180,74]],[[96,80]],[[130,100]],R.trail][a]};
+DROLE.S={name:'Sam (outside linebacker)',key:'TE',read:'The call first, then #2 or #3 coming at you.',role:'Know your job in the call: hook-curl, the flat (as the quarters apex), man on the tight end, or blitz.',
+ opts:['Widen to the flat','Sink under the curl or stick window','Run with your man','Blitz off the edge'],
+ rule(c,D){if(c==='c0')return {a:3,ex:'Cover 0: you\'re a blitzer. Come off the edge and get home fast.'};if(c==='c1')return {a:2,ex:'Cover 1: you\'re in man on the tight end or back. Stay on him wherever he goes.'};
+  if(c==='c4')return /flat/.test(D.n2)?{a:0,ex:`Quarters: you're the apex defender. #2 went to the ${D.n2}, so widen with him.`}:{a:1,ex:`Quarters: #2 didn't go to the flat (${D.n2}), so sink under the inside window.`};
+  return {a:1,ex:`${CVG[c].n}: you're a hook-curl defender. Sink under the curl and stick window, wall off crossers and read the quarterback.`}},
+ path:null};
+DROLE.S.path=(a,c,R)=>[[[322,186]],[[262,166]],R.trail,[[226,228]]][a];
+/* rebuild the defensive coverage groups with every concept and role */
+{const ks=Object.keys(CONC).filter(k=>k[0]==='q');
+ for(const [me,pos,sk,nm] of [['C2','cb','cbcov','Coverage calls'],['$','s','scov','Coverage calls: strong safety'],['F','s','fscov','Coverage calls: free safety'],['M','lb','lbcov','Coverage calls: Mike'],['S','lb','samcov','Coverage calls: Sam']]){
+  const id=k=>'d'+me.replace('$','SS')+k;
+  for(const k of ks)PLAYS[id(k)]=dcovGen(k,me);
+  SYS[sk]={name:nm,def:true,front:'43',me,pos,form:{},plays:ks.map(k=>({k:id(k)}))};}}
+/* Run fits that change with the coverage */
+const RUNO={C2:['Force: squeeze the edge and turn it inside','Fill the alley inside the force','Stay deep, then rally','Play your man until he blocks, then fill'],
+ $:['Force: set the edge and turn it inside','Fill the alley (or cutback) inside-out','Stay deep, then rally','Play your man; if he blocks, fill'],
+ S:['Set the edge (force)','Fill your gap inside','Drop to your pass zone','Play your man; if he blocks, fill']};
+RUNO.F=RUNO.$;
+const MANF='Man: your receiver is your key. When he blocks, that\'s run: shed and fill.';
+const RUNR={
+ C2:{t:{c2:[0,'Cover 2 corners are the force. Squeeze the edge, keep outside leverage and turn the ball back inside to your help.'],t2:[0,'Tampa 2 corners are the force, like Cover 2. Set the edge and turn it inside.'],c3:[2,'Cover 3: you have the deep third. Stay deep until the ball is past the line, then rally. The rotated safety is the force.'],c4:[2,'Quarters corners are pass-first. The safety and the apex linebacker handle the alley and the edge; stay over #1, then rally.'],c1:[3,MANF],c0:[3,MANF+' No help behind you.']},
+  a:{c2:[2,'The run is going away. Stay deep and check for the reverse, bootleg or throwback, then take a deep pursuit angle.'],t2:[2,'Run away: stay deep for the throwback, then pursue.'],c3:[2,'Run away: stay in your deep third for the throwback, then pursue.'],c4:[2,'Run away: stay over #1 for the play-action, then pursue.'],c1:[3,'Man: stay with your receiver. Throwbacks and play-action come off runs away from you.'],c0:[3,'Man: stay with your receiver; no help behind you.']}},
+ $:{t:{c3:[0,'Cover 3: you rotated down, which makes you the force. Set the edge and turn the run inside.'],c2:[1,'Deep half: the corner is the force, so you fill the alley inside him once it\'s clearly a run.'],t2:[1,'Tampa 2: the corner forces; you fill the alley inside him.'],c4:[1,'Quarters: you\'re the alley player. Read run and fill fast, inside-out.'],c1:[3,MANF],c0:[3,MANF]},
+  a:{c3:[0,'Cover 3, run away: you\'re the backside force. Stay home and contain the bootleg or reverse.'],c2:[2,'Deep half, run away: stay deep for the throwback, then pursue.'],t2:[2,'Run away: stay deep, then pursue.'],c4:[1,'Quarters, run away: fill the cutback lane, inside-out.'],c1:[3,'Man: stay with your receiver until he blocks.'],c0:[3,'Man: stay with your receiver until he blocks.']}},
+ F:{t:{c3:[2,'Deep middle: you\'re the last line. Stay deep until the ball crosses, then rally inside-out.'],c1:[2,'Cover 1 deep middle: last line. Rally once the ball is past the line.'],c2:[2,'Deep half, run away from your side: stay deep for the throwback, then pursue.'],t2:[2,'Run away from your side: stay deep, then pursue.'],c4:[1,'Quarters, run away from you: fill the cutback lane.'],c0:[3,MANF]},
+  a:{c2:[1,'Deep half on your side: the corner forces, you fill the alley inside him.'],t2:[1,'Run to your side: fill the alley inside the corner.'],c4:[1,'Quarters: you\'re the alley player on your side. Fill fast.'],c3:[2,'Deep middle: stay deep as the last line, then rally.'],c1:[2,'Deep middle: stay deep as the last line, then rally.'],c0:[3,MANF]}},
+ S:{t:{c2:[1,'Cover 2: the corner is the force outside you. Fill your gap and spill the ball to him.'],t2:[1,'Tampa 2: the corner is the force. Fill your gap inside.'],c3:[1,'Cover 3: the rotated safety is the force. Fill your gap inside him.'],c4:[0,'Quarters: you\'re the apex player, so you set the edge.'],c1:[3,MANF],c0:[1,'Cover 0: you\'re blitzing. Attack your gap and blow it up.']},
+  a:{c2:[1,'Run away: squeeze inside, check the cutback and the bootleg, then pursue.'],t2:[1,'Run away: squeeze and pursue; watch the cutback.'],c3:[1,'Run away: squeeze and check the cutback.'],c4:[1,'Run away: squeeze, check the cutback, then pursue.'],c1:[3,'Man: stay on the tight end until he blocks.'],c0:[1,'Cover 0: blitz your gap from the backside and chase.']}}};
+function runGen(me,dir){
+ const R=dir==='t'?1:-1,X=x=>dir==='t'?x:360-x,rx=dir==='t'?300:60,sc=[],P0=[[X(214),250],[X(262),236],[X(300),214]];
+ const base={...shift(8*R,-4),QB:[[X(188),236]],RB:P0,WR2:[[334,176]],WR1:[[30,176]]};
+ for(const c of ['c3','c2','c4','t2','c1','c0']){
+  const K=CVG[c],df={...K.df},st=d=>df[d]||BASE[d],m={};
+  for(const d of ['C1','C2','F','$','W','M','S'])if(d!==me){const s0=st(d);m[d]=[[s0[0]+(rx-s0[0])*.35,s0[1]+(200-s0[1])*.3]]}
+  for(const d of ['E1','T1','T2','E2'])m[d]=[[BASE[d][0]+6*R,BASE[d][1]+4]];
+  const s0=st(me),fr=me==='F'?(dir==='a'):(dir==='t');
+  const P=fr?[[[X(322),198]],[[X(294),184]],[[s0[0],Math.min(s0[1],120)-6]],[[X(300),196]]]:[[[X(250),214]],[[X(206),194]],[[s0[0],Math.min(s0[1],120)]],[[s0[0]+(me==='C2'?0:-20),s0[1]+20]]];
+  if(me==='S'){P[1]=fr?[[X(262),198]]:[[X(212),200]];P[2]=[[s0[0],164]]}
+  if(me==='F'){const Y=x=>dir==='a'?x:360-x;P[0]=[[Y(38),198]];P[1]=fr?[[Y(70),186]]:[[180,192]];P[2]=[[180,96]]}
+  const [a,ex]=RUNR[me][dir][c],lane=dir==='t';
+  const brk=[[[X(328),196],[X(334),110]],[[X(292),178],[X(288),100]],[[X(312),150],[X(316),80]],[[X(296),180],[X(292),110]]][a];
+  const opts=RUNO[me].map((t,i)=>{const e=P[i][P[i].length-1];
+   if(i===a)return o(t,P[i],1,{RB:[[Math.abs(e[0]-P0[2][0])<50&&e[1]>170?e[0]-3:P0[2][0],204]]});
+   return o(t,P[i],0,{RB:brk})});
+  sc.push({cov:c,call:K.n,df,m,blocks:[],opts,ex:`${K.n}, run ${dir==='t'?'toward you':'away from you'}. ${ex}`});
+ }
+ return {type:'Run',name:`${dir==='t'?'Run toward you':'Run away'}${me==='F'?' (free safety)':me==='$'?' (strong safety)':''}`,me,key:'RB',read:'The call first, then the backfield and the blockers: low linemen mean run.',role:'Your run job depends on the coverage call: force, alley, deep, or man until he blocks.',form:{QB:[180,228],RB:[180,262]},base,sc};
+}
+for(const [me,pos,sk] of [['C2','cb','cbrun'],['$','s','srun'],['S','lb','samrun']]){
+ const ps=me==='$'?[['$','t'],['$','a'],['F','t'],['F','a']]:[[me,'t'],[me,'a']];
+ SYS[sk]={name:'Run fits by coverage',def:true,front:'43',me,pos,form:{},plays:ps.map(([m2,d])=>{const k='r'+m2.replace('$','SS')+d;PLAYS[k]=runGen(m2,d);return {k}})};
 }
 
 const NS='http://www.w3.org/2000/svg';
@@ -2464,7 +2553,7 @@ function covSvg(c){
  for(const id of DIDS){const p=d(id);el.push(`<text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-weight="700" font-size="14" font-family="Barlow Condensed,sans-serif">${DL[id]}</text>`)}
  return `<svg viewBox="0 20 360 220" role="img" aria-label="${c.t} diagram"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd25c"/></marker></defs>${el.join('')}</svg>`;
 }
-function beatIt(t){const c=Object.keys(CVG).find(k=>CVG[k].n===t);if(!c)return '';const L=['qcf','qsm','qfv','qmesh','qstk','qfl'].map(k=>`<li><b>${PLAYS[k].name}:</b> ${PLAYS[k].copts[PLAYS[k].cv[c].a].replace(/^Throw the /,'throw the ').replace(/^Check down/,'check down')}.</li>`).join('');return `<dt>Pass concepts against it</dt><dd><ul>${L}</ul>Practice it: Quarterback → Practice → Options → Coverage.</dd>`}
+function beatIt(t){const c=Object.keys(CVG).find(k=>CVG[k].n===t);if(!c)return '';const L=['qcf','qsm','qfv','qmesh','qstk','qfl','qsf','qhot','qps'].map(k=>`<li><b>${PLAYS[k].name}:</b> ${PLAYS[k].copts[PLAYS[k].cv[c].a].replace(/^Throw the /,'throw the ').replace(/^Check down/,'check down')}.</li>`).join('');return `<dt>Pass concepts against it</dt><dd><ul>${L}</ul>Practice it: Quarterback → Practice → Options → Coverage.</dd>`}
 $('#covcards').innerHTML=COV.map(c=>c.mz?`<div class="card tp" data-t="${c.t}"><h3>Man vs zone</h3><div class="two">
 <div><p class="cue" style="font-size:18px">Man</p><p>Each defender covers one player wherever he goes.</p><p><b>Tells:</b> defenders follow motion across the formation; corners press or align with eyes on the receiver.</p><p><b>For a back:</b> a linebacker usually has you. Win with speed and leverage.</p></div>
 <div><p class="cue" style="font-size:18px">Zone</p><p>Each defender covers an area and breaks on the ball.</p><p><b>Tells:</b> defenders watch the quarterback; motion causes a shift or rotation, not a defender running with it.</p><p><b>For a back:</b> find the window between defenders and sit down in it.</p></div></div>
