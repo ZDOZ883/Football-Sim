@@ -2274,6 +2274,125 @@ dedrop:{type:'Pass',name:'Zone blitz: drop or rush',me:'E2',key:'H',read:'The ca
 SYS.de1={name:'Edge',def:true,front:'43',me:'E2',pos:'de',form:{},plays:['dere','dezr','deboot','derush','dedrop'].map(k=>({k}))};
 SYS.dl1.name='Defensive tackle';
 
+/* ---------- Route reads vs coverage (receiver, tight end, running back) ---------- */
+const DNAME={C1:'corner',C2:'corner',F:'free safety',$:'strong safety',W:'Will',M:'Mike',S:'Sam'};
+function recvGen(k,r,title){
+ const C=CONC[k],full=[C.form[r]||BASE[r],...C.base[r]],isRB=r==='RB';
+ let L=[0];for(let i=1;i<full.length;i++)L.push(L[i-1]+Math.hypot(full[i][0]-full[i-1][0],full[i][1]-full[i-1][1]));
+ const tot=L[L.length-1],cut=tot*.62;let bi=1;while(bi<L.length-1&&L[bi]<cut)bi++;const f=(cut-L[bi-1])/((L[bi]-L[bi-1])||1);
+ const B=[full[bi-1][0]+(full[bi][0]-full[bi-1][0])*f,full[bi-1][1]+(full[bi][1]-full[bi-1][1])*f],E=full[full.length-1];
+ const stem=[...full.slice(1,bi),B],rest=full.slice(bi);
+ const pv=full[full.length-2],dl=Math.hypot(E[0]-pv[0],E[1]-pv[1])||1,dx=(E[0]-pv[0])/dl,dy=(E[1]-pv[1])/dl;
+ const run=[Math.max(14,Math.min(346,E[0]+dx*46)),Math.max(40,Math.min(206,E[1]+dy*46))];
+ const hot=isRB?[200,232]:[B[0]+(180-B[0])*.12,Math.min(B[1]+10,198)];
+ const OPT=isRB?['Settle in the flat, facing the quarterback','Keep running away from your man','Stay in and block the blitzer']:['Settle in the open window','Keep running away from your defender','Break it off short: you\'re hot'];
+ const base={...C.base,[r]:stem},sc=[];
+ for(const c of Object.keys(C.tab)){
+  const {df,m,asg,blz}=defMoves({...C,base:{...C.base,[r]:stem}},c);const K=CVG[c];
+  const fin=d=>(m[d]&&m[d].length?m[d][m[d].length-1]:(df[d]||BASE[d]));
+  const zd=['C1','C2','F','$','W','M','S'].filter(d=>!(K.blitz||[]).includes(d)&&Math.abs(fin(d)[1]-E[1])<46);
+  const lft=zd.filter(d=>fin(d)[0]<E[0]).sort((a,b)=>fin(b)[0]-fin(a)[0])[0],rgt=zd.filter(d=>fin(d)[0]>=E[0]).sort((a,b)=>fin(a)[0]-fin(b)[0])[0];
+  let wx=E[0];if(lft&&rgt)wx=(fin(lft)[0]+fin(rgt)[0])/2;else if(lft)wx=Math.min(346,fin(lft)[0]+40);else if(rgt)wx=Math.max(14,fin(rgt)[0]-40);
+  wx=Math.max(E[0]-40,Math.min(E[0]+40,wx));const win=[wx,E[1]];
+  const a=K.man?(K.blitz?2:1):0,mine=(asg||[]).find(x=>x[1]===r),dn=mine?DNAME[mine[0]]:'defender';
+  const P3=[[...rest,win],[...rest,run],[hot]],ends=[win,run,hot];
+  const near=pt=>['C1','C2','F','$','W','M','S'].filter(d=>!(blz||[]).includes(d)).sort((x,y)=>Math.hypot(fin(x)[0]-pt[0],fin(x)[1]-pt[1])-Math.hypot(fin(y)[0]-pt[0],fin(y)[1]-pt[1]))[0];
+  const opts=OPT.map((t,i)=>{const e=ends[i];if(i===a)return o(t,P3[i],1,isRB&&i===2?{}:{BALL:[e]});const d=near(e);return o(t,P3[i],0,{[d]:[[e[0]+3,e[1]+2]],BALL:[e]})});
+  const ex=a===0?(lft&&rgt?`Zone: the ${DNAME[lft]} and the ${DNAME[rgt]} are sitting in their areas. Settle in the window between them and face the quarterback.`:`Zone: the defenders dropped to their areas. Settle in the open space${lft||rgt?' away from the '+DNAME[lft||rgt]:''} and face the quarterback.`)
+   :a===1?`Man: the ${dn} is running with you. Don't stop, or he catches up. Keep running away from him and catch it on the move.`
+   :isRB?'Zero blitz: more rushers than blockers. Stay in and pick up the blitzer so the quarterback can get the ball out.':'Zero blitz: more rushers than blockers and nobody deep. Break it off and get your head around now; the ball is coming right away.';
+  sc.push({cov:c,df,m,man:asg,blz,blocks:[],opts,ex:`${K.n}. ${ex}`});
+ }
+ return {type:'Pass',name:title,me:r,key:'M',read:'Man or zone? Then where the open space is.',role:'Zone: settle in the window and face the quarterback. Man: keep running away from your defender. Zero blitz: break it off and look for the ball right away.',form:C.form,base,sc};
+}
+{const WRR=[['qmesh','WR1','Mesh: the crosser'],['qspc','H','Spacing: the sit route'],['qsnag','WR2','Snag: the snag route'],['qdrv','H','Drive: the shallow cross'],['qlev','H','Levels: the shallow in'],['qcf','WR2','Curl-flat: the curl'],['qdag','WR2','Dagger: the dig']];
+ const TER=[['qstk','TE','Stick: the stick route'],['qyx','TE','Y-cross: the deep cross'],['qmesh','TE','Mesh: the high crosser']];
+ const RBR=[['qyx','RB','Y-cross: the flat route'],['qsnag','RB','Snag: the flat route'],['qcf','RB','Curl-flat: the check-down']];
+ for(const [pos,sk,nm,L] of [['wr','wrcov','Route reads vs coverage',WRR],['te','tecov','Route reads vs coverage',TER],['rb','rbcov','Routes vs coverage',RBR]])
+  SYS[sk]={name:nm,pos,form:{QB:[180,236],RB:[206,236]},plays:L.map(([k,r,t])=>{const id='rr'+k+r;PLAYS[id]=recvGen(k,r,t);return {k:id}})};}
+
+/* ---------- More line reps ---------- */
+const SLO=['Take the defender in your gap','Block the man over you','Help the center'];
+const RCO=['Reach him by yourself','Combo with the tackle, then climb to the linebacker','Cut him off backside'];
+const STO=['Pass him inside and take the looper','Kick-slide and ride him past the quarterback','Chase him inside'];
+const TWO=['Slant hard into the tackle (go first)','Wait, then loop around the end','Rush straight at the guard'];
+const DCO=['Slant into the A gap','Lock out the guard and find the ball (two-gap)','Loop around the end'];
+const TPO=['Block the inside threat','Block the edge rusher','Release into your route'];
+const TDO=['Down-block the end','Down-block the linebacker inside','Kick out the end'];
+Object.assign(PLAYS,{
+olsl:{type:'Pass',name:'Slide or man protection',me:'RG',key:'S',read:'The protection call, then who comes in your gap.',role:'Slide call: you own the gap to your side, whoever comes. Man (big on big) call: block the defender lined up over you.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],TE:[[268,206]]},
+ sc:[
+ {call:'Slide right: you have your right gap',m:{T2:[[198,212]],S:[[232,214],[222,224]]},blocks:[['C','T2'],['RT','E2'],['LG','T1']],
+  opts:[o(SLO[0],[[222,220]],1,{}),o(SLO[1],[[200,218]],0,{S:[[196,242]]}),o(SLO[2],[[190,218]],0,{S:[[196,242]]})],
+  ex:'Slide right: you own your right gap. The tackle slanted inside to the center, and the Sam blitzed your gap. Take the Sam.'},
+ {call:'Man: big on big',m:{T2:[[212,212]],S:[[262,210]]},blocks:[['C','T1'],['RT','E2'],['RB','S']],
+  opts:[o(SLO[0],[[222,220]],0,{T2:[[200,242]]}),o(SLO[1],[[210,220]],1,{}),o(SLO[2],[[190,218]],0,{T2:[[200,242]]})],
+  ex:'Man protection: the tackle over you is yours. The Sam blitzing outside belongs to the back.'}
+ ]},
+olrc:{type:'Run',name:'Outside zone: reach or combo',me:'RG',key:'T2',read:'Where the tackle over you lines up: head-up or wide on your outside shoulder.',role:'Outside zone right. Head-up: reach him yourself. Wide outside shade: combo with the tackle, then climb to the linebacker.',
+ base:{QB:[[194,236]],RB:[[214,250],[262,236],[290,222]]},
+ sc:[
+ {m:{T2:[[208,196]],...shift(10,-4),RG:[[208,208]]},blocks:[['RT','E2'],['C','T1'],['LG','M']],
+  opts:[o(RCO[0],[[220,198]],1,{RB:[[296,214],[300,160],[302,110]]}),o(RCO[1],[[226,204],[236,166]],0,{T2:[[226,222]],RB:[[262,232]]}),o(RCO[2],[[198,202]],0,{T2:[[236,214]],RB:[[264,232]]})],
+  ex:'He lined up head-up on you. Take a hard lateral step and reach him yourself; the tackle needs to get to the end.'},
+ {m:{T2:[[228,196]],...shift(10,-4),RG:[[208,208]]},blocks:[['C','T1'],['LG','M']],
+  opts:[o(RCO[0],[[234,198]],0,{T2:[[250,214]],RB:[[262,232]]}),o(RCO[1],[[226,204],[244,166]],1,{RT:[[240,196]],RB:[[296,214],[300,160],[302,110]]}),o(RCO[2],[[198,202]],0,{T2:[[244,216]],RB:[[264,232]]})],
+  ex:'He\'s wide on your outside shoulder: too far to reach alone. Combo with the tackle until the tackle can take him over, then climb to the linebacker.'}
+ ]},
+olst:{type:'Pass',name:'Tackle: stunt pickup',me:'RT',key:'E2',read:'The end at the snap: does he rush outside or slant inside?',role:'End slants inside and the tackle loops: pass the end to your guard and take the looper. Straight speed rush: kick-slide and ride him past the quarterback.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],TE:[[268,206]]},
+ sc:[
+ {m:{E2:[[246,214],[226,218]],T2:[[230,214],[262,218]]},blocks:[['RG','E2'],['C','T1'],['LT','E1']],
+  opts:[o(STO[0],[[258,222]],1,{}),o(STO[1],[[264,232]],0,{T2:[[200,244]]}),o(STO[2],[[228,222]],0,{T2:[[200,244]]})],
+  ex:'A twist: the end slanted inside and the tackle looped around him. Pass the end to your guard and pick up the looper.'},
+ {m:{E2:[[290,224],[262,240]]},blocks:[['RG','T2'],['C','T1'],['LT','E1']],
+  opts:[o(STO[0],[[242,220]],0,{E2:[[196,248]]}),o(STO[1],[[262,234]],1,{E2:[[230,250]]}),o(STO[2],[[228,222]],0,{E2:[[196,248]]})],
+  ex:'Straight speed rush: kick-slide, stay square and ride him past the quarterback. He steps up into the pocket.'}
+ ]},
+dttw:{type:'Pass',name:'Run the twist',me:'T2',key:'RG',read:'The stunt call: are you the penetrator or the looper?',role:'T-E twist: you go first, slanting hard into the tackle so the end can loop. E-T twist: the end goes first; you wait a beat, then loop around him.',
+ base:{...QPASS,RB:[[206,236]]},
+ sc:[
+ {call:'T-E twist: you go first',m:{E2:[[286,200],[244,226]]},blocks:[],
+  opts:[o(TWO[0],[[244,214]],1,{E2:[[230,232],[196,246]],QB:[[180,250]]}),o(TWO[1],[[244,222]],0,{BALL:[[300,150]]}),o(TWO[2],[[210,224]],0,{BALL:[[300,150]]})],
+  ex:'You\'re the penetrator: slant hard into the tackle\'s inside shoulder so he and the guard both have to deal with you. That frees the end looping inside.'},
+ {call:'E-T twist: the end goes first',m:{E2:[[262,214],[226,222]]},blocks:[],
+  opts:[o(TWO[0],[[244,214]],0,{BALL:[[300,150]]}),o(TWO[1],[[226,204],[262,212],[220,240]],1,{QB:[[182,250]]}),o(TWO[2],[[210,224]],0,{BALL:[[300,150]]})],
+  ex:'The end crashed inside first. You\'re the looper: wait a beat, then loop around behind him into the space he left.'}
+ ]},
+dtcl:{type:'Run',name:'Front calls: slant or two-gap',me:'T2',key:'RG',read:'The front call before the snap.',role:'Slant call: move on the snap into your new gap. Two-gap call: lock out the blocker, find the ball, then shed to either side.',
+ base:{QB:[[184,236]],RB:[[192,250],[206,232]]},
+ sc:[
+ {call:'Slant inside to the A gap',m:{RG:[[214,200]],C:[[186,200]],M:[[220,174]]},blocks:[['C','T1'],['LG','W']],
+  opts:[o(DCO[0],[[200,206]],1,{RB:[[204,218]]}),o(DCO[1],[[220,198]],0,{RB:[[204,210],[198,160],[196,110]]}),o(DCO[2],[[262,206]],0,{RB:[[204,210],[198,160],[196,110]]})],
+  ex:'The call was slant: move on the snap into the A gap. The linebacker behind you now fits your old gap.'},
+ {call:'Two-gap: head-up on the guard',m:{RG:[[212,202]],M:[[188,172]]},blocks:[['C','T1'],['LG','W']],
+  opts:[o(DCO[0],[[200,206]],0,{RB:[[226,212],[232,160],[234,110]]}),o(DCO[1],[[214,198],[222,214]],1,{RB:[[220,218]]}),o(DCO[2],[[262,206]],0,{RB:[[204,210],[198,160]]})],
+  ex:'Two-gap: lock out the guard, read where the ball goes, then shed to that side. The back tried your outside gap and you were there.'}
+ ]},
+tepp:{type:'Pass',name:'Pass pro vs the edge',me:'TE',key:'S',read:'The Sam and the end. Inside threats come first.',role:'Stay in to protect. A linebacker blitzing inside you is the bigger threat: block him. Nobody inside: take the edge rusher.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]]},
+ sc:[
+ {m:{S:[[254,204],[246,216]],E2:[[292,222]]},blocks:[['RT','T2'],['RG','M']],
+  opts:[o(TPO[0],[[256,216]],1,{E2:[[288,236]]}),o(TPO[1],[[284,220]],0,{S:[[206,244]]}),o(TPO[2],[[268,170]],0,{S:[[206,244]]})],
+  ex:'The Sam blitzed inside you. The inside threat is the faster path to the quarterback: block him and let the end run wide past the pocket.'},
+ {m:{S:[[268,170]],E2:[[288,218]]},blocks:[['RT','T2'],['RG','M']],
+  opts:[o(TPO[0],[[256,216]],0,{E2:[[210,246]]}),o(TPO[1],[[282,220]],1,{}),o(TPO[2],[[268,170]],0,{E2:[[210,246]]})],
+  ex:'The Sam dropped into coverage. Your threat is the end: kick out and take him.'}
+ ]},
+tedn:{type:'Run',name:'Power: who do you down-block?',me:'TE',key:'E2',read:'Where the end lines up: on your inside shoulder, or wide outside you.',role:'On power you block down on the first defender inside you. End on your inside shoulder: him. End wide: block down on the linebacker; the puller kicks out the end.',
+ base:{QB:[[184,236]],RB:[[196,254],[216,238]],LG:[[166,224],[240,222]],RT:[[230,200]]},
+ sc:[
+ {m:{E2:[[258,196]],S:[[262,160]]},blocks:[['RT','T2'],['LG','S']],
+  opts:[o(TDO[0],[[254,202]],1,{RB:[[248,220],[256,170],[258,110]]}),o(TDO[1],[[254,176]],0,{E2:[[250,222]],RB:[[250,224]]}),o(TDO[2],[[278,206]],0,{E2:[[250,222]],RB:[[250,224]]})],
+  ex:'The end lined up on your inside shoulder, so he\'s the first defender inside you: block him down.'},
+ {m:{E2:[[294,198]],S:[[250,174]]},blocks:[['RT','T2'],['LG','E2']],
+  opts:[o(TDO[0],[[290,202]],0,{S:[[252,210]],RB:[[250,214]]}),o(TDO[1],[[252,182]],1,{RB:[[262,220],[268,170],[270,110]]}),o(TDO[2],[[290,204]],0,{S:[[252,210]],RB:[[250,214]]})],
+  ex:'The end is wide, so the pulling guard kicks him out. Block down on the linebacker inside you.'}
+ ]}
+});
+SYS.ol1.plays.push({k:'olsl'},{k:'olrc'},{k:'olst'});SYS.dl1.plays.push({k:'dttw'},{k:'dtcl'});SYS.te1.plays.push({k:'tepp'},{k:'tedn'});
+
 SYS.rbx={name:'More run schemes',pos:'rb',form:{QB:[180,228],RB:[180,262]},plays:['trp','wham','duo','spz','ppl'].map(k=>({k}))};
 PLAYS.dopt.carrier='QB';SYS.qbr.plays.push({k:'spo'},{k:'tro'});SYS.wr1.plays.push({k:'jet'});SYS.samrun.plays.push({k:'dopt'});
 
@@ -2382,8 +2501,8 @@ function offLab(id,P){if(['LT','LG','C','RG','RT'].includes(id))return '';if(id=
 let _car=null;
 function ballMode(){if(!P.type||P.type==='Run')return 'run';if(/Run\/Pass|RPO/.test(P.type))return 'mixed';return null}
 function carBall(){if(els.BALL)els.BALL.remove();const g=mk('g',{class:'carball'});mk('ellipse',{rx:3.6,ry:5.4,fill:'#8b4513',stroke:'#fff','stroke-width':1.3},g);mk('line',{x1:0,y1:-2.2,x2:0,y2:2.2,stroke:'#fff','stroke-width':1},g);els.BALL=g;pos.BALL=[...(pos.QB||[180,228])]}
-function snapCar(){if(P.carrier)return P.carrier;const m=ballMode();if(m!=='run')return 'QB';if(SYS[sys].def)return 'RB';return P.me==='QB'?'QB':(OFF.includes(P.me)?P.me:'RB')}
-function afterCar(op,mePath){const c={};for(const id of ['RB','QB','H','WR1','WR2','TE'])if(op.d&&op.d[id]&&pos[id])c[id]=op.d[id];if(OFF.includes(P.me)&&mePath)c[P.me]=mePath;
+function snapCar(){if(P.carrier)return P.carrier;const m=ballMode();if(m!=='run')return 'QB';if(SYS[sys].def)return 'RB';return P.me==='QB'?'QB':(['RB','H','WR1','WR2'].includes(P.me)?P.me:'RB')}
+function afterCar(op,mePath){const c={};for(const id of ['RB','QB','H','WR1','WR2','TE'])if(op.d&&op.d[id]&&pos[id])c[id]=op.d[id];if(['RB','QB','H','WR1','WR2'].includes(P.me)&&mePath)c[P.me]=mePath;
  let best=null,bl=24;for(const [id,pts] of Object.entries(c)){let L=0,a=pos[id];for(const q of pts.map(Mp)){L+=Math.hypot(q[0]-a[0],q[1]-a[1]);a=q}if(L>bl){bl=L;best=id}}return best}
 function place(){if(_car&&els.BALL){if(typeof _car==='object'){const t=_car.to;if(pos.QB&&pos[t]&&Math.hypot(pos.QB[0]-pos[t][0],pos.QB[1]-pos[t][1])<16)_car=t}const k=typeof _car==='object'?'QB':_car;if(pos[k])pos.BALL=[pos[k][0]+6,pos[k][1]-4]}
  for(const id in els)els[id].setAttribute('transform',`translate(${pos[id][0].toFixed(1)},${pos[id][1].toFixed(1)})`)}
