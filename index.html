@@ -217,7 +217,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <div class="head" id="phead">
 <h3 id="pname">Inside zone right</h3>
 <div class="sb" id="sb" hidden></div>
-<p class="front" id="pfront"></p>
+<p class="front" id="pfront"></p><button class="fnote" id="fnote" hidden></button>
 <p class="key"><span>Watch</span><span id="pread"></span></p>
 <p class="key job"><span>Your job</span><span id="prole"></span></p>
 <ul class="lgd" aria-label="Diagram key"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#d4af37" stroke="#fff" stroke-width="2"/></svg>You</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#f0dfa0" stroke-width="2" stroke-dasharray="3 3"/></svg>Player to watch</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2"/></svg>Offense</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><text x="10" y="15" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">E</text></svg>Defense</li></ul>
@@ -580,6 +580,7 @@ button:hover{border-color:#3a414d}
 .homehero{display:none}
 </style>
 <style id="a11y">
+.fnote{all:unset;cursor:pointer;display:inline-block;font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:3px 10px;margin:2px 0 6px}.fnote:hover,.fnote:focus-visible{color:var(--acc);border-color:var(--acc)}
 #bartitle{line-height:1.35;padding:2px 0 3px}
 .brand{display:flex;align-items:center;gap:14px;margin:6px 0 4px}.brand .crown{width:64px;height:auto}.brand .word{width:120px;height:auto}
 .barlogo{width:26px;height:auto;margin-right:8px;vertical-align:middle}
@@ -2233,7 +2234,7 @@ const OPTD={front:'Which defensive front lines up against you on running back pl
  key:'Shows the dashed gold ring on the player to watch. Turn it off to find your key yourself.',
  cov:'For coverage reps: pick one coverage to drill, or Mixed for all of them.'};
 const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
-let opt=Object.assign({sit:'off',cov:'rand',front:'43',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';opt.sit='off';
+let opt=Object.assign({sit:'off',cov:'rand',front:'rand',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';opt.sit='off';if(!store.get('rbFrontR',0)){opt.front='rand';store.set('rbFrontR',1);store.set('rbOpt',opt)}
 let rev=false,pI=0;
 let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
 const firstSys=p=>Object.keys(SYS).find(k=>SYS[k].pos===p);
@@ -2304,7 +2305,7 @@ const snapBtn=()=>`<button class="go" id="snap">Snap</button>`;
 const repPicker=()=>{const pl=pool();return `<div class="reps"><span>Coach: pick the look</span><div class="seg">${['r',...pl].map((j,n)=>`<button data-r="${j}" aria-pressed="${j==='r'?pick==null:pick===j}">${j==='r'?'Random':'Look '+n}</button>`).join('')}</div></div>`};
 function ready(){
  clearTimeout(timer);pickScenario();
- $('#pname').textContent=gsName()+sw(P.name);$('#pfront').textContent=(SYS[sys].def?`Your defense: ${FR[fr].n}`:`vs. ${FR[fr].n}`)+(sc.call?' · Call: '+sc.call:'');if(rev)$('#pfront').textContent='Review mode · '+$('#pfront').textContent;else if(document.querySelector('#pos.on'))store.set('rbLast',{p:curPos,s:sys,i:cur});revUI();
+ $('#pname').textContent=gsName()+sw(P.name);$('#pfront').textContent=(SYS[sys].def?`Your defense: ${FR[fr].n}`:`vs. ${FR[fr].n}`)+(sc.call?' · Call: '+sc.call:'');if(rev)$('#pfront').textContent='Review mode · '+$('#pfront').textContent;else if(document.querySelector('#pos.on'))store.set('rbLast',{p:curPos,s:sys,i:cur});{const fn=$('#fnote'),off=!SYS[sys].def&&!SYS[sys].front,cv=sc.cov;fn.hidden=!(off||cv);fn.textContent=(off?(opt.front==='rand'?'Defense: random each rep':'Defense: set to '+FR[opt.front].n):'')+(off&&cv?' · ':'')+(cv?(opt.cov==='rand'?'Coverage: mixed':'Coverage: '+CVG[opt.cov].n+' only'):'')+' · Change in Options ›'}revUI();
  $('#sb').innerHTML=SI?SI.sb.map((x,i)=>`<span${i===2?' class="dd"':''}>${x}</span>`).join(''):'';$('#sb').hidden=!SI;$('#pread').textContent=sw(P.read).replace(/^Read key: (.)/,(m,c)=>c.toUpperCase());$('#prole').textContent=sw(P.role);
  draw();busy=false;
  if(opt.coach==='on'){stage(`${repPicker()}<p class="fb"><b>Coach mode</b>Pre-snap, ask her: how many in the box, how many deep safeties, where's her key? Then snap.</p>${snapBtn()}`);$('#snap').onclick=snap;$('#stage .reps').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.r==='r'?null:+b.dataset.r;ready()};return}
@@ -3338,6 +3339,7 @@ function trackMiss(good){const j=P.sc.indexOf(sc);if(j<0)return;const x=MISS(),k
  if(good)delete x[k];else x[k]={p:curPos,s:sys,i:pI,j,f:fr};store.set('rbMiss',x);revUI()}
 function revUI(){const b=$('#revbtn');if(!b)return;const n=missList().length;
  b.disabled=!n&&!rev;b.textContent=rev?`Exit review (${n} left)`:n?`Review my misses (${n})`:'No misses to review yet';b.setAttribute('aria-pressed',rev)}
+$('#fnote').onclick=()=>{const ob=document.querySelector('#pos .optbox');ob.open=true;ob.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
 $('#revbtn').onclick=()=>{if(busy)return;rev=!rev&&missList().length>0;if(!rev){sys=store.get('rbSys_'+curPos,sys);if(!SYS[sys]||SYS[sys].pos!==curPos)sys=firstSys(curPos);cur=0;chips()}ready();revUI()};
 /* Hint during a rep */
 function hint(){clearTimeout(timer);const ck=$('#clk');if(ck)ck.parentNode.remove();
