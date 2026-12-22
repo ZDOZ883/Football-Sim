@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Running back playbook</title>
-<meta name="claude:search" content="An interactive training app for a football player learning the running back position. A home screen of tiles opens each section: a play simulator on a green field across Power I, West Coast, shotgun and goal-line formations and several defensive fronts, formation and defense guides, reads, fundamentals, drills, a six-week plan, a quiz, coach notes and an encouragement page. It looks like a coach's playbook turned into a phone app.">
+<title>Football playbook</title>
+<meta name="claude:search" content="A football training app for every position. Pick a position for its own simulator reps, role, skills, drills, plan, quiz and videos, or build general football IQ with an animated play library, coverage diagrams, defensive fronts, formations, a glossary and an IQ quiz. Dark charcoal and gold design that works on phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -128,7 +128,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .tile.big .go{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px}
 @media(max-width:600px){.tile.big{grid-template-columns:minmax(0,1fr)}.tile.big .art{display:none}.tile.big .go{margin-top:10px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;border-left-width:5px}.tile b{font-size:21px}.tile span{font-size:14px}.tile small{margin-top:8px}}
 </style>
-<div id="tour" class="tour" role="dialog" aria-modal="true" aria-labelledby="tourT" hidden><div class="tbox"><small id="tourStep"></small><h2 id="tourT"></h2><div id="tourA"></div><p id="tourD"></p><div class="dots" aria-hidden="true" id="tourDots"></div><div class="tbtns"><button class="ghost" id="tourBack">Back</button><button class="go" id="tourNext">Next</button><button class="go" id="tourGo" hidden>Start my first rep</button><button class="ghost" id="tourSkip" hidden>Look around first</button><button class="ghost" id="tourSkip2">Skip</button></div></div></div>
+<div id="tour" class="tour" role="dialog" aria-modal="true" aria-labelledby="tourT" hidden><div class="tbox"><small id="tourStep"></small><h2 id="tourT"></h2><div id="tourA"></div><p id="tourD"></p><div class="dots" aria-hidden="true" id="tourDots"></div><div class="tbtns"><button class="ghost" id="tourBack">Back</button><button class="go" id="tourNext">Next</button><button class="go" id="tourGo" hidden>See how plays work</button><button class="ghost" id="tourSkip" hidden>Pick my position</button><button class="ghost" id="tourSkip2">Skip</button></div></div></div>
 <section class="view" id="glossary"><div class="wrap">
 <h2>Glossary</h2>
 <p class="lede">Football words used in this playbook, in plain language.</p>
@@ -140,35 +140,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <div class="grp"><h3>Your progress</h3><div class="hstats" id="hstats"></div></div></div>
 </section>
 
-<section class="view hero" id="simulator">
-<div class="wrap">
-<div class="sim" id="sim">
-<div class="pick">
-<div class="chips siderow" id="side" role="group" aria-label="Offense or defense"></div>
-<div class="chips sysrow" id="sys" role="group" aria-label="Choose a formation or position"></div>
-<div class="chips" id="plays" role="group" aria-label="Choose a play"></div>
-</div>
-<div class="head" id="phead">
-<h3 id="pname">Inside zone right</h3>
-<div class="sb" id="sb" hidden></div>
-<p class="front" id="pfront"></p>
-<p class="key"><span>Watch</span><span id="pread"></span></p>
-<p class="key job"><span>Your job</span><span id="prole"></span></p>
-<ul class="lgd" aria-label="Diagram key"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#f5b700" stroke="#fff" stroke-width="2"/></svg>You</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#ffd25c" stroke-width="2" stroke-dasharray="3 3"/></svg>Player to watch</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2"/></svg>Offense</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><text x="10" y="15" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">E</text></svg>Defense</li></ul>
-</div>
-<svg class="field" id="field" viewBox="0 0 360 300" role="img" aria-label="Play diagram. You are the gold player; the player to watch has a dashed gold ring."></svg>
-<div class="console" aria-live="polite">
-<div id="stage"></div>
-<div class="score"><span><strong id="sRight">0</strong> correct</span><span><strong id="sReps">0</strong> reps</span><span><strong id="sStreak">0</strong> streak</span></div>
-</div>
-<div class="tools">
-<details class="optbox"><summary>Options</summary><div id="optui"></div><button id="reset" class="ghost">Reset stats</button></details>
-<details class="accbox"><summary>Accuracy by play</summary><div id="acc"></div></details>
-<details class="accbox"><summary>What the letters mean</summary><p class="legend">Offense players are circles. Defense players are letters: E end, T tackle, W, M and S linebackers, F and $ safeties, C corners. White lines are blocks; the dashed gold line is your path.</p></details>
-</div>
-</div>
-</div>
-</section>
+
 
 
 <style>
@@ -196,21 +168,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 :root[data-theme=dark] .vid a{color:#7de3a1}
 @media (prefers-color-scheme:dark){.vid a{color:#7de3a1}}
 </style>
-<section class="view" id="videos"><div class="wrap">
-<h2>Videos</h2>
-<p class="lede">Watch a play broken down step by step, or coaching clips from real coaches.</p>
-<div class="tabs" id="vtabs"></div>
-<div class="tp" data-t="Play breakdowns">
-<div class="tabs sub" id="vsys"></div>
-<div class="tabs sub" id="vplays"></div>
-<div class="vplayer">
-<svg class="field" id="vfield" viewBox="0 0 360 300" role="img" aria-label="Animated play breakdown"></svg>
-<div class="vcap" aria-live="polite"><span class="vstep" id="vstep">Ready</span><p id="vtext">Pick a play and press Play. Each breakdown walks through every look the simulator has for that play.</p></div>
-<div class="vctl"><button class="go" id="vplay">▶ Play</button><button id="vrestart">Restart</button><button id="vvoice">Voice: on</button><span id="vprog"></span></div>
-</div>
-</div>
-<div class="tp" data-t="Coaching videos"><p class="lede">Free clips from coaches and the NFL. Tap to play; if one won't play here, use the YouTube link.</p><div class="tabs sides" id="cvside"></div><div class="tabs sub" id="cvtabs"></div><div id="cvids"></div></div>
-</div></section>
+
 
 <style>
 .howto{background:var(--card);border-radius:14px;padding:4px 16px;margin-bottom:16px}
@@ -220,25 +178,100 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .fvid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .fempty{background:var(--card);border-radius:14px;padding:20px;color:var(--mute)}
 </style>
-<section class="view" id="film"><div class="wrap">
-<h2>Your film</h2>
-<p class="lede">Your game clips and highlights.</p>
-<details class="howto"><summary>How to add a clip</summary>
-<ol>
-<li><b>Short clip (under 25 MB):</b> on GitHub, open the repo's <code>film</code> folder, tap <b>Add file → Upload files</b>, and upload the video. It shows up here automatically, titled from the file name (<code>week-1-td-run.mp4</code> becomes "Week 1 td run").</li>
-<li><b>Longer video or highlight reel:</b> upload it to YouTube as <b>Unlisted</b> (or use a Hudl link), then add a line to <code>film/film.json</code> with a title, date and the link. Or just send me the link and I'll add it.</li>
-<li>Anything in the repo is public to anyone with the link, so only add clips you're happy to share.</li>
-</ol></details>
-<div id="flist"><div class="fempty"><b style="display:block;font:700 26px Barlow Condensed,sans-serif;color:var(--ink)">Coming soon</b>Your game film and highlights will live here.</div></div>
+
+
+
+
+<style>
+.phead{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
+.pabbr{flex:none;width:58px;height:58px;border-radius:16px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 24px "Barlow Condensed",sans-serif}
+.phead h2{display:block!important;font-size:30px;margin:0}.phead p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.pside{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.03em}
+.hubtabs{position:sticky;top:57px;z-index:4;background:var(--bg);padding:6px 0 8px;margin-bottom:12px}
+.roledl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 14px;margin:0;max-width:720px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.roledl dt{font-weight:700;color:var(--acc);font-size:14px;padding-top:2px}.roledl dd{margin:0}
+.soon{background:var(--card);border:1px dashed var(--acc);border-radius:14px;padding:14px 16px;margin:0 0 14px;max-width:720px}
+@media(max-width:600px){.roledl{grid-template-columns:minmax(0,1fr);gap:2px}.roledl dd{margin-bottom:10px}}
+</style>
+<section class="view" id="pos"><div class="wrap">
+<div class="phead"><span class="pabbr" id="pabbr">RB</span><div><span class="pside" id="pside">Offense</span><h2 id="ptitle">Running back</h2><p id="pblurb"></p></div></div>
+<div class="soon" id="soon" hidden><b>Practice, drills and more are coming soon for this position.</b> For now, here's the role. The general Plays &amp; reads section shows this position's job on every play.</div>
+<div class="tabs hubtabs" id="hubtabs"></div>
+<div class="tp" data-t="Practice">
+<div class="sim" id="sim">
+<div class="pick">
+<div class="chips sysrow" id="sys" role="group" aria-label="Choose a formation or position"></div>
+<div class="chips" id="plays" role="group" aria-label="Choose a play"></div>
+</div>
+<div class="head" id="phead">
+<h3 id="pname">Inside zone right</h3>
+<div class="sb" id="sb" hidden></div>
+<p class="front" id="pfront"></p>
+<p class="key"><span>Watch</span><span id="pread"></span></p>
+<p class="key job"><span>Your job</span><span id="prole"></span></p>
+<ul class="lgd" aria-label="Diagram key"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#f5b700" stroke="#fff" stroke-width="2"/></svg>You</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#ffd25c" stroke-width="2" stroke-dasharray="3 3"/></svg>Player to watch</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2"/></svg>Offense</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><text x="10" y="15" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">E</text></svg>Defense</li></ul>
+</div>
+<svg class="field" id="field" viewBox="0 0 360 300" role="img" aria-label="Play diagram. You are the gold player; the player to watch has a dashed gold ring."></svg>
+<div class="console" aria-live="polite">
+<div id="stage"></div>
+<div class="score"><span><strong id="sRight">0</strong> correct</span><span><strong id="sReps">0</strong> reps</span><span><strong id="sStreak">0</strong> streak</span></div>
+</div>
+<div class="tools">
+<details class="optbox"><summary>Options</summary><div id="optui"></div><button id="reset" class="ghost">Reset stats</button></details>
+<details class="accbox"><summary>Accuracy by play</summary><div id="acc"></div></details>
+<details class="accbox"><summary>What the letters mean</summary><p class="legend">Offense players are circles. Defense players are letters: E end, T tackle, W, M and S linebackers, F and $ safeties, C corners. White lines are blocks; the dashed gold line is your path.</p></details>
+</div>
+</div>
+
+</div>
+<div class="tp" data-t="Role"><div id="rolebox"></div></div>
+<div class="tp" data-t="Skills"><p class="lede">Pick a skill. Each has one cue to remember.</p><div class="tabs" id="futabs"></div><div id="fund" style="max-width:640px"></div></div>
+<div class="tp" data-t="Drills"><p class="lede">Pick a category, then tap a drill for setup, reps and coaching points.</p><div class="tabs" id="filt" role="group" aria-label="Filter drills"></div><div id="dlist" class="dgrid"></div></div>
+<div class="tp" data-t="Plan"><p class="lede">Three sessions a week. Ticks save on this device.</p><div id="progtxt" style="font-weight:600"></div><div class="prog"><i id="progbar"></i></div><div class="tabs" id="wtabs"></div><div id="weeks" style="max-width:760px"></div></div>
+<div class="tp" data-t="Quiz"><div class="quiz" id="qbox"></div></div>
+<div class="tp" data-t="Videos"><div class="tabs sub" id="vtabs"></div>
+<div class="tp3" data-t="Play breakdowns"><div class="tabs sub" id="vsys"></div>
+<div class="tabs sub" id="vplays"></div>
+<div class="vplayer">
+<svg class="field" id="vfield" viewBox="0 0 360 300" role="img" aria-label="Animated play breakdown"></svg>
+<div class="vcap" aria-live="polite"><span class="vstep" id="vstep">Ready</span><p id="vtext">Pick a play and press Play. Each breakdown walks through every look the simulator has for that play.</p></div>
+<div class="vctl"><button class="go" id="vplay">▶ Play</button><button id="vrestart">Restart</button><button id="vvoice">Voice: on</button><span id="vprog"></span></div>
+</div>
+</div>
+<div class="tp3" data-t="Coaching videos"><p class="lede">Free clips from coaches and the NFL. Tap to play; if one won't play here, use the YouTube link.</p><div class="tabs sub" id="cvtabs"></div><div id="cvids"></div></div>
+</div>
 </div></section>
 
-<section class="view" id="roles"><div class="wrap">
-<h2>Defensive roles</h2>
-<p class="lede">Pick a position for its alignment, keys, run fit, coverage and the mistakes to avoid.</p>
-<div class="tabs" id="roletabs"></div>
-<div id="rolecards" style="max-width:680px"></div>
+<style>
+.ldet .card{max-width:760px}
+.asgs{display:grid;gap:8px;margin:10px 0 0}
+.asg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;text-align:left;align-items:start;background:var(--card2);padding:10px 12px}
+.asg b{color:var(--acc);font-size:15px}.asg span{font-size:15px;font-weight:400}
+.asg[aria-pressed=true]{border-color:var(--acc);background:#2a2611}
+.lfwrap{max-width:560px}
+.ltile{text-align:left;width:100%;font:inherit}
+</style>
+<section class="view" id="library"><div class="wrap">
+<h2>Plays &amp; reads</h2>
+<p class="lede">How each play works for the whole team: what it is, who makes the read, and every position's job.</p>
+<div id="llist"></div>
+<div id="ldetail" class="ldet" hidden>
+<button class="ghost" id="lback">‹ All plays</button>
+<div class="card" style="margin-top:12px"><span class="tag cat" id="lside">Offense</span><h3 id="ltitle" style="font-size:28px;margin-top:8px"></h3><p id="lwhat"></p>
+<div class="lfwrap"><svg class="field" id="lfield" viewBox="0 0 360 300" role="img" aria-label="Play animation. Gold marks the highlighted position."></svg></div>
+<button class="go" id="lplay" style="margin-top:10px">▶ Play</button>
+<h3 style="margin-top:18px">The read</h3><p id="lread"></p>
+<h3 style="margin-top:14px">Every position's job</h3><p class="lede" style="margin:0">Tap a position to highlight it on the field.</p><div class="asgs" id="las"></div>
+<h3 style="margin-top:18px" id="lvslab">How defenses stop it</h3><p id="lvs"></p>
+<div id="lpr" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+</div>
 </div></section>
 
+<section class="view" id="iq"><div class="wrap">
+<h2>IQ quiz</h2>
+<p class="lede">General football knowledge: gaps, coverages, reads and concepts.</p>
+<div class="quiz" id="iqbox"></div>
+</div></section>
 <style>
 .cov svg{display:block;width:100%;height:auto;border-radius:12px;margin:6px 0 12px}
 .cov .tags{margin:0 0 8px}
@@ -255,7 +288,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 
 <section class="view" id="formations"><div class="wrap">
 <h2>Your role in each formation</h2>
-<p class="lede">Pick a formation to see where you line up and what it asks of you.</p>
+<p class="lede">Common offensive formations, seen from the running back's spot: where the back lines up and what each one asks.</p>
 <div class="tabs" id="ftabs"></div>
 <div id="forms"></div>
 </div></section>
@@ -267,34 +300,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .box.hi{background:var(--turf);color:#fff}
 .box.hi li::marker{color:#9be3b3}
 </style>
-<section class="view" id="her-game"><div class="wrap">
-<h2>Your defensive years are an advantage</h2>
-<p class="lede">You already know what the defense is thinking. Here's what carries over and what's new.</p>
-<div class="tabs" id="htabs"></div>
-<div>
-<div class="box hi tp" data-t="What carries over"><ul>
-<li>You know linebacker fits. When you see the Mike fast-flow, you know who's left to fill the cutback.</li>
-<li>You know what spilling, squeezing and setting the edge look like, because you did them. Now they're your reads.</li>
-<li>Pursuit angles: you know where tacklers come from, so you can run to where they aren't.</li>
-<li>You're used to contact. Leverage and pad level work the same in both directions.</li>
-</ul></div>
-<div class="box tp" data-t="What's new"><ul>
-<li><b>Patience.</b> Defenders react and attack. Backs press the hole and let blocks develop. "Slow to, fast through."</li>
-<li><b>Ball security.</b> Every carry is a possession. This is the habit that earns trust and carries.</li>
-<li><b>Pass protection.</b> You'll be the one taking on blitzers. You know the blitzes; now you'll be stopping them.</li>
-<li><b>Catching.</b> Backs are outlet valves: flats, swings, check-downs.</li>
-<li><b>One cut.</b> Defenders change direction all game. Backs who dance get tackled for loss.</li>
-</ul></div>
-</div>
-<div class="box tp" data-t="Your strengths"><ul><li><b>Make speed the threat.</b> Outside zone, toss and stretch are your best plays: pressing the edge fast makes linebackers overrun, which opens the cutback.</li><li><b>Get skinny.</b> Turn your shoulders through tight holes so you offer less surface to hit. Small backs fit through creases big backs can't.</li><li><b>Be patient, then go.</b> Fast backs outrun their blocks. Press the aiming point at controlled speed, then hit top gear after the cut.</li><li><b>Win the mismatch in the passing game.</b> A fast back on a linebacker in the flat or on a wheel route is a coverage problem for the defense.</li><li><b>Pad level is natural leverage.</b> Being shorter means you can get under defenders. Lower, with a shoulder and forearm leading, beats bigger every time.</li><li><b>Pick your collisions.</b> Toughness wins short yardage. In the open field, a sharp cut or a step out of bounds saves your body for 20 more carries.</li><li><b>Pass pro: strike, don't catch.</b> Step up into the gap and hit first, low and square, before the blitzer builds speed. Chop or cut technique only if the league and your coach allow it.</li><li><b>Ball security is non-negotiable.</b> Fast backs out in space draw gang tackles and strip attempts. Two hands on the ball whenever you're wrapped up.</li></ul></div>
-<div class="box tp" data-t="Your league"><h3>Playing running back in the WNFC</h3><ul>
-<li><b>Pick 9.</b> In the WNFC, an interception or fumble the defense scores on is worth nine points. Ball security matters even more than usual.</li>
-<li><b>1, 2 or 3 after a touchdown.</b> Teams choose a one-, two- or three-point try from different yard lines. More short-yardage snaps near the goal line, so the Goal line plays in the simulator are worth extra reps.</li>
-<li><b>Kickoffs from the 45.</b> Kickoffs start at the 45-yard line, and touchbacks go to the 25. If you return kicks, expect a lot of them.</li>
-<li><b>A short season.</b> The 2026 season was six regular-season games, starting March 28. Every game counts, so start the six-week plan about two months before your opener.</li>
-<li><b>Check the rules.</b> These are league announcements. Your coaches will have the current rulebook, including what blocking techniques are legal.</li>
-</ul></div>
-</div></section>
+
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
@@ -302,13 +308,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .card .cue{font:700 20px/1.15 "Barlow Condensed",sans-serif;color:var(--acc);margin:0 0 8px}
 .card ul{margin:0;padding-left:18px}.card li{margin:5px 0}
 </style>
-<section class="view" id="fundamentals"><div class="wrap">
-<h2>Fundamentals</h2>
-<p class="lede">Pick a skill. Each has one cue to remember.</p>
-<div class="tabs sides" id="fuside"></div>
-<div class="tabs" id="futabs"></div>
-<div id="fund" style="max-width:640px"></div>
-</div></section>
+
 
 <style>
 .gapfig{background:var(--turf);border-radius:14px;padding:10px;max-width:760px}
@@ -370,13 +370,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .tag.cat{background:var(--turf);color:#fff;border-color:var(--turf)}
 .drill p{margin:6px 0}.drill .pts{color:var(--mute)}
 </style>
-<section class="view" id="drills"><div class="wrap">
-<h2>Drill library</h2>
-<p class="lede">Pick a skill, then tap a drill for setup, reps and coaching points.</p>
-<div class="tabs sides" id="dside"></div>
-<div class="tabs" id="filt" role="group" aria-label="Filter drills"></div>
-<div id="dlist" class="dgrid"></div>
-</div></section>
+
 
 <style>
 .prog{height:14px;background:var(--card);border-radius:99px;overflow:hidden;margin:6px 0 20px;max-width:600px}
@@ -388,15 +382,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .sess input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--turf)}
 .sess label{cursor:pointer}.sess small{display:block;color:var(--mute);font-size:14px}
 </style>
-<section class="view" id="plan"><div class="wrap">
-<h2>Six-week plan</h2>
-<p class="lede">Three 45–60 minute sessions a week. Ticks save on this device.</p>
-<div id="progtxt" style="font-weight:600"></div>
-<div class="prog"><i id="progbar"></i></div>
-<div class="tabs sides" id="pside"></div>
-<div class="tabs" id="wtabs"></div>
-<div id="weeks" style="max-width:760px"></div>
-</div></section>
+
 
 <style>
 .quiz{background:var(--card);border-radius:14px;padding:20px;max-width:760px}
@@ -406,12 +392,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .quiz .opts button.right{background:#7de3a1;color:#0b2a16}.quiz .opts button.wrong{background:#ffb4a8;color:#3a0b06}
 .quiz .why{margin:8px 0 14px}
 </style>
-<section class="view" id="quiz"><div class="wrap">
-<h2>Quiz</h2>
-<p class="lede">Terms, rules and coverages, on offense or defense.</p>
-<div class="tabs sides" id="qside"></div>
-<div class="quiz" id="qbox"></div>
-</div></section>
+
 
 <style>
 .lift{background:var(--acc);color:#1a0a00;min-height:calc(100vh - 56px);align-items:center}.lift .nextnav{padding-inline:0}.view.lift.on{display:flex}
@@ -420,11 +401,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .lift p.sm{font-size:clamp(26px,5.5vw,40px);opacity:.85}
 .lift .nextnav{border-color:rgba(0,0,0,.2)}.lift .nextnav a{color:#1a0a00}
 </style>
-<section class="view lift" id="pick-me-up"><div class="wrap">
-<p>I'm so proud of you, and I love ya.</p>
-<p class="sm">You can do anything.</p>
-<p class="sm">You are good inside.</p>
-</div></section>
+
 
 
 
@@ -509,6 +486,13 @@ button:hover{border-color:#3a414d}
 .homehero{display:none}
 </style>
 <style id="a11y">
+.pgrp h4{margin:14px 0 8px;font-size:13px;color:var(--mute);font-weight:700}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.ptile{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:84px}
+.ptile b{font:700 28px/1 "Barlow Condensed",sans-serif;color:var(--acc)}.ptile span{font-size:14px}
+.ptile i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);margin-top:auto}
+.ptile.soonp b{color:var(--mute)}.ptile:hover{border-color:var(--acc)}
+
 /* plain labels + legend */
 .key{grid-template-columns:76px minmax(0,1fr)}
 .key>span:first-child{font-size:12px;padding:3px 0}
@@ -839,7 +823,7 @@ SYS.wc.plays.push({k:'hot'});
 SYS.sg.plays.splice(4,0,{k:'rpo'},{k:'hot'});
 SYS.gl={name:'Goal line',front:'gl',gl:true,form:{Y:[94,210],TE:[266,210],WR1:[60,210],WR2:[298,216],QB:[180,222],H:[180,242],RB:[180,264]},plays:[{k:'gliso'},{k:'pw',name:'Short-yardage power',form:{H:[180,242],RB:[180,264],QB:[180,222]}},{k:'glpa'}]};
 const SIT=[
-{sb:['Q4 2:40','Up 5','2nd & 7','Opp 30','Opp TOs: 1'],q:'You break a tackle and get stood up by two defenders, one reaching for the ball.',o:['Keep spinning for extra yards','Two hands on the ball and go down','Try to pitch it to a teammate'],a:1,w:'In the WNFC a fumble the defense scores on is a Pick 9: nine points, enough to flip this game. Cover the ball with both hands and go down. Protecting the lead matters more than two extra yards.'},
+{sb:['Q4 2:40','Up 5','2nd & 7','Opp 30','Opp TOs: 1'],q:'You break a tackle and get stood up by two defenders, one reaching for the ball.',o:['Keep spinning for extra yards','Two hands on the ball and go down','Try to pitch it to a teammate'],a:1,w:'A fumble returned for a touchdown would flip this game. Cover the ball with both hands and go down. Protecting the lead matters more than two extra yards.'},
 {sb:['Q4 1:48','Up 3','2nd & 6','Opp 40','Opp TOs: 0'],q:'You break into the open along the sideline at their 25. Two defenders are closing.',o:['Step out of bounds before the hit','Cut back inside and stay in bounds','Lower your shoulder at the sideline for extra yards'],a:1,w:'You\'re ahead and they have no timeouts, so the clock is your friend. Stay in bounds to keep it running, and protect the ball. Stepping out stops the clock and gives them time back.'},
 {sb:['Q4 0:38','Down 4','1st & 10','Own 45','Your TOs: 1'],q:'You catch a check-down and turn upfield near the sideline.',o:['Get out of bounds','Cut inside for more yards','Go down where you are'],a:0,w:'Down 4 with 38 seconds left, you need a touchdown and time to get it. Getting out of bounds stops the clock and saves your last timeout. Give up the extra yard if you have to.'},
 {sb:['Q4 3:00','Up 10','2nd & 8','Own 30','Opp TOs: 2'],q:'You\'re wrapped up by two defenders and still driving your legs.',o:['Keep fighting for extra yards','Two hands on the ball and go down','Spin out and try to bounce'],a:1,w:'Up two scores late, the only way to lose is a turnover. When more than one defender has you, cover the ball with both hands and go down. The second and third defenders are there to strip it.'},
@@ -1081,10 +1065,136 @@ const DSIT=[
 {sb:['Q2 0:06','Up 3','1st & 10','Opp 45','Last play'],q:'They line up for a Hail Mary to the end zone.',o:['Jump the first route you see','Stay deeper than the deepest receiver and knock it down','Rush the quarterback'],a:1,w:'Last play of the half: nothing gets behind you. Get deeper than the deepest receiver and knock the ball down instead of trying to catch it in traffic.'},
 {sb:['Q4 2:00','Up 3','2nd & 8','Own 40','Opp TOs: 0'],q:'A receiver catches a quick out in front of you.',o:['Tackle him in bounds','Go for the big hit','Let him get out of bounds'],a:0,w:'They have no timeouts, so every tackle in bounds runs the clock. Wrap and drive him back into the field of play.'},
 {sb:['Q3 5:00','Tied','3rd & 2','Opp 38','—'],q:'Short yardage: heavy formation, two backs.',o:['Play deep in case of play-action','Fit your gap tight and stop the run first','Bail at the snap'],a:1,w:'On 3rd & 2 the offense needs two yards. Fit your gap tight, win at the line, and still keep one eye on your key for play-action.'},
-{sb:['Q4 1:00','Up 4','2nd & 10','Own 30','Opp TOs: 0'],q:'You intercept the ball 20 yards downfield with traffic around you.',o:['Weave through traffic for a Pick 9','Secure the ball and go down','Lateral it to a teammate'],a:1,w:'In the WNFC a defensive score is a Pick 9, but you\'re up 4 with a minute left and they have no timeouts. Possession wins the game. Secure the ball and go down rather than risk a fumble in traffic.'},
+{sb:['Q4 1:00','Up 4','2nd & 10','Own 30','Opp TOs: 0'],q:'You intercept the ball 20 yards downfield with traffic around you.',o:['Weave through traffic for a touchdown','Secure the ball and go down','Lateral it to a teammate'],a:1,w:'A return touchdown would be nice, but you\'re up 4 with a minute left and they have no timeouts. Possession wins the game. Secure the ball and go down rather than risk a fumble in traffic.'},
 {sb:['Q1 9:00','Tied','3rd & 15','Opp 30','—'],q:'You\'re the deep defender and the quarterback scrambles toward the line.',o:['Come up immediately to tackle','Stay deep until he crosses the line','Run to the sideline'],a:1,w:'Stay deep until he actually crosses the line of scrimmage. Come up early and he throws over you; once he\'s past the line, it\'s a run and you rally.'},
 {sb:['Q4 0:20','Up 7','1st & goal','Own 8','Opp TOs: 1'],q:'They need a touchdown and are throwing into the end zone.',o:['Play tight and contest every catch','Give a big cushion','Blitz and leave your man'],a:0,w:'Inside your own 10 the field is short, so there\'s no deep ball to fear. Play tight, contest every catch, and tackle anything short of the goal line.'}];
 
+
+/* ---------- Positions: QB and WR plays ---------- */
+let SITS=null,curHub=store.get('rbPos','rb');
+const QPASS={QB:[[180,246]],LT:[[120,218]],LG:[[150,216]],C:[[180,216]],RG:[[210,216]],RT:[[240,218]],E1:[[104,222]],T1:[[160,212]],T2:[[214,212]],E2:[[282,214]],WR1:[[30,120]]};
+const QBO=['Keep it and run','Give it to the back','Throw it away'];
+const RPOO=['Pull it and throw the bubble','Give it to the back','Keep it and run'];
+const CFO=['Throw the curl','Throw the flat','Check down to the back'];
+const SMO=['Throw the corner route','Throw the hitch','Throw it away'];
+const HOTO=['Throw hot to the back','Work your deep read','Scramble right away'];
+const PSO=['Take the shot on the post','Check down to the tight end','Throw it away'];
+Object.assign(PLAYS,{
+qzr:{type:'Run',name:'Zone read',me:'QB',key:'E1',read:'The backside end. He\'s left unblocked on purpose: you read him.',role:'Ride the back through the mesh with your eyes on the end. He takes the back: pull it. He takes you: give it.',
+ form:{RB:[154,238],QB:[180,236]},base:{...shift(6,-4),RB:[[176,228],[204,230]],QB:[[182,236]],LT:[[136,198],[146,176]]},
+ sc:[
+ {m:{E1:[[150,206]],W:[[150,174]]},blocks:[['LT','W'],['LG','T1'],['RG','T2']],
+  opts:[o(QBO[0],[[160,226],[122,206],[106,150],[100,90]],1),o(QBO[1],[[184,240]],0,{RB:[[216,222]],E1:[[206,224]]}),o(QBO[2],[[186,244]],0,{})],
+  ex:'The backside end crashed down hard to chase the back. He can\'t take both of you, so pull it and run around him. The tackle climbed to block the Will for you.'},
+ {m:{E1:[[110,214]],T2:[[202,198]],RG:[[210,204]],M:[[192,174]],RT:[[246,196],[252,170]]},blocks:[['RG','T2'],['RT','S'],['LG','T1']],
+  opts:[o(QBO[0],[[160,228],[130,218]],0,{E1:[[132,216]]}),o(QBO[1],[[184,238]],1,{RB:[[226,214],[234,190],[238,140],[242,70]]}),o(QBO[2],[[186,244]],0,{})],
+  ex:'The end stayed home and squared up to take you. Give it. Reading him leaves the back with one more blocker than the defense has players.'}
+ ]},
+qrpo:{type:'RPO',name:'Inside zone RPO',me:'QB',key:'S',read:'The Sam, your conflict defender. He can\'t play both the run and the bubble.',role:'Mesh with the back and read the Sam. He fills the run: pull and throw the bubble. He widens: hand it off.',
+ form:{RB:[154,238],QB:[180,236],H:[300,208]},base:{...shift(6,-4),RB:[[176,228],[204,230]],QB:[[182,236]],H:[[318,214]]},
+ sc:[
+ {m:{S:[[232,184]]},blocks:[['RG','T2'],['C','T1'],['TE','E2']],
+  opts:[o(RPOO[0],[[184,238]],1,{BALL:[[318,214]],H:[[330,170],[334,120]]}),o(RPOO[1],[[184,238]],0,{RB:[[222,214],[230,200]],S:[[228,202]]}),o(RPOO[2],[[160,226],[130,214]],0,{E1:[[134,212]]})],
+  ex:'The Sam is your conflict defender. He came down to fill against the run, so the bubble behind him is open. Pull it and throw it right away.'},
+ {m:{S:[[306,184]]},blocks:[['RG','T2'],['C','T1'],['TE','E2']],
+  opts:[o(RPOO[0],[[184,238]],0,{BALL:[[318,214]],S:[[318,210]]}),o(RPOO[1],[[184,238]],1,{RB:[[226,214],[234,190],[238,140],[242,70]]}),o(RPOO[2],[[160,226],[130,214]],0,{E1:[[134,212]]})],
+  ex:'The Sam widened to take the bubble, so the box is a defender short. Give it and let the back go to work.'}
+ ]},
+qcf:{type:'Pass',name:'Curl-flat vs Cover 3',me:'QB',key:'$',read:'The curl-flat defender (the rotated safety). He has two routes to cover.',role:'Take your drop with your eyes on the curl-flat defender. Throw opposite of what he does.',
+ form:{QB:[180,236],RB:[206,236]},dform:{$:[300,160],F:[180,70],C1:[30,92],C2:[330,92]},base:{...QPASS,RB:[[206,236]],WR2:[[336,150],[330,158]],TE:[[278,196],[310,196]]},
+ sc:[
+ {m:{$:[[310,186]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o(CFO[0],[[180,248]],1,{BALL:[[330,158]],WR2:[[326,150]]}),o(CFO[1],[[180,248]],0,{BALL:[[310,196]],$:[[312,196]]}),o(CFO[2],[[180,248]],0,{BALL:[[210,238]],S:[[214,232]]})],
+  ex:'In Cover 3 one defender, the curl-flat player, covers two routes. He widened to the flat, so the curl behind him is open. Throw it on time as the receiver turns.'},
+ {m:{$:[[322,166]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o(CFO[0],[[180,248]],0,{BALL:[[330,158]],$:[[328,158]]}),o(CFO[1],[[180,248]],1,{BALL:[[310,196]],TE:[[318,188],[326,150]]}),o(CFO[2],[[180,248]],0,{BALL:[[210,238]],S:[[214,232]]})],
+  ex:'The curl-flat defender sat under the curl. That leaves the flat open: hit the tight end in stride and let him run.'}
+ ]},
+qsm:{type:'Pass',name:'Smash vs Cover 2',me:'QB',key:'C2',read:'The Cover 2 corner. He can\'t cover the hitch in front of him and the corner route behind him.',role:'Read the corner. He squats on the hitch: throw the corner route. He sinks: throw the hitch.',
+ form:{QB:[180,236],RB:[206,236],H:[298,208]},dform:{C2:[326,188],F:[96,70],$:[264,70]},base:{...QPASS,RB:[[206,236]],WR2:[[338,180]],H:[[300,170],[320,122]],TE:[[270,180]]},
+ sc:[
+ {m:{C2:[[334,184]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o(SMO[0],[[180,248]],1,{BALL:[[324,112]],H:[[328,104]]}),o(SMO[1],[[180,248]],0,{BALL:[[338,180]],C2:[[338,182]]}),o(SMO[2],[[180,248]],0,{})],
+  ex:'Smash puts the Cover 2 corner in a bind: a hitch in front of him, a corner route behind him. He squatted on the hitch, so throw the corner route over his head before the safety gets there.'},
+ {m:{C2:[[328,140]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o(SMO[0],[[180,248]],0,{BALL:[[324,112]],C2:[[322,114]]}),o(SMO[1],[[180,248]],1,{BALL:[[338,180]]}),o(SMO[2],[[180,248]],0,{})],
+  ex:'He sank under the corner route, so the hitch is wide open. Take the easy completion and let the receiver turn upfield.'}
+ ]},
+qhot:{type:'Pass',name:'Hot vs blitz',me:'QB',key:'M',read:'The Mike. Five blockers, and the back is a free release. Count the rushers.',role:'If more rushers come than you have blockers, throw hot to the open man right now. If not, stay in the pocket and work your read.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,WR2:[[336,150],[310,140]],RB:[[224,230],[256,222]],C:[[172,214]]},
+ sc:[
+ {m:{M:[[196,204]],S:[[262,124]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o(HOTO[0],[[178,246]],1,{BALL:[[258,222]],RB:[[272,212],[290,180]]}),o(HOTO[1],[[180,248]],0,{M:[[182,240]]}),o(HOTO[2],[[150,240],[122,222]],0,{E1:[[126,224]]})],
+  ex:'The Mike blitzed and nobody picked him up. An unblocked rusher means the ball comes out now: throw hot to the back before the Mike gets home.'},
+ {m:{M:[[182,124]],S:[[262,124]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o(HOTO[0],[[178,246]],0,{BALL:[[258,222]],S:[[262,216]]}),o(HOTO[1],[[180,248]],1,{BALL:[[306,142]],WR2:[[300,140]]}),o(HOTO[2],[[150,240],[122,222]],0,{E1:[[126,224]]})],
+  ex:'No blitz: all four rushers are blocked. Stay in the pocket, take your drop and hit the dig on time. A hot throw here wastes the down.'}
+ ]},
+qps:{type:'Pass',name:'Play-action shot',me:'QB',key:'F',read:'The free safety. Play-action tries to pull him down so the post is open behind him.',role:'Sell the run fake, then find the free safety. He bit: take the shot. He stayed deep: check it down.',
+ form:{QB:[180,226],RB:[180,262]},dform:{F:[180,74],$:[264,160]},base:{...shift(4,-4),QB:[[188,232],[184,250]],RB:[[196,250],[208,232]],WR2:[[336,150],[296,96],[252,64]],TE:[[272,190],[232,178]],E1:[[104,222]],T1:[[160,212]],T2:[[214,212]],E2:[[282,214]]},
+ sc:[
+ {m:{F:[[188,122]],M:[[196,176]]},blocks:[['LG','T1'],['RG','T2']],
+  opts:[o(PSO[0],[[184,252]],1,{BALL:[[254,62]],WR2:[[248,58]]}),o(PSO[1],[[184,252]],0,{BALL:[[232,178]],S:[[236,180]]}),o(PSO[2],[[184,252]],0,{})],
+  ex:'The free safety bit on the run fake and came down. Nobody is left in the deep middle. Take the shot over the top of the post.'},
+ {m:{F:[[214,76],[234,70]]},blocks:[['LG','T1'],['RG','T2']],
+  opts:[o(PSO[0],[[184,252]],0,{BALL:[[254,62]],F:[[250,64]]}),o(PSO[1],[[184,252]],1,{BALL:[[232,178]],TE:[[214,174],[196,168]]}),o(PSO[2],[[184,252]],0,{})],
+  ex:'The free safety didn\'t bite. He is sitting over the post. Don\'t force it: check it down to the tight end crossing underneath.'}
+ ]},
+wrel:{type:'Pass',name:'Release vs press',me:'WR2',key:'C2',read:'The corner\'s leverage: which side of you he\'s standing on.',role:'Beat press at the line. Release away from his leverage and get to your landmark on time.',
+ form:{QB:[180,236],RB:[206,236]},dform:{C2:[338,192]},base:{...QPASS,RB:[[206,236]],TE:[[290,160]]},
+ sc:[
+ {m:{C2:[[344,192]]},blocks:[],
+  opts:[o('Inside release: win on the slant',[[326,186],[300,166]],1,{BALL:[[300,166]]}),o('Outside release: run the go',[[350,176]],0,{C2:[[352,178]]}),o('Run straight at him',[[338,198]],0,{})],
+  ex:'He\'s sitting outside, taking away the go route. Win inside: a quick jab outside, then slant underneath his hands. Win at the line and you win the route.'},
+ {m:{C2:[[330,192]]},blocks:[],
+  opts:[o('Inside release: win on the slant',[[326,186]],0,{C2:[[320,186]]}),o('Outside release: run the go',[[350,180],[352,130],[352,92]],1,{BALL:[[352,94]]}),o('Run straight at him',[[338,198]],0,{})],
+  ex:'He shaded inside to take away the slant. Take the outside release: swipe his hands, get on top of him and run up the sideline.'}
+ ]},
+wopt:{type:'Pass',name:'Option route from the slot',me:'H',key:'S',read:'The linebacker over you. Man or zone, and which side he\'s on.',role:'Push to 6 yards. Against man, break away from his leverage. Against zone, sit down in the window and face the quarterback.',
+ form:{QB:[180,236],RB:[206,236],H:[298,208]},base:{...QPASS,RB:[[206,236]],H:[[302,184]],TE:[[290,150]]},
+ sc:[
+ {m:{S:[[292,180]]},blocks:[],
+  opts:[o('Break out',[[322,182]],1,{BALL:[[322,182]]}),o('Break in',[[282,182]],0,{S:[[284,180]]}),o('Sit down in the window',[[302,184]],0,{S:[[300,182]]})],
+  ex:'Man coverage, and he\'s inside of you. Break out, away from his leverage, and turn upfield. He can\'t cover the out from the inside.'},
+ {m:{S:[[312,160]],M:[[230,160]]},blocks:[],
+  opts:[o('Break out',[[322,182]],0,{S:[[320,178]]}),o('Break in',[[260,182]],0,{M:[[252,176]]}),o('Sit down in the window',[[270,180]],1,{BALL:[[270,180]]})],
+  ex:'Zone: the linebackers dropped to their spots. Find the window between them, sit down, face the quarterback and give him a target.'}
+ ]},
+wsight:{type:'Pass',name:'Sight adjust vs blitz',me:'H',key:'S',read:'The defender over you. If he blitzes, the quarterback needs you now.',role:'Watch your defender at the snap. He blitzes: convert to your hot route and get your head around. He drops: run the full route.',
+ form:{QB:[180,236],RB:[206,236],H:[298,208]},base:{...QPASS,RB:[[206,236]],TE:[[290,150]]},
+ sc:[
+ {m:{S:[[256,206]],M:[[182,128]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o('Convert to your hot route now',[[290,190],[272,178]],1,{BALL:[[272,178]]}),o('Run the full route',[[302,150]],0,{S:[[188,240]]}),o('Block the blitzer',[[270,206]],0,{})],
+  ex:'Your defender blitzed. The quarterback has an unblocked rusher, so the ball has to come out now. Break off the route, get your head around and make the catch.'},
+ {m:{S:[[270,184],[300,140]],M:[[182,128]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o('Convert to your hot route now',[[290,190],[272,178]],0,{S:[[278,176]]}),o('Run the full route',[[302,160],[282,140]],1,{BALL:[[282,140]]}),o('Block the blitzer',[[270,206]],0,{})],
+  ex:'He walked up to show blitz, then dropped. That look is meant to bait the hot throw. He never crossed the line, so run the full route.'}
+ ]},
+wstalk:{type:'Run',name:'Stalk and crack blocks',me:'WR2',key:'C2',read:'The call and the corner. On runs to your side, you block the man who would make the tackle.',role:'Stalk call: sprint off, break down and mirror the corner. Crack call: block down on the safety or linebacker coming to force.',
+ base:{...shift(16,-2),QB:[[200,226]],RB:[[204,268],[244,258],[280,248]],TE:[[284,200]],E2:[[272,198]]},
+ sc:[
+ {call:'Stalk',m:{C2:[[334,150]],S:[[268,172]]},blocks:[['TE','E2']],
+  opts:[o('Sprint off, break down and mirror the corner',[[336,164]],1,{RB:[[300,214],[310,150],[316,90]]}),o('Crack the safety',[[300,178]],0,{C2:[[312,214]],RB:[[300,214]]}),o('Run a route',[[338,110]],0,{C2:[[312,214]],RB:[[300,214]]})],
+  ex:'Stalk: the corner is bailing, so sell a route to push him back, then break down, get your hands inside and mirror him. Stay square; you only have to block him long enough for the back to get by.'},
+ {call:'Crack',m:{$:[[296,168]],C2:[[330,168]],S:[[268,172]]},blocks:[['TE','E2']],
+  opts:[o('Sprint off, break down and mirror the corner',[[334,170]],0,{$:[[300,214]],RB:[[298,216]]}),o('Crack the safety',[[300,172]],1,{RB:[[318,226],[326,150],[330,90]]}),o('Run a route',[[338,110]],0,{$:[[300,214]],RB:[[298,216]]})],
+  ex:'Crack: the safety rotated down to force the play. Block down on him, aiming at the near shoulder above the waist, and seal him inside. The back goes outside your block.'}
+ ]},
+wscr:{type:'Pass',name:'Scramble drill',me:'WR2',key:'QB',read:'The quarterback. When he breaks the pocket, your route is over.',role:'When the quarterback scrambles, work in the same direction he\'s moving and get into his line of sight.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],WR2:[[336,150],[336,140]],TE:[[290,160]]},
+ sc:[
+ {m:{QB:[[220,246],[256,238]],E1:[[160,236]]},blocks:[['RT','E2'],['RG','T2']],
+  opts:[o('Work back toward him along the sideline',[[334,172]],1,{BALL:[[334,172]]}),o('Keep running deep',[[336,80]],0,{}),o('Stop where you are',[[336,140]],0,{C2:[[336,146]]})],
+  ex:'He scrambled toward your side. Work back toward him along the sideline, into his line of sight, and give him an easy throw that he can make on the run.'},
+ {m:{QB:[[150,246],[112,238]],E2:[[210,236]]},blocks:[['LT','E1'],['LG','T1']],
+  opts:[o('Work across the field with him',[[300,132],[236,140]],1,{BALL:[[236,140]]}),o('Work back to the sideline',[[338,170]],0,{}),o('Keep running deep',[[336,80]],0,{})],
+  ex:'He scrambled away from you. Work across the field in the same direction he\'s moving, settle in a window, and give him a target he can see.'}
+ ]}
+});
+for(const [k,p] of [['pi','rb'],['wc','rb'],['sg','rb'],['gl','rb'],['olb','lb'],['cb','cb'],['sf','s']])SYS[k].pos=p;
+SYS.qbr={name:'Run game',pos:'qb',form:{QB:[180,236],RB:[206,236]},plays:[{k:'qzr'},{k:'qrpo'}]};
+SYS.qbp={name:'Pass game',pos:'qb',form:{QB:[180,236],RB:[206,236]},plays:[{k:'qcf'},{k:'qsm'},{k:'qhot'},{k:'qps'}]};
+SYS.wr1={name:'Receiver',pos:'wr',form:{QB:[180,236],RB:[206,236]},plays:[{k:'wrel'},{k:'wopt'},{k:'wsight'},{k:'wstalk'},{k:'wscr'}]};
 
 const NS='http://www.w3.org/2000/svg';
 const svg=$('#field');
@@ -1108,9 +1218,12 @@ const boxN=f=>DIDS.filter(id=>{const p=dpos(f,id);return p[0]>=88&&p[0]<=300&&p[
 const shell=f=>dpos(f,'F')[1]<110&&dpos(f,'$')[1]<110?2:1;
 const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['sit','Situations',[['off','Off'],['on','On']]]];
 let opt=Object.assign({front:'43',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';
-let side=store.get('rbSide','off'),sys=store.get(side==='def'?'rbSysD':'rbSys',side==='def'?'olb':'pi'),cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
-if(!SYS[sys]||!!SYS[sys].def!==(side==='def'))sys=side==='def'?'olb':'pi';
-function setSide(sd){if(sd===side&&!!SYS[sys].def===(sd==='def'))return;side=sd;store.set('rbSide',sd);sys=store.get(sd==='def'?'rbSysD':'rbSys',sd==='def'?'olb':'pi');if(!SYS[sys]||!!SYS[sys].def!==(sd==='def'))sys=sd==='def'?'olb':'pi';cur=0;pick=null;chips();ready()}
+let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
+const firstSys=p=>Object.keys(SYS).find(k=>SYS[k].pos===p);
+if(!['qb','rb','wr','lb','cb','s'].includes(curPos))curPos='rb';
+sys=store.get('rbSys_'+curPos,null);if(!SYS[sys]||SYS[sys].pos!==curPos)sys=firstSys(curPos);
+const gsName=()=>Object.values(SYS).filter(x=>x.pos===curPos).length>1?SYS[sys].name+': ':'';
+function setPos(p){curPos=p;sys=store.get('rbSys_'+p,null);if(!SYS[sys]||SYS[sys].pos!==p)sys=firstSys(p);cur=0;pick=null;chips();ready()}
 function resolve(s,i){
  const v=SYS[s].plays[i],c=PLAYS[v.k];
  return {...c,...v,id:s+i,form:{...SYS[s].form,...(c.form||{}),...(v.form||{})},base:{...c.base,...(v.base||{})},sc:c.sc,role:v.role||c.role,name:v.name||c.name,read:v.read||c.read,me:v.me||c.me||SYS[s].me||'RB',dform:c.dform||{}};
@@ -1166,14 +1279,14 @@ function pickScenario(){
   else{if(!deck[dk]||!deck[dk].length)deck[dk]=[...pl].sort(()=>Math.random()-.5);sc=P.sc[deck[dk].pop()]}
  }
  mir=opt.dir==='L'||(opt.dir==='X'&&Math.random()<.5);
- {const L=SYS[sys].gl?SIT.filter(x=>x.sb[3]==='Opp 2'):SIT;SI=opt.sit!=='on'?null:SYS[sys].def?DSIT[Math.floor(Math.random()*DSIT.length)]:L[Math.floor(Math.random()*L.length)]}
+ {const base=SYS[sys].def?DSIT:(SITS&&SITS[curPos])||SIT,L=SYS[sys].gl?SIT.filter(x=>x.sb[3]==='Opp 2'):base;SI=opt.sit!=='on'?null:L[Math.floor(Math.random()*L.length)]}
 }
 function stage(html){$('#stage').innerHTML=html}
 const snapBtn=()=>`<button class="go" id="snap">Snap</button>`;
 const repPicker=()=>{const pl=pool();return `<div class="reps"><span>Coach: pick the look</span><div class="seg">${['r',...pl].map((j,n)=>`<button data-r="${j}" aria-pressed="${j==='r'?pick==null:pick===j}">${j==='r'?'Random':'Look '+n}</button>`).join('')}</div></div>`};
 function ready(){
  clearTimeout(timer);pickScenario();
- $('#pname').textContent=`${SYS[sys].name}: ${sw(P.name)}`;$('#pfront').textContent=SYS[sys].def?`Your defense: ${FR[fr].n}${sc.call?' · Call: '+sc.call:''}`:`vs. ${FR[fr].n}`;
+ $('#pname').textContent=gsName()+sw(P.name);$('#pfront').textContent=(SYS[sys].def?`Your defense: ${FR[fr].n}`:`vs. ${FR[fr].n}`)+(sc.call?' · Call: '+sc.call:'');
  $('#sb').innerHTML=SI?SI.sb.map((x,i)=>`<span${i===2?' class="dd"':''}>${x}</span>`).join(''):'';$('#sb').hidden=!SI;$('#pread').textContent=sw(P.read).replace(/^Read key: (.)/,(m,c)=>c.toUpperCase());$('#prole').textContent=sw(P.role);
  draw();busy=false;
  if(opt.coach==='on'){stage(`${repPicker()}<p class="fb"><b>Coach mode</b>Pre-snap, ask her: how many in the box, how many deep safeties, where's her key? Then snap.</p>${snapBtn()}`);$('#snap').onclick=snap;$('#stage .reps').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.r==='r'?null:+b.dataset.r;ready()};return}
@@ -1232,6 +1345,7 @@ function choose(i){
  if(late){const ok=sc.opts.find(x=>x.ok);tween(Mm(ok.d||{}),600,fin);return}
  const pts=[[...pos[P.me]],...op.p.map(Mp)].map(p=>p.join(',')).join(' ');
  mk('polyline',{points:pts,fill:'none',stroke:'#ffd25c','stroke-width':2.5,'stroke-dasharray':'5 4'},window._tr);
+ if(op.d&&op.d.BALL){const g=mk('g',{});mk('ellipse',{rx:3.2,ry:5,fill:'#a0522d',stroke:'#fff','stroke-width':1},g);els.BALL=g;pos.BALL=[...pos.QB];place()}
  tween(Mm({[P.me]:op.p,...(op.d||{})}),1300,fin);
 }
 function reveal(){
@@ -1271,12 +1385,11 @@ function optui(){
 $('#optui').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;opt[b.parentNode.dataset.o]=b.dataset.v;store.set('rbOpt',opt);optui();ready()});
 $('#reset').onclick=()=>{stats={right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}};store.set('rbSim',stats);score();acc()};
 function chips(){
- $('#side').innerHTML=[['off','Offense: running back'],['def','Defense']].map(([k,n])=>`<button data-d="${k}" aria-pressed="${k===side}">${n}</button>`).join('');
- $('#sys').innerHTML=Object.entries(SYS).filter(([k,s])=>!!s.def===(side==='def')).map(([k,s])=>`<button data-s="${k}" aria-pressed="${k===sys}">${s.name}</button>`).join('');
+ const gs=Object.entries(SYS).filter(([k,s])=>s.pos===curPos);$('#sys').hidden=gs.length<2;
+ $('#sys').innerHTML=gs.map(([k,s])=>`<button data-s="${k}" aria-pressed="${k===sys}">${s.name}</button>`).join('');
  $('#plays').innerHTML=SYS[sys].plays.map((v,i)=>{const c=PLAYS[v.k];return `<button data-k="${i}" aria-pressed="${cur===i}"><span class="ty">${c.type}</span>${v.name||c.name}</button>`}).join('')+`<button data-k="mix" aria-pressed="${cur==='mix'}">Mixed</button>`;
 }
-$('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;sys=b.dataset.s;store.set(side==='def'?'rbSysD':'rbSys',sys);cur=0;pick=null;chips();ready()});
-$('#side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;setSide(b.dataset.d)});
+$('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;sys=b.dataset.s;store.set('rbSys_'+curPos,sys);cur=0;pick=null;chips();ready()});
 $('#plays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;cur=b.dataset.k==='mix'?'mix':+b.dataset.k;pick=null;chips();ready()});
 optui();chips();score();acc();ready();
 
@@ -1292,7 +1405,7 @@ function miniD(f){
  return `<svg viewBox="0 60 360 220" role="img" aria-label="${FR[f].n} front against a single-back formation"><rect x="0" y="60" width="360" height="220" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${oi.map(id=>`<circle cx="${o[id][0]}" cy="${o[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#f5b700':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}${DIDS.map(id=>{const p=dpos(f,id);return `<text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15">${DL[id]}</text>`}).join('')}</svg>`;
 }
 $('#fronts').innerHTML=DF.map(([k,n,w,m])=>`<div class="card tp2" data-t="${n}"><h3>${n}</h3><div class="mini">${miniD(k)}</div><p class="meta">${boxN(k)} in the box · ${shell(k)}-high</p><p>${w}</p><p class="cue" style="font-size:17px;margin-top:8px">What it means for you</p><p>${m}</p><button class="try" data-f="${k}">Practice vs. ${n}</button></div>`).join('');
-$('#fronts').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;opt.front=b.dataset.f;store.set('rbOpt',opt);optui();ready();go('simulator')});
+$('#fronts').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;opt.front=b.dataset.f;store.set('rbOpt',opt);optui();openPractice('rb')});
 const DC=[
 ['Run fits',[['Gap control','Every gap gets one defender. When someone over-runs his gap there\'s a crease, and that\'s the bend in bang-bend-bounce.'],['Spill vs. squeeze','A spill player wrong-arms blocks to push the ball wide to the alley defender. A squeeze player closes the gap from outside. Spill: bounce. Squeeze: cut up.'],['Scrape exchange','Against zone read, the end crashes inside and a linebacker loops outside for the QB. If you get the ball against a crashing end, the cutback is often there.'],['Force and alley','The force defender turns runs back inside; the alley player fills between him and the box. On perimeter runs, find both before committing.']]],
 ['Coverages: where you can win',[['Cover 0','Man everywhere, nobody deep, usually a blitz. You\'re blocking, and the ball comes out hot.'],['Cover 1','Man with one deep safety. A linebacker usually has you, so option and wheel routes are your mismatch.'],['Cover 2','Two deep, five underneath zones. Sit in the windows between linebackers; the corner has the flat.'],['Cover 3','Three deep, four underneath. Flats and check-downs open early as linebackers drop to their hook zones.'],['Cover 4 (quarters)','Four deep, and safeties fill fast against the run. Light underneath: quick check-downs and runs at the box.']]],
@@ -1303,7 +1416,7 @@ $('#dconc').innerHTML=DC.map(([t,l])=>`<div class="cards tp" data-t="${t.split('
 const FM=[
 ['pi','Power I','Tailback, about 7 yards deep behind the fullback','Downhill and physical: iso, power and toss behind a lead blocker. In the passing game: play-action fakes, check-downs and protection.',['Read the fullback\'s block and run off it. That\'s most of the job.','Patience: let the fullback get to the hole first.','Toss is your best Power I play. Ask for it.','Lower pad level makes up for size in short yardage.']],
 ['wc','West Coast','Single back, about 6–7 yards deep','Short, timed passing that treats the back as a receiver, with zone runs. You\'ll run option and angle routes, screens and check-downs, and protect on deeper drops.',['Your speed against a linebacker in space is the matchup to build plays around.','Routes are timed: right depth, head around on time.','Screens need acting: sell the block, then leak out late.','Catch first, then run. The yards come after the catch.']],
-['gl','Goal line','Tailback behind a fullback, with two tight ends','Short yardage and goal line: iso, power and play-action from a heavy set, against a loaded front with the end zone two yards away.',['Ball high and tight with both arms, every snap.','Low pile: go over the top. Linebacker waiting high: get skinny underneath.','Small backs win here with pad level and leg drive, not size.','The play-action leak is often the easiest touchdown of the day.','In the WNFC teams can go for 1, 2 or 3 after a touchdown, so short-yardage snaps come up a lot.']],
+['gl','Goal line','Tailback behind a fullback, with two tight ends','Short yardage and goal line: iso, power and play-action from a heavy set, against a loaded front with the end zone two yards away.',['Ball high and tight with both arms, every snap.','Low pile: go over the top. Linebacker waiting high: get skinny underneath.','Small backs win here with pad level and leg drive, not size.','The play-action leak is often the easiest touchdown of the day.']],
 ['sg','Shotgun','Beside the QB, at roughly the QB\'s depth','Zone read, counter and draw from the gun, plus pass protection on almost every drop-back and releases into routes.',['The mesh: soft pocket, let the QB ride and decide.','You\'re in protection on most passes. Learn the scan cold.','Speed plays well on draws: rushers get upfield, you run past them.','Lined up beside the QB, you\'ll be in the flat fast on check-releases.']]
 ];
 function mini(s){
@@ -1311,7 +1424,7 @@ function mini(s){
  return `<svg viewBox="0 150 360 140" role="img" aria-label="${SYS[s].name} formation, running back in orange"><rect x="0" y="150" width="360" height="140" fill="#22703f"/><line x1="0" y1="200" x2="360" y2="200" stroke="#9fd0ff" stroke-dasharray="6 5"/>${ids.map(id=>`<circle cx="${f[id][0]}" cy="${f[id][1]}" r="${id==='RB'?9:7.5}" fill="${id==='RB'?'#f5b700':'#22703f'}" stroke="#fff" stroke-width="2.2"/>`).join('')}<text x="${f.RB[0]<180?f.RB[0]-14:f.RB[0]+14}" text-anchor="${f.RB[0]<180?'end':'start'}" y="${f.RB[1]+5}" fill="#fff" font-family="Barlow Condensed" font-size="14" font-weight="700">her</text></svg>`;
 }
 $('#forms').innerHTML=FM.map(([k,n,a,d,l])=>`<div class="card tp" data-t="${n}" style="max-width:640px"><h3>${n}</h3><div class="mini">${mini(k)}</div><p class="cue">${a}</p><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="try" data-s="${k}">Practice ${n} plays</button></div>`).join('');
-$('#forms').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;sys=b.dataset.s;store.set('rbSys',sys);cur=0;chips();ready();go('simulator')});
+$('#forms').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;openPractice('rb',b.dataset.s,0)});
 
 /* ---------- Read table ---------- */
 const RT=[['Inside zone','Outside hip of the guard','Playside DT','Bang, bend, bounce. Press the aiming point, one cut.'],['Outside zone','Outside leg of the TE','Edge defender','Hooked edge: press outside. Widened edge: cut up inside. Overflow: bend back.'],['Power','Inside the kick-out, on the puller\'s hip','Kick-out block','Kicked out: inside. Wrong-armed or spilled: bounce outside the pile.'],['Counter','Same as power, after the counter step','Kick-out block','Sell the counter step. Kick: inside. Log: outside. Never cut back.'],['Draw','The space the pass rush leaves','Mike linebacker','Sell the pass set, then run where the rushers aren\'t.'],['Iso','B gap, behind the fullback','Mike + fullback\'s block','Run off the block: linebacker inside, go outside, and the reverse.'],['Toss','Outside the TE','Force defender (Sam)','Kicked out: inside the fullback. Logged: outside him.'],['Play-action','Through the line on the fake','Mike after the mesh','Sell the fake, eyes inside. Leaker: block him. Nobody: release.'],['Option route','5–6 yds, then away from the LB','Covering linebacker','Inside leverage: out. Outside leverage: in. Zone: sit.'],['Screen','Behind the rush, then the convoy','First defender outside','Kick-out: inside. Log: outside. Never cut back into the rush.'],['Goal-line iso','The crease behind the fullback','Playside linebacker','Low pile: over the top. High linebacker: get skinny under.'],['RPO','Inside zone track','The QB reads it, not you','Run it like a real run every time. Ball: read the DT. No ball: your fake holds the linebackers.'],['Hot route','Option-route release','Your linebacker','He blitzes: head around now. He drops: full route. Sim pressure: still full route.'],['Pass protection','Gap of the first threat','Mike, then Sam','Inside-out, most dangerous first. Nobody comes: check-release.']];
@@ -1321,7 +1434,7 @@ $('#readtbl').innerHTML=RT.map(([n,a,k,r])=>`<div class="rc"><h3>${n}</h3><dl><d
 const F=[
 ['Stance','"Balanced, no tells."',['Feet about shoulder width, weight on the balls of the feet, knees bent.','Hands on thighs (pistol/gun) or a light three-point if the system uses I-form.','Same stance every snap. Leaning or staring at the hole tips the play.']],
 ['The mesh (handoff)','"Pocket open, eyes on the key."',['Inside arm up, elbow at shoulder height; outside arm low, palm up, making a pocket.','Let the QB put the ball in. Never reach or look down for it.','Clamp down the moment it hits your belly; eyes stay on your read key the whole time.']],
-['Ball security','"High and tight, five points."',['Five points of pressure: fingertips over the point, palm, forearm, inside of bicep, chest.','Carry it in the arm away from the nearest defender (the sideline arm). Switch after the cut.','In traffic or when wrapped up: two hands over the ball, and go down.','In the WNFC a fumble the defense scores on is a Pick 9, worth nine points. One loose ball can swing a game.']],
+['Ball security','"High and tight, five points."',['Five points of pressure: fingertips over the point, palm, forearm, inside of bicep, chest.','Carry it in the arm away from the nearest defender (the sideline arm). Switch after the cut.','In traffic or when wrapped up: two hands over the ball, and go down.','One loose ball can swing a game: a fumble the defense returns is six points the other way.']],
 ['Vision and patience','"Slow to, fast through."',['Press the aiming point so blocks can develop and linebackers commit.','Eyes on the key, not the ball or the ground. Let the key tell you where to go.','Make your decision at the line, then run hard. Indecision is the enemy.']],
 ['Footwork and cuts','"One cut and go."',['Zone: open-step and gain ground; don\'t drift flat.','Plant on the outside foot, cut at a 45° angle, accelerate out of it.','Short, choppy steps when approaching the hole; long strides once you\'re through it.']],
 ['Contact and finishing','"Low pad level wins."',['Lower your pad level before contact, not at it.','Lead with your shoulder and forearm (off arm) to protect the ball arm.','Keep your feet moving; fall forward every time. Two extra yards per carry adds up.']],
@@ -1405,8 +1518,7 @@ const Q=[
 ,
 ['On a free release, your linebacker blitzes and nobody blocks him. You…',['Run your full route','Get your head around immediately: you\'re the hot throw','Go back and block him'],1,'An unblocked rusher means the ball has to come out now, and you\'re the outlet. Turn your head as you clear the line.'],
 ['On an RPO, the QB pulls the ball to throw. Your job is to…',['Stop and watch the throw','Keep selling the run through the line','Release into a route'],1,'Your fake holds the linebackers in place. If you slow down or drift out, they drop into the throwing lane.']
-,
-['In the WNFC, what is a defensive touchdown off a fumble or interception worth?',['6 points','7 points','9 points'],2,'It\'s a Pick 9. One fumble can swing a game by nine, so two hands in traffic, every time.']
+
 ];
 let qi=0,qs=0;
 function quiz(){
@@ -1432,7 +1544,6 @@ const FD=[
 ['Pursuit','"Take the angle where he\'s going, not where he is."',['Run to where you can meet the ball, not straight at it.','Stay behind the ball carrier\'s inside shoulder so he can\'t cut back across you.','Everyone runs to the ball, every play.']],
 ['Communication','"Call the strength, the motion and the crack."',['Before the snap, call out the formation strength and any motion.','Repeat the coverage call so everyone near you hears it.','After the snap: "crack!", "ball!", "run!", "pass!". Loud and early.']]];
 function fundR(sd){$('#fund').innerHTML=(sd==='def'?FD:F).map(([t,c,l])=>`<div class="card tp" data-t="${t}"><h3>${t}</h3><p class="cue">${c}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');tabs($('#futabs'),document.querySelectorAll('#fund .tp'),'fund'+sd)}
-fundR(sideRow($('#fuside'),'rbSideFund',fundR));
 /* drills */
 DR.push(
 ['xt1','Tackling','Angle tackle on a bag','Partner','A partner holds a tall bag or wears a pad and jogs across at an angle.','6 each side','Break down, near foot and near shoulder, eyes up, head out of the tackle, wrap and drive through.','def'],
@@ -1449,15 +1560,13 @@ DR.push(
 ['xr2','Pass rush','Contain rush against the boot','Partner','A QB fakes one way and boots toward the rusher.','6 reps','Rush to his depth, stay outside, keep him inside you, close.','def'],
 ['xk1','Ball skills','Tip drill','Partner','Two players in a line; the first tips the throw, the second catches it.','10 reps','Eyes on the ball, catch at the highest point, tuck right away.','def'],
 ['xk2','Ball skills','High-point and catch','Partner','A partner throws high to the defender running a deep route.','10 reps','Turn and find the ball, high-point it with two hands, secure it.','def'],
-['xk3','Ball skills','Scoop or fall on it','Partner','Loose balls rolled in front of the defender, some clean, some in traffic.','10 reps','Clean ball in space: scoop and score (a Pick 9 in the WNFC). Traffic: fall on it and cover it.','def'],
+['xk3','Ball skills','Scoop or fall on it','Partner','Loose balls rolled in front of the defender, some clean, some in traffic.','10 reps','Clean ball in space: scoop and score. Traffic: fall on it and cover it.','def'],
 ['xp1','Pursuit','Pursuit angles','Partner','A ball carrier runs down the sideline from 15 yards out.','6 reps','Take the angle to where you\'ll meet him, stay on his inside hip.','def'],
 ['xp2','Keys','Key read','Partner','A partner acts as the key (guard, tight end or receiver) and shows run or pass.','12 reps','Read your key for one step and react: fill on run, drop on pass.','def'],
 ['xn1','Conditioning','Pursuit bursts','Solo','Sprint 10 yards, backpedal 5, sprint 15 to a cone.','8 reps, 30 sec rest','Every rep at full speed, like chasing a play to the sideline.','def']);
-let dside=sideRow($('#dside'),'rbSideDrill',sd=>{dside=sd;dcat=null;drills()});
-{const _dr=drills;drills=function(){const L=DR.filter(d=>(d[7]||'off')===dside),C=[...new Set(L.map(d=>d[1])),'All'];if(!C.includes(dcat))dcat=C[0];
+{const _dr=drills;drills=function(){const L=DR.filter(d=>DRL[curHub].includes(d[0])),C=[...new Set(L.map(d=>d[1])),'All'];if(!C.includes(dcat))dcat=C[0];
  $('#filt').innerHTML=C.map(c=>`<button data-c="${c}" aria-pressed="${c===dcat}">${c}</button>`).join('');
  $('#dlist').innerHTML=L.filter(d=>dcat==='All'||d[1]===dcat).map(d=>`<details class="drill"><summary><span class="dn">${d[2]}</span><span class="tags">${dcat==='All'?`<span class="tag cat">${d[1]}</span>`:''}<span class="tag">${d[3]}</span></span></summary><p><b>Reps:</b> ${d[5]}</p><p><b>Setup:</b> ${d[4]}</p><p class="pts"><b>Coach it:</b> ${d[6]}</p></details>`).join('')}}
-drills();
 /* plan */
 const WD=[
 ['Foundations','Stance, backpedal, tackling form',[['Stance, start and backpedal',['xc1','xc2','xp1']],['Tackling form',['xt3','xt1','xn1']],['Simulator: Cover 3 for your position',['xc4','xk2']]]],
@@ -1466,11 +1575,9 @@ const WD=[
 ['Man coverage','Press, mirror and Cover 1',[['Press and mirror',['xc3','xc2','xk2']],['Cover 1 with help',['xc3','xc5','xt1']],['Simulator: Cover 1 plays',['xc3','xk1']]]],
 ['Quarters and pressure','Cover 4 reads, edge rush and contain',[['Cover 4 reads',['xc5','xc4','xp1']],['Pass rush and contain',['xr1','xr2','xb1']],['Simulator: Cover 4 and edge pressure',['xr2','xk3']]]],
 ['Put it together','Mixed looks and game prep',[['Mixed coverages, random direction',['xc5','xc3','xt2']],['Opponent tendencies and key reads',['xp2','xk1','xk3']],['Simulator: Mixed with the 3-second clock',['xt1','xn1']]]]];
-let pside=sideRow($('#pside'),'rbSidePlan',sd=>{pside=sd;plan()});
-{plan=function(){const WW=pside==='def'?WD:W,pre=pside==='def'?'d':'';let tot=0,n=0;
+{plan=function(){const WW=PLANS[curHub],pre=curHub+'_';let tot=0,n=0;
  $('#weeks').innerHTML=WW.map(([t,f,ss],wi)=>`<div class="week tp" data-t="Week ${wi+1}"><h3>Week ${wi+1}: ${t}<span>${f}</span></h3>${ss.map(([s,ds],si)=>{const id=`${pre}w${wi}s${si}`;tot++;if(done[id])n++;return `<div class="sess"><input type="checkbox" id="${id}" ${done[id]?'checked':''}><label for="${id}"><b>${s}</b><small>${ds.map(dn).join(' · ')}</small></label></div>`}).join('')}</div>`).join('');
- $('#progtxt').textContent=`${n} of ${tot} sessions done`;tabs($('#wtabs'),document.querySelectorAll('#weeks .tp'),'plan'+pside);$('#progbar').style.width=(n/tot*100)+'%'}}
-plan();
+ $('#progtxt').textContent=`${n} of ${tot} sessions done`;tabs($('#wtabs'),document.querySelectorAll('#weeks .tp'),'plan'+curHub);$('#progbar').style.width=(n/tot*100)+'%'}}
 /* quiz */
 const QO=Q.slice(),QD=[
 ['In Cover 3, how many defenders play deep?',['Two','Three','Four'],1,'Two corners and a safety each take a deep third.'],
@@ -1484,9 +1591,7 @@ const QO=Q.slice(),QD=[
 ['In man coverage, your man stays in to block. On a green dog call you…',['Keep covering him','Add to the pass rush','Drop to deep middle'],1,'A blocking man isn\'t a threat, so a green dog call lets you rush.'],
 ['The quarterback bootlegs toward you on the edge. You…',['Crash on the fake','Stay outside and contain','Drop into coverage'],1,'You\'re the contain player. Keep him inside you and close.'],
 ['Formation strength is the side with…',['The running back','More receivers','The quarterback\'s throwing arm'],1,'Count receivers on each side; the tight end counts. Defenses set to the strength.'],
-['Up 4 with a minute left, you intercept in traffic. You…',['Weave for a Pick 9','Secure it and go down','Lateral it'],1,'Possession wins the game. A Pick 9 isn\'t worth a fumble in traffic.']];
-let qside=sideRow($('#qside'),'rbSideQuiz',sd=>{qside=sd;Q.length=0;Q.push(...(sd==='def'?QD:QO));qi=0;qs=0;quiz()});
-Q.length=0;Q.push(...(qside==='def'?QD:QO));qi=0;qs=0;quiz();
+['Up 4 with a minute left, you intercept in traffic. You…',['Weave for a touchdown','Secure it and go down','Lateral it'],1,'Possession wins the game. A return touchdown isn\'t worth a fumble in traffic.']];
 /* defense reads */
 $('#dreads').innerHTML=['olb','cb','sf'].map(k=>SYS[k].plays.map(v=>{const c=PLAYS[v.k];return `<div class="rc"><h3>${c.name}</h3><dl><dt>Spot</dt><dd>${SYS[k].name}</dd><dt>Key</dt><dd>${c.read}</dd><dt>Job</dt><dd>${c.role}</dd></dl></div>`}).join('')).join('');
 
@@ -1497,7 +1602,6 @@ tabs($('#dtabs'),document.querySelectorAll('#defenses .tp'));
 tabs($('#ftabs'),document.querySelectorAll('#forms .tp'));
 tabs($('#frtabs'),document.querySelectorAll('#fronts .tp2'));
 tabs($('#futabs'),document.querySelectorAll('#fund .tp'));
-tabs($('#htabs'),document.querySelectorAll('#her-game .tp'));
 
 /* ---------- Videos ---------- */
 const CV=[
@@ -1572,13 +1676,14 @@ async function vrun(){
   for(const [a,b] of sc.blocks||[])if(V.pos[a]&&V.pos[b])vmk('line',{x1:V.pos[a][0],y1:V.pos[a][1],x2:V.pos[b][0],y2:V.pos[b][1],stroke:'#fff','stroke-width':3,'stroke-opacity':.5,'stroke-linecap':'round'},V.bl);
   if(!await vsay('The read',`The right read: ${ok.t}.`))return;
   vmk('polyline',{points:[[...V.pos[P.me]],...ok.p].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ffd25c','stroke-width':2.5,'stroke-dasharray':'5 4'},V.tr);
+  if(ok.d&&ok.d.BALL){const g=vmk('g',{});vmk('ellipse',{rx:3.2,ry:5,fill:'#a0522d',stroke:'#fff','stroke-width':1},g);V.els.BALL=g;V.pos.BALL=[...V.pos.QB];vplace()}
   const r2=await Promise.all([vtween({[P.me]:ok.p,...(ok.d||{})},1800),vsay('Why',sc.ex)]);if(!r2[0]||tok!==V.tok)return;
   if(!await vwait(700))return;
  }
  V.running=false;$('#vplay').textContent='▶ Play';$('#vstep').textContent='Done';$('#vtext').textContent='That\'s every look for this play. Pick another play, or press Play to watch it again.';
 }
 function vchips(){
- $('#vsys').innerHTML=Object.entries(SYS).map(([k,s])=>`<button data-s="${k}" aria-pressed="${k===V.sys}">${s.name}</button>`).join('');
+ const vg=Object.entries(SYS).filter(([k,s])=>s.pos===curHub);$('#vsys').hidden=vg.length<2;$('#vsys').innerHTML=vg.map(([k,s])=>`<button data-s="${k}" aria-pressed="${k===V.sys}">${s.name}</button>`).join('');
  $('#vplays').innerHTML=SYS[V.sys].plays.map((v,i)=>`<button data-i="${i}" aria-pressed="${i===V.i}">${v.name||PLAYS[v.k].name}</button>`).join('');
 }
 function vload(){vstop();vchips();const P=resolve(V.sys,V.i);vdraw(P,SYS[V.sys].front||'43');$('#vstep').textContent='Ready';$('#vtext').textContent=`${P.name}. Press Play to watch every look for this play, narrated step by step.`;$('#vprog').textContent=`${P.sc.length} looks`}
@@ -1589,7 +1694,7 @@ $('#vrestart').onclick=vrun;
 const vv=()=>{$('#vvoice').textContent=hasTTS?`Voice: ${V.voice?'on':'off'}`:'Captions only';$('#vvoice').disabled=!hasTTS};
 $('#vvoice').onclick=()=>{V.voice=!V.voice;store.set('rbVoice',V.voice);vv();if(!V.voice)try{speechSynthesis.cancel()}catch(e){}};
 vv();vload();
-tabs($('#vtabs'),document.querySelectorAll('#videos > .wrap > .tp'));
+tabs($('#vtabs'),document.querySelectorAll('#pos .tp3'));
 /* coaching videos: offense / defense */
 const CVD=[
 ['Coverages',[
@@ -1611,54 +1716,10 @@ const CVD=[
 ['L8yVZWN-uY4','Backpedal and weave drill','USA Football'],
 ['bxS0O7WK0-Q','T-step and pedal break drills','Coach Dave Wiemers']]]];
 const CVO=CV.slice();
-function cvR(sd){const L=sd==='def'?CVD:CVO;
+function cvR(sd){const L=VIDS[sd]||CVO;
  $('#cvids').innerHTML=L.map(([g,l])=>`<div class="vgrp tp2" data-t="${g}"><div class="vids">${l.map(([id,t,s])=>`<div class="vid"><button class="vthumb" data-v="${id}" aria-label="Play: ${t}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"></button><div><b>${t}</b><span>${s}</span><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Open on YouTube ›</a></div></div>`).join('')}</div></div>`).join('');
  tabs($('#cvtabs'),document.querySelectorAll('#cvids .tp2'),'cv'+sd)}
-cvR(sideRow($('#cvside'),'rbSideCV',cvR));
 
-
-/* ---------- Her film ---------- */
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null};
-let filmLoaded=false;
-async function loadFilm(){
- if(filmLoaded)return;filmLoaded=true;let items=[];
- try{const r=await fetch('film/film.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))items=j.filter(x=>x&&x.url)}}catch(e){}
- try{const r=await fetch('https://api.github.com/repos/ZDOZ883/Football-Sim/contents/film');if(r.ok){const fs=await r.json();for(const f of fs){if(!/\.(mp4|m4v|mov|webm)$/i.test(f.name))continue;const u='film/'+f.name;if(items.some(x=>x.url===u||x.url===f.name))continue;items.push({title:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase()),url:u})}}}catch(e){}
- items.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
- if(!items.length){$('#flist').innerHTML='<div class="fempty"><b style="display:block;font:700 26px Barlow Condensed,sans-serif;color:var(--ink)">Coming soon</b>Your game film and highlights will live here.</div>';return}
- $('#flist').innerHTML='<div class="vids">'+items.map(x=>{const id=ytId(x.url),meta=[x.date,x.notes].filter(Boolean).map(esc).join(' · ');
-  const media=id?`<button class="vthumb" data-v="${esc(id)}" aria-label="Play: ${esc(x.title||'clip')}" style="background-image:url(https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg)"></button>`:/\.(mp4|m4v|mov|webm)(\?|$)/i.test(x.url)?`<video controls playsinline preload="metadata" src="${esc(x.url)}"></video>`:'';
-  return `<div class="vid fvid">${media}<div><b>${esc(x.title||'Clip')}</b>${meta?`<span>${meta}</span>`:'<span></span>'}<a href="${esc(x.url)}" target="_blank" rel="noopener">Open ›</a></div></div>`}).join('')+'</div>';
-}
-$('#flist').addEventListener('click',e=>{const b=e.target.closest('.vthumb');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)});
-
-/* ---------- Defensive roles ---------- */
-const ROLES=[
-['Outside linebacker','olb','Edge of the box: over the tight end, or wide on the open side.',[
-['Alignment','In a 4-3, the Sam lines up over the tight end at about 4–5 yards and the Will plays the open side. In a 3-4, outside linebackers stand on the line as edge players.'],
-['Keys','The tight end and the near back. A pulling guard means power is coming. Linemen popping up in pass sets mean play-action.'],
-['Run fit','Usually the C gap or the edge. On a "spill" call, wrong-arm pullers and bounce the ball wide. On a "box" call, keep your outside arm free and turn it inside. Never run around a block.'],
-['Pass','Cover 3: curl-to-flat. Wall the number 2 receiver, sink under the curl, break on the flat. Cover 2: hook-to-flat. On pressure calls you rush the edge.'],
-['Cue','"Set the edge, shed, and run."'],
-['Avoid','Getting reached by the tight end, biting on play-action, and chasing the back flat down the line so the cutback goes behind you.']]],
-['Corner','cb','On the outside receiver, in press or off by 6–8 yards.',[
-['Alignment','Press: on the line, square to the receiver. Off: 6–8 yards deep, inside or outside shade depending on the call and help.'],
-['Keys','The receiver\'s release and hips first, then the quarterback\'s drop. A receiver coming to block you means run.'],
-['Run fit','Cover 2: you\'re the force. Squeeze the receiver\'s block and turn the ball inside. Cover 3: you\'re deep first, then fill late as the secondary support.'],
-['Pass','Cover 3: the deep third, so nothing gets behind you. Cover 2: jam, sink, then play the flat. Man: mirror the release and stay on the hip.'],
-['Cue','"Eyes on hips, stay on top."'],
-['Avoid','Peeking at the quarterback in man, jumping a short route in Cover 3, and letting a run get outside you in Cover 2.']]],
-['Safety','sf','The last line: deep middle or deep halves, rotating down into the box.',[
-['Alignment','10–12 yards deep. Two-high in Cover 2 and 4, one deep in Cover 1 and 3, with the other safety rotating down near the box.'],
-['Keys','The tight end and the offensive line. Low linemen mean run; high hats mean pass. Read your key, not the back.'],
-['Run fit','You\'re the alley player: fill between the force player and the linebackers, inside-out, and take the cutback away. Trigger fast but under control.'],
-['Pass','Cover 2: deep half, so get width and depth and stay deeper than the deepest. Cover 3: the deep middle. Break on the ball when it\'s thrown.'],
-['Cue','"Eyes, depth, then break."'],
-['Avoid','Biting on play-action, overrunning the ball carrier, and taking bad angles. Tackle inside-out with the sideline as help.']]]];
-$('#rolecards').innerHTML=ROLES.map(([n,k,a,l])=>`<div class="card tp" data-t="${n}"><h3>${n}</h3><p class="cue">${a}</p><div class="rc" style="padding:0;background:none"><dl style="grid-template-columns:70px minmax(0,1fr)">${l.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></div><button class="try" data-r="${k}">Practice ${n.toLowerCase()} reads</button></div>`).join('');
-tabs($('#roletabs'),document.querySelectorAll('#rolecards .tp'));
-$('#rolecards').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b||busy)return;store.set('rbSysD',b.dataset.r);side='';go('dsim')});
 
 /* ---------- Coverages ---------- */
 const COV=[
@@ -1737,7 +1798,6 @@ const GLOS=[
 ['Man coverage','Each defender covers one player wherever he goes.'],
 ['Mesh','The handoff exchange between the quarterback and the running back.'],
 ['Number 1, number 2','Receivers counted from the sideline in: the widest is number 1, the next is number 2.'],
-['Pick 9','In the WNFC, an interception or fumble returned for a score is worth nine points.'],
 ['Play-action','A fake handoff to make the defense think run before a pass.'],
 ['Pulling guard','A lineman who leaves his spot to lead through the hole on gap plays like power.'],
 ['RPO','Run-pass option: the quarterback hands off or throws based on one defender.'],
@@ -1755,61 +1815,258 @@ $('#gq').addEventListener('input',e=>glos(e.target.value));glos('');
 
 /* ---------- Welcome tour ---------- */
 const TOUR=[
-['Welcome to the playbook','Practice reading plays the way you will in a game, learn why each read is right, and train between practices. Your progress saves on this device.',''],
+['Welcome to the playbook','Learn how plays work for all 11 players, then train your own position: reads, skills, drills and quizzes. Your progress saves on this device.',''],
 ['How a rep works','The gold player is you. The dashed gold ring marks the player to <b>watch</b>. Tap <b>Snap</b>, watch that player, then pick what you\'d do. You\'ll see why it\'s right or wrong.',`<svg viewBox="0 0 300 120" role="img" aria-label="Example: gold circle for you, dashed ring for the player to watch"><rect width="300" height="120" rx="12" fill="#22703f"/><line x1="0" y1="62" x2="300" y2="62" stroke="#9fd0ff" stroke-dasharray="6 5"/><text x="150" y="44" text-anchor="middle" fill="#fff" font-weight="700" font-size="18" font-family="Barlow Condensed,sans-serif">T</text><circle cx="150" cy="38" r="15" fill="none" stroke="#ffd25c" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="110" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="190" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="150" cy="100" r="11" fill="#f5b700" stroke="#fff" stroke-width="2.5"/><text x="172" y="105" fill="#fff" font-size="13" font-family="Barlow,sans-serif">You</text><text x="174" y="32" fill="#ffd25c" font-size="13" font-family="Barlow,sans-serif">Watch</text></svg>`],
-['Offense or defense','Play running back on offense, or outside linebacker, corner or safety on defense. Switch anytime from the top of the simulator.',''],
-['Learn and train','Videos, coverages, drills and a six-week plan are on the home screen. Stuck on a word? Open the <b>Glossary</b>. You can replay this tour from the Menu.','']];
+['Pick your position','Choose a position for its own practice reps, role, skills, drills, plan, quiz and videos. Switch anytime from the Menu.',''],
+['Build your football IQ','Plays & reads shows how every play works for the whole team. Coverages, fronts and the Glossary cover the rest. You can replay this tour from the Menu.','']];
 let ti=0;
 function tour(i){ti=i;const [t,d,a]=TOUR[i];$('#tourT').textContent=t;$('#tourD').innerHTML=d;$('#tourA').innerHTML=a;$('#tourDots').innerHTML=TOUR.map((x,j)=>`<i class="${j===i?'on':''}"></i>`).join('');$('#tourStep').textContent=`Step ${i+1} of ${TOUR.length}`;
  $('#tourBack').hidden=i===0;$('#tourNext').hidden=i===TOUR.length-1;$('#tourGo').hidden=$('#tourSkip').hidden=i!==TOUR.length-1;if(i<TOUR.length-1)$('#tourSkip2').hidden=false;else $('#tourSkip2').hidden=true;}
 function openTour(){$('#tour').hidden=false;document.body.style.overflow='hidden';tour(0);setTimeout(()=>$('#tourNext').focus(),30)}
 function closeTour(){$('#tour').hidden=true;document.body.style.overflow='';store.set('rbTour',1)}
 $('#tourNext').onclick=()=>{tour(ti+1);(ti===TOUR.length-1?$('#tourGo'):$('#tourNext')).focus()};$('#tourBack').onclick=()=>tour(ti-1);
-$('#tourSkip').onclick=$('#tourSkip2').onclick=closeTour;$('#tourGo').onclick=()=>{closeTour();go('simulator')};
+$('#tourSkip').onclick=$('#tourSkip2').onclick=closeTour;$('#tourGo').onclick=()=>{closeTour();go('library')};
 $('#tour').addEventListener('keydown',e=>{if(e.key==='Escape')closeTour();if(e.key==='Tab'){const f=[...$('#tour').querySelectorAll('button:not([hidden])')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 /* text size */
 const setLg=v=>{document.documentElement.classList.toggle('lg',v);store.set('rbLg',v);const b=$('#lgbtn');if(b)b.textContent=v?'Text size: large':'Text size: standard'};
 setLg(!!store.get('rbLg',false));
 
+/* ---------- Position registry and content ---------- */
+const POS={
+qb:{a:'QB',n:'Quarterback',side:'Offense',ready:1,blurb:'Run the offense: read the defense, get the ball to the right player, protect it.'},
+rb:{a:'RB',n:'Running back',side:'Offense',ready:1,blurb:'Read the blocks, find the hole, protect the quarterback and catch out of the backfield.'},
+wr:{a:'WR',n:'Receiver',side:'Offense',ready:1,blurb:'Win at the line, get open on time, catch everything and block on runs.'},
+te:{a:'TE',n:'Tight end',side:'Offense',ready:0,blurb:'Half blocker, half receiver: seal the edge on runs and find the soft spot in coverage.'},
+ol:{a:'OL',n:'Offensive line',side:'Offense',ready:0,blurb:'Five players working as one: move people on runs and keep the quarterback clean.'},
+dl:{a:'DL',n:'Defensive line',side:'Defense',ready:0,blurb:'Win your gap at the snap, stop the run first, then rush the passer.'},
+lb:{a:'LB',n:'Linebacker',side:'Defense',ready:1,blurb:'Read your key, fill your gap, cover your zone or your man, and tackle.'},
+cb:{a:'CB',n:'Corner',side:'Defense',ready:1,blurb:'Cover receivers in man or zone and set the edge against outside runs.'},
+s:{a:'S',n:'Safety',side:'Defense',ready:1,blurb:'The last line: deep help in coverage and the alley player against the run.'},
+st:{a:'ST',n:'Special teams',side:'Special teams',ready:0,blurb:'Returners, kickers and coverage units: a third of the game, often decided by effort and discipline.'}};
+const ROLE={
+qb:[['Alignment','Under center, in the pistol (about 4 yards) or in the shotgun (about 5 yards).'],['Before the snap','Count the safeties (one-high or two-high), count the box, find the Mike so the line knows who to block, and check the play if needed.'],['Run game','Clean handoffs and fakes. On option plays like the zone read and RPOs, you read one defender and decide.'],['Pass game','Drop in rhythm with the route, read your key defender, and throw to the open receiver on time. Count rushers against blockers: more rushers means throw hot.'],['Cue','"Eyes, feet, ball: in that order."'],['Avoid','Locking onto one receiver, taking sacks on third down, and throwing late over the middle.']],
+rb:[['Alignment','In the I-formation, about 7 yards deep; in a single-back set, 6–7 yards; in the shotgun, beside the quarterback.'],['Keys','On runs, the defender who decides the hole: a defensive tackle, the edge player, or the linebacker your fullback blocks.'],['Run game','Press the aiming point, read your key, make one cut and get downhill: bang, bend, bounce.'],['Pass game','Pass protection first: scan inside-out for blitzers. If nobody comes, release as the outlet. Win with routes against linebackers.'],['Cue','"Slow to, fast through."'],['Avoid','Dancing behind the line, bouncing every run outside, and carrying the ball loose in traffic.']],
+wr:[['Alignment','Outside receivers line up on or near the numbers; slot receivers between the outside receiver and the line. Check with the official that you are on the line when you need to be.'],['Keys','The defender over you: his leverage (inside or outside), whether he presses, and what the safety behind him does.'],['Run game','Block the defender who would make the tackle: stalk the corner, or crack down on the safety on a crack call.'],['Pass game','Release away from leverage, run routes at the right depth, read man vs zone on option routes, and convert to hot routes against blitzes.'],['Cue','"Win the release, win the route."'],['Avoid','Rounding off breaks, drifting into coverage, and taking plays off when the run goes away from you.']],
+te:[['Alignment','Attached next to the tackle, off the line as a wing, or split out like a receiver.'],['Keys','The defender over you: the end, the outside linebacker or the safety.'],['Run game','Seal the edge: reach the end on outside zone, down-block on power, or lead through the hole.'],['Pass game','Find the soft spots in zones (seams, hook windows), chip a rusher before your route, or stay in to protect.'],['Cue','"Block like a lineman, catch like a receiver."'],['Avoid','Getting your hands outside on blocks, and running into coverage instead of the window.']],
+ol:[['Alignment','Five players in a row with set splits between them. The center snaps the ball.'],['Keys','The defensive front: where the linemen and linebackers line up, and who you are responsible for on this play.'],['Run game','Zone: step together and block whoever shows up in your area. Gap schemes (power, counter): down-block, double-team and pull.'],['Pass game','Set quickly, keep your hands inside, stay square and pass off stunts with the lineman next to you.'],['Cue','"Low man wins. Hands inside."'],['Avoid','Lunging, oversetting to the outside, and losing communication on stunts.']],
+dl:[['Alignment','Defensive tackles inside, over or between the guards; ends on the edges. The "technique" number says which shoulder you line up on.'],['Keys','The offensive lineman in front of you: his first step tells you run or pass, and which way.'],['Run game','Control your gap: get your hands inside, lock out, find the ball, shed and tackle.'],['Pass game','Rush with a plan: get-off, hands, a counter move. Rush lanes matter: keep the quarterback in the pocket.'],['Cue','"Get off, get hands inside, get the ball."'],['Avoid','Standing up out of your stance, guessing, and rushing past the quarterback.']],
+lb:[['Alignment','Inside linebackers (the Mike and Will) about 4–5 yards off the ball; outside linebackers (the Sam) over the tight end or on the edge.'],['Keys','The guards and the backfield: a pulling guard means power; low linemen mean run; linemen popping up mean pass.'],['Run game','Fill your gap, take on blocks with the technique the call asks for (spill or squeeze), and pursue to the ball.'],['Pass game','Zone drops (hook, curl, flat), man coverage on backs and tight ends, and blitzes.'],['Cue','"Read, react, run, hit."'],['Avoid','False steps on play-action, getting reached, and running around blocks.']],
+cb:[['Alignment','On the outside receiver: press on the line, or off by 6–8 yards, with inside or outside leverage depending on your help.'],['Keys','The receiver\'s release and hips first, then the quarterback\'s drop. A receiver coming to block you means run.'],['Run game','In Cover 2 you\'re the force: squeeze the block and turn the ball inside. In Cover 3 you\'re deep first, then fill late.'],['Pass game','Cover 3: deep third. Cover 2: flat. Cover 1 and man: mirror and stay on the hip. Cover 4: number 1 deep.'],['Cue','"Eyes on hips, stay on top."'],['Avoid','Peeking at the quarterback in man, jumping short routes in Cover 3, and letting runs get outside you.']],
+s:[['Alignment','10–12 yards deep. Two-high in Cover 2 and 4; one deep in Cover 1 and 3, with the other safety rotating down.'],['Keys','The tight end and the offensive line. Low linemen mean run; high hats mean pass.'],['Run game','The alley player: fill between the force and the linebackers, inside-out, and take the cutback away.'],['Pass game','Deep halves (Cover 2), the deep middle (Cover 1 and 3), or reading number 2 (Cover 4). Break on the throw.'],['Cue','"Eyes, depth, then break."'],['Avoid','Biting on play-action, overrunning the ball carrier and taking bad angles.']],
+st:[['Units','Kickoff, kickoff return, punt, punt return, and field goal and extra point, plus the block team.'],['Returners','Catch everything cleanly, decide fast between returning and a fair catch, and hit the seam your blockers build.'],['Coverage','Stay in your lane, avoid blocks without losing leverage, and tackle. One player out of their lane opens the return.'],['Kickers and punters','Same routine every time; hang time and placement beat raw distance.'],['Cue','"Lane, leverage, ball."'],['Avoid','Catching punts inside the 10, running out of your lane, and penalties in the back.']]};
+const FQB=[
+['Stance and snap','"Feet set, eyes up, ball secured."',['Under center: hands set, pressure up into the center. In the shotgun: knees bent, eyes on the defense until the ball arrives.','Catch the snap first; the read comes after you have it.','Same posture every snap so you give nothing away.']],
+['Footwork and drops','"Your feet set the timing."',['Three-step for quick routes, five-step for intermediate routes, plus a hitch to step up.','Hit the back foot at the top of the drop and throw on time; don\'t drift backward.','From the shotgun, the drop is shorter but the rhythm is the same.']],
+['Throwing mechanics','"Eyes, feet, ball."',['Point your front shoulder at the target and step toward it.','Ball high and close to the body, quick compact release, finish with your thumb down.','Velocity on short throws, touch on throws over linebackers.']],
+['Pre-snap read','"Count the safeties, count the box."',['One-high (Cover 1 or 3) or two-high (Cover 2 or 4)?','How many in the box? More defenders than blockers means throw or check.','Identify the Mike so the line knows who to block.']],
+['Progressions','"One, two, check down."',['Know your first read before the snap; your eyes go there first.','If it\'s not there, move your eyes and your feet to the next read.','The check-down is a good play, not a failure.']],
+['Pocket movement','"Climb, slide, throw."',['Step up into the pocket rather than drifting backward.','Slide small to find a throwing lane; keep your eyes downfield.','Ball in two hands when you move.']],
+['Run game and fakes','"Sell it like it\'s real."',['Clean, consistent handoffs: same spot every time.','On play-action, carry the fake with your eyes and body before you turn to throw.','On option reads, decide on the read, then commit.']],
+['Leadership and cadence','"Loud, clear, the same every time."',['Clear huddle calls and a consistent cadence.','Communicate protections and checks at the line.','Body language: the next play is the only play.']]];
+const FWR=[
+['Stance and start','"Weight forward, explode off the ball."',['Staggered stance, inside foot up, weight on the front foot.','First step is forward, not a false step backward.','Same stance on runs and passes.']],
+['Releases','"Win at the line."',['Against press: release away from the corner\'s leverage with a quick move and active hands.','Against off coverage: attack his cushion and make him open his hips.','Keep your shoulders down and get to your landmark on time.']],
+['Route stems and breaks','"Sell vertical, sink, snap."',['Push vertical to make the defender respect the deep ball.','Sink your hips before the break; don\'t round off.','Run to the right depth: the quarterback throws to a spot.']],
+['Catching','"Eyes to the hands, then tuck."',['Diamond above the chest, pinkies together below it.','Look the ball all the way in and catch it away from your body.','Tuck before you turn upfield.']],
+['Tracking the deep ball','"Run through the ball."',['Don\'t slow down early; adjust late.','Find the ball over the correct shoulder and catch it at its highest point.','Fight the defender\'s hands, not the ball.']],
+['Reading coverage','"Man: run away. Zone: sit down."',['On option routes, break away from a man defender\'s leverage.','Against zone, find the window between defenders and face the quarterback.','If your defender blitzes, convert to your hot route.']],
+['Blocking','"Break down, hands inside, mirror."',['Stalk: sell the route, break down, then mirror the defender.','Crack: block down on the safety or linebacker who would force the run.','Effort when the run goes away from you shows up on film.']],
+['After the catch','"Catch, tuck, turn upfield."',['Get north quickly; don\'t dance.','Protect the ball in traffic: two hands when wrapped.','Know where the sticks are on third down.']]];
+const FDsel=(names,extra=[])=>FD.filter(f=>names.includes(f[0])).concat(extra);
+const FUNDS={qb:FQB,rb:F,wr:FWR,
+ lb:FDsel(['Stance and start','Keys and eyes','Tackling','Block shedding','Leverage','Pursuit','Communication'],[['Zone drops','"Open, sprint, settle, eyes on the quarterback."',['Open your hips toward your landmark and sprint there.','Settle with your weight forward and eyes on the quarterback.','Break on his shoulders and the ball, not on pump fakes.']]]),
+ cb:FDsel(['Stance and start','Keys and eyes','Backpedal and break','Leverage','Tackling','Communication'],[['Press technique','"Patient feet, punch, mirror."',['Line up square, inside or outside shade by the call.','Stay patient with your feet; punch with the opposite hand to his release.','Get to his hip and stay there; look back only when he does.']]]),
+ s:FDsel(['Keys and eyes','Backpedal and break','Leverage','Pursuit','Tackling','Communication'],[['Angles in the open field','"Inside-out, and use the sideline."',['Take a deep enough angle that he can\'t outrun you.','Keep him on your outside shoulder so he can\'t cut back.','Break down a few yards before contact.']]])};
+DR.push(
+['qd1','Footwork','Three- and five-step drops','Solo','A line for the line of scrimmage and a cone at your drop depth.','10 each','Hit the back foot at the top, hitch up, and be set to throw. Same rhythm every time.','qb'],
+['qd2','Throwing','Rhythm throws on the quick game','Partner','Receivers on hitch, slant and out routes at 5–6 yards.','5 each route','Ball out as the back foot hits. Throw to the spot, before the break.','qb'],
+['qd3','Run game','Mesh and zone read','Partner','A back for the handoff and a partner as the backside end who crashes or stays.','12 reps','Ride the back with your eyes on the end. Decide at the mesh point and commit.','qb'],
+['qd4','Pocket','Climb and slide','Partner','A coach with a pad pushes from the edge; cones mark the pocket.','8 reps','Step up into the pocket, slide small, keep your eyes downfield, ball in two hands.','qb'],
+['qd5','Reads','Progression on cones','Partner','Three receivers or three numbered cones; a coach raises a number at the top of the drop.','10 reps','Eyes first to read one, then two, then check down. Feet move with your eyes.','qb'],
+['qd6','Footwork','Play-action fake and set','Solo','A back or a cone as the mesh point.','8 reps','Sell the fake with your eyes and shoulders, then set quickly and find your target.','qb'],
+['qd7','Throwing','Throws on the move','Partner','Rollouts to both sides with a receiver on a comeback or flat.','6 each way','Square your shoulders toward the target, throw on the run, and don\'t throw back across your body late.','qb'],
+['qd8','Run game','Handoffs and ball handling','Partner','A back running inside zone and power paths.','10 each play','Same handoff spot every time; ball placed, not thrown, into the pocket.','qb'],
+['qd9','Reads','Film: call the shell','Solo','Any game film.','20 snaps','Pause before each snap and call one-high or two-high and the box count, then check.','qb'],
+['wd1','Start','Stance and start','Solo','A line on the field.','10 reps','Weight forward, no false step, explode out for 5 yards.','wr'],
+['wd2','Releases','Release vs a hand shield','Partner','A partner in press with a hand shield.','6 each release','Quick feet, swipe or rip, shoulders down, and get back to your landmark.','wr'],
+['wd3','Routes','Route tree on air','Partner','A quarterback throwing.','3 each: slant, out, curl, dig, post, go','Right depth, sink before the break, look the ball in.','wr'],
+['wd4','Routes','Break drill: sink and snap','Solo','Cones at the break point.','6 each way','Sell vertical, sink your hips, snap out of the break without rounding it off.','wr'],
+['wd5','Catching','Hands: tennis ball or jugs','Solo','A wall, a partner or a jugs machine.','50 catches','Hands only, eyes to the hands, tuck right away.','wr'],
+['wd6','Catching','Over-the-shoulder catches','Partner','A quarterback throwing fades and go routes.','8 each side','Run through the ball, find it late, catch it at the highest point.','wr'],
+['wd7','Blocking','Stalk block mirror','Partner','A defender in a 5-yard box.','6 reps x 5 sec','Break down, hands inside, mirror his feet, stay square.','wr'],
+['wd8','After catch','Catch, tuck and turn upfield','Partner','A partner throws; a cone 3 yards past the catch point.','10 reps','Catch, tuck, and get north past the cone in one motion.','wr'],
+['wd9','Reads','Scramble drill','Partner','A quarterback scrambles left or right after the drop.','8 reps','Work in his direction, get into his sight line, and give him an easy target.','wr']);
+const DRL={qb:DR.filter(d=>d[7]==='qb').map(d=>d[0]),wr:DR.filter(d=>d[7]==='wr').map(d=>d[0]),rb:DR.filter(d=>!d[7]).map(d=>d[0]),
+ lb:['xt1','xt2','xt3','xb1','xb2','xp1','xp2','xr1','xr2','xc4','xk3','xn1'],cb:['xc1','xc2','xc3','xc4','xc5','xk1','xk2','xt1','xt2','xp1','xn1'],s:['xc1','xc2','xc4','xc5','xk1','xk2','xk3','xt1','xt2','xt3','xp1','xp2','xn1']};
+const WQB=[['Footwork and mesh','Drops, handoffs and the zone read',[['Drops and setup',['qd1','qd6','qd8']],['Mesh and zone read',['qd3','qd8','qd1']],['Simulator: Run game reads',['qd9']]]],
+['Quick game and pre-snap','Rhythm throws and calling the shell',[['Rhythm throws',['qd2','qd1']],['Call the shell',['qd9','qd5']],['Simulator: Pass game',['qd2']]]],
+['Progressions and pocket','Moving your eyes and your feet',[['Progressions',['qd5','qd2']],['Pocket movement',['qd4','qd7']],['Simulator: hot vs blitz',['qd4']]]],
+['Game ready','Play-action, shots and full scripts',[['Play-action and shots',['qd6','qd7']],['Full scripts',['qd2','qd5','qd4']],['Simulator: Mixed with the clock',['qd9']]]]];
+const WWR=[['Start and hands','Stance, releases and catching',[['Stance, start and releases',['wd1','wd2','wd4']],['Hands',['wd5','wd6','wd8']],['Simulator: releases',['wd1']]]],
+['Routes','The route tree and breaks',[['Route tree',['wd3','wd4']],['Breaks and stems',['wd4','wd3','wd5']],['Simulator: option and sight adjust',['wd3']]]],
+['Blocking and after the catch','Stalk, crack and getting north',[['Stalk blocking',['wd7']],['After the catch',['wd8','wd5']],['Simulator: stalk and crack',['wd7']]]],
+['Game ready','Scramble drill and full sessions',[['Scramble drill',['wd9','wd6']],['Full route session with a quarterback',['wd3','wd2','wd6']],['Simulator: Mixed with the clock',['wd5']]]]];
+const PLANS={qb:WQB,rb:W,wr:WWR,lb:WD,cb:WD,s:WD};
+const QOg=QO.filter(q=>!/WNFC|Pick 9/.test(q[0]));
+const QZ={rb:QOg,
+ qb:[['On a zone read, the backside end crashes down on the back. You…',['Give it anyway','Keep it and run','Throw it away'],1,'He can\'t take both of you. He took the back, so you keep it.'],
+ ['In Cover 3, the curl-flat defender widens to the flat. Throw…',['The flat','The curl','The check-down'],1,'He can\'t cover both. Throw opposite of what he does.'],
+ ['Why does smash beat Cover 2?',['The safeties blitz','The corner can\'t cover the hitch and the corner route','The middle is empty'],1,'The flat corner is stuck between a short route in front of him and a deep one behind him.'],
+ ['More rushers come than you have blockers. You…',['Hold the ball for the deep route','Throw hot right away','Take the sack'],1,'An unblocked rusher means the ball has to come out now.'],
+ ['A one-high safety shell usually means…',['Cover 2 or 4','Cover 1 or 3','Cover 0'],1,'One deep safety means Cover 1 (man) or Cover 3 (zone).'],
+ ['On an RPO, who do you read?',['The nose tackle','The conflict defender, who can\'t play both run and pass','The deep safety'],1,'You read the one defender who has to choose between the run and the throw.'],
+ ['On play-action, the free safety stays deep. You…',['Throw the post anyway','Check it down underneath','Run'],1,'He didn\'t bite, so the shot is covered. Take the completion underneath.'],
+ ['Why does the quarterback identify the Mike before the snap?',['To pick a target','So the line knows who to block in protection','To call a timeout'],1,'Protection is built off the Mike, so everyone knows their assignment.']],
+ wr:[['The corner presses with outside leverage. Your best release is…',['Outside','Inside','Straight at him'],1,'Release away from his leverage. He\'s taking the outside, so win inside.'],
+ ['On an option route against zone, you…',['Break out','Break in','Sit down in the window and face the quarterback'],2,'Against zone, find the open window between defenders and sit.'],
+ ['On an option route, your man defender has inside leverage. You…',['Break in','Break out','Stop'],1,'Break away from his leverage.'],
+ ['Your defender blitzes on a sight adjust. You…',['Run the full route','Convert to your hot route','Block him'],1,'The quarterback needs the ball now. Get your head around fast.'],
+ ['Good stalk-block technique is…',['Lunge at the defender','Break down, hands inside, mirror his feet','Cut block him'],1,'Stay square and mirror; you only need to keep him off the ball carrier.'],
+ ['On a crack call, who do you block?',['The corner','The safety or linebacker forcing the play','Nobody'],1,'Crack means blocking down on the force defender.'],
+ ['The quarterback scrambles. Your rule is…',['Keep running your route','Work in the same direction he\'s moving','Stop and wait'],1,'Get into his line of sight in the direction he\'s going.'],
+ ['When do you tuck the ball?',['After you turn upfield','Before you turn upfield','Never'],1,'Catch, tuck, then turn. Turning first causes drops.']],
+ lb:[2,6,8,9,10,0,1,11].map(i=>QD[i]),cb:[0,1,3,4,7,10,11,5].map(i=>QD[i]),s:[0,1,2,3,4,5,10,11].map(i=>QD[i])};
+const QIQ=[QOg[0],QOg[1],QD[0],QD[1],QD[2],QD[3],QD[4],QD[5],QD[10],QZ.qb[4],QZ.qb[5],QZ.wr[0],['What is play-action?',['A trick play with a lateral','A run fake before a pass','A quick handoff'],1,'Faking the run pulls linebackers and safeties forward, opening space behind them.'],['Which coverage uses the Mike to run down the deep middle?',['Cover 3','Tampa 2','Cover 1'],1,'Tampa 2 is Cover 2 with the Mike carrying the deep middle.']];
+const VIDS={rb:CVO,
+ qb:[['Footwork',[['L5Ykp_a9Mis','Dropback footwork drills','Coach Bill Renner · rhythm, balance and posture'],['srNXfIDSPF8','Quick 3-step drop from the gun','Coach Bill Renner · throwing the quick game on time'],['Amhlucpm_-o','3-step hitch drop from the gun','Coach Bill Renner · timing longer routes'],['UsVTkkqh9Ew','The 3-step drop and the cheat step','Jake Heaps']]],
+  ['Reading defenses',[['dvXHmWBO4mI','How to read football defenses','Pre-snap safety and corner keys for Cover 1–4'],['8pqWwNcVoLA','Reading Cover 3 match as a quarterback','How match coverage changes your reads'],['PdN7T_OzAKw','How to play zone defense: Cover 2, 3 and 4','Steve Spagnuolo, former NFL defensive coordinator'],['ywFXMI1X-Ys','Defensive coverages explained','Joel Klatt, FOX Sports']]],
+  ['Run game',[['IzOMy6wql3E','Coaching the mesh point for inside zone read','Quarterback and back footwork at the handoff']]]],
+ wr:[['Releases',[['_k98ktqPoI0','Releases vs press coverage','Torrey Gill, Oregon State'],['JiIiSlJ7NUw','Four press releases with drills','Release footwork off the line'],['OeORlFjSBOI','Hand fighting and contested catches','Stephen Amoako, Georgetown, AFCA Convention']]],
+  ['Routes and catching',[['b8Y-BrxoGQc','Cooper Kupp: release, routes and separation','NFL · Nike 11-Online training series'],['4n-Js1SwC2c','Odell Beckham Jr.: catching and route running','NFL · Nike 11-Online training series'],['fY2VxBnRXcw','Receiver drill sequence for catching and routes','Coach Bill Renner'],['7dYDh_AWlpg','Basic route-running drills','Acceleration, deceleration and the jab step']]],
+  ['Blocking',[['SyHVMuM86zs','Stalk block drill progression','Tyler Motter, Urbandale High School'],['1aFafKiU9jo','Stalk blocking drills','Jafar Williams, Temple University'],['8OtmaL4XMr0','Receiver blocking techniques','Donavan Newman, Southwest Baptist University']]]],
+ lb:['Linebackers','Tackling','Coverages'].map(g=>CVD.find(x=>x[0]===g)),cb:['Defensive backs','Coverages','Tackling'].map(g=>CVD.find(x=>x[0]===g)),s:['Coverages','Defensive backs','Tackling'].map(g=>CVD.find(x=>x[0]===g))};
+SITS={rb:SIT,
+ qb:[{sb:['Q4 0:24','Down 3','1st & 10','Opp 35','Your TOs: 0'],q:'The clock is running after a completion in bounds.',o:['Huddle and call a new play','Hurry to the line and spike it','Run the ball'],a:1,w:'No timeouts and the clock is running: get everyone to the line and spike it to stop the clock and set up the next play or the field goal.'},
+ {sb:['Q4 1:10','Down 4','3rd & 8','Opp 30','Your TOs: 1'],q:'Pressure is coming and nobody is open.',o:['Take the sack','Throw it away out of bounds','Force it into coverage'],a:1,w:'A sack burns clock and yards; an interception ends the game. Throw it away and live for fourth down.'},
+ {sb:['Q2 9:00','Tied','3rd & 14','Own 30','—'],q:'Your first two reads are covered; the back is open short.',o:['Force the deep throw','Check down and let the back run','Hold the ball and wait'],a:1,w:'Take the completion. Even short of the sticks, it helps field position and avoids a turnover.'},
+ {sb:['Q3 6:00','Up 3','2nd & 10','Own 3','—'],q:'You drop back deep in your own end and pressure arrives.',o:['Throw it away','Spin out backward to escape','Take the sack in the end zone'],a:0,w:'A sack in your own end zone is a safety: two points and the ball back to them. Get rid of it.'}],
+ wr:[{sb:['Q4 0:30','Down 4','1st & 10','Own 45','Your TOs: 0'],q:'You catch an out route near the sideline.',o:['Turn upfield inside','Get out of bounds','Go down in bounds'],a:1,w:'No timeouts: getting out of bounds stops the clock. The extra yard inside isn\'t worth the time.'},
+ {sb:['Q3 7:00','Tied','3rd & 6','Opp 40','—'],q:'Your route is a curl. Where do you stop?',o:['At 4 yards','Past the first-down marker','At 15 yards'],a:1,w:'On third down, run your route past the sticks. A catch short of them is a punt.'},
+ {sb:['Q4 1:40','Up 6','2nd & 8','Own 30','Opp TOs: 0'],q:'You catch a short pass near the sideline.',o:['Step out of bounds','Turn inside and stay in bounds','Lateral it'],a:1,w:'You\'re ahead and they have no timeouts: stay in bounds to keep the clock running.'}]};
+
+/* ---------- Hub ---------- */
+const HUBT=['Practice','Role','Skills','Drills','Plan','Quiz','Videos'];
+if(!POS[curHub])curHub='rb';
+function hub(p){
+ const P0=POS[p];curHub=p;store.set('rbPos',p);
+ $('#pabbr').textContent=P0.a;$('#ptitle').textContent=P0.n;$('#pside').textContent=P0.side;$('#pblurb').textContent=P0.blurb;
+ $('#rolebox').innerHTML=`<dl class="roledl">${ROLE[p].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+ const panels=[...document.querySelectorAll('#pos > .wrap > .tp')];
+ panels.forEach(x=>x.dataset.off=P0.ready||x.dataset.t==='Role'?'':'1');
+ $('#soon').hidden=!!P0.ready;
+ if(P0.ready){
+  setPos(p);
+  if(PEND&&PEND.p===p){if(PEND.sysKey&&SYS[PEND.sysKey]){sys=PEND.sysKey;cur=PEND.i;chips();ready()}PEND=null}
+  $('#fund').innerHTML=FUNDS[p].map(([t,c,l])=>`<div class="card tp" data-t="${t}"><h3>${t}</h3><p class="cue">${c}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');tabs($('#futabs'),document.querySelectorAll('#fund .tp'),'fund'+p);
+  dcat=null;drills();plan();
+  Q.length=0;Q.push(...QZ[p]);qi=0;qs=0;quiz();
+  cvR(p);V.sys=Object.keys(SYS).find(k=>SYS[k].pos===p);V.i=0;vload();
+ }
+ tabs($('#hubtabs'),panels.filter(x=>!x.dataset.off),'hub'+p);
+ if(!P0.ready)panels.filter(x=>x.dataset.off).forEach(x=>x.hidden=true);
+}
+let PEND=null;
+function openPractice(p,sysKey,i){TABI['hub'+p]=0;if(sysKey)store.set('rbSys_'+p,sysKey);PEND={p,sysKey,i:i||0};go(p)}
+
+/* ---------- Plays & reads (team level) ---------- */
+const HL={QB:['QB'],RB:['RB'],WR:['WR1','WR2','H'],TE:['TE'],OL:['LT','LG','C','RG','RT'],DL:['E1','T1','T2','E2'],LB:['W','M','S'],CB:['C1','C2'],S:['F','$']};
+const HLP={QB:'qb',RB:'rb',WR:'wr',TE:'te',OL:'ol',DL:'dl',LB:'lb',CB:'cb',S:'s'};
+const LIB=[
+{t:'Inside zone',side:'Offense',sys:'wc',k:'iz',what:'The most common run in football. The line steps together and blocks whoever shows up in its area, and the back reads one defender to pick the hole.',read:'The back reads the playside defensive tackle: bang it front side, bend it back, or bounce it outside.',as:{QB:'Clean handoff, then carry out a fake. On the zone read version, read the backside end.',RB:'Press the aiming point (the guard\'s outside hip), read the playside tackle, make one cut.',WR:'Stalk-block the defender over you.',TE:'Zone-block the end: reach him or drive him.',OL:'Step playside together, double-team the down linemen, then climb to the linebackers.'},vs:'Defenses stop it with penetration and fast linebacker fits. If they over-pursue, the cutback opens.',pr:['rb','qb']},
+{t:'Outside zone',side:'Offense',sys:'wc',k:'oz',what:'A stretch run at the edge. Linemen reach to the outside while the back runs wide, reading the edge defender.',read:'The back reads the first defender outside the tight end: hooked, press the edge; widened, cut up; everyone overflows, bend it back.',as:{QB:'Deep reach handoff, then a bootleg fake.',RB:'Track to the tight end\'s outside leg, read the edge, one cut.',WR:'Stalk the corner or crack the force defender by call.',TE:'Reach the end; get your head outside of him.',OL:'Reach step playside; backside linemen cut off pursuit.'},vs:'Set a hard edge, fill inside-out, and keep backside players home for the cutback.',pr:['rb','lb']},
+{t:'Power',side:'Offense',sys:'pi',k:'pw',what:'A gap run: double-team at the point of attack, kick out the end, and pull the backside guard through the hole.',read:'The back reads the kick-out: end kicked out, hit it inside; end spills the block, bounce outside the pile.',as:{QB:'Hand off, then fake or set to protect.',RB:'Short jab, stay on the pulling guard\'s hip, read the kick-out.',WR:'Block the safety or corner on your side.',TE:'Down-block on the end or linebacker inside you.',OL:'Down-block toward the play; the backside guard pulls up through the hole.'},vs:'Spill or squeeze the puller by call, and fit an extra defender to the extra gap.',pr:['rb','lb']},
+{t:'Counter',side:'Offense',sys:'sg',k:'ct',what:'Misdirection gap run: the back steps one way, then follows two pullers the other way.',read:'Same kick-out read as power. Never cut back: the backside end is unblocked and chasing.',as:{QB:'Mesh, then carry out a fake the other way.',RB:'Counter step, then follow the pullers and read the kick-out.',WR:'Block the force defender on the play side.',TE:'Down-block, or pull and wrap through the hole in some versions.',OL:'Down-block; the backside guard kicks out and the backside tackle wraps through.'},vs:'Read the guards: pullers tell the linebackers where the ball is going. Squeeze the kick-out and spill.',pr:['rb']},
+{t:'Iso',side:'Offense',sys:'pi',k:'iso',what:'A downhill run: the fullback leads through the hole and blocks the linebacker, and the back runs off his block.',read:'The back reads the fullback\'s block on the Mike: the linebacker fits inside, go outside; he fits outside, go inside.',as:{QB:'Hand off and fake.',RB:'Downhill to the B gap; run off the fullback\'s block.',WR:'Stalk the corner.',TE:'Block the end or linebacker over you.',OL:'Block the down linemen man-on; the fullback takes the Mike.'},vs:'The Mike meets the fullback in the hole and keeps his outside arm free; the backside linebacker fills the cutback.',pr:['rb']},
+{t:'Toss',side:'Offense',sys:'pi',k:'toss',what:'A fast outside run: the quarterback pitches the ball and the fullback leads to the edge.',read:'The back reads the fullback\'s block on the force defender: kicked out, cut up inside; logged, take it outside.',as:{QB:'Pitch it soft and in front of the back.',RB:'Catch the pitch, race to the edge, read the fullback.',WR:'Crack the force defender or stalk the corner, by call.',TE:'Reach the end.',OL:'Reach and run; the playside tackle and guard pull or reach.'},vs:'The force defender turns it back inside; the alley player fills under the force.',pr:['rb','wr','cb']},
+{t:'Draw',side:'Offense',sys:'sg',k:'dr',what:'A delayed run that looks like a pass. Linemen pass-set, rushers get upfield, and the back runs where they left.',read:'The back reads the Mike and the rush lanes: run where the rushers aren\'t.',as:{QB:'Sell the drop, then hand off late.',RB:'Show pass protection, take the handoff, read the rush lanes.',WR:'Run your routes to clear the defensive backs, then block.',TE:'Release like a pass, or block the end.',OL:'Pass-set and invite the rushers upfield, then ride them past the hole.'},vs:'Defensive linemen who rush under control and linebackers who sit and read stop it.',pr:['rb']},
+{t:'Zone read',side:'Offense',sys:'qbr',k:'qzr',what:'Inside zone with an option: the backside end is left unblocked, and the quarterback reads him.',read:'The quarterback reads the backside end: he chases the back, keep it; he takes the quarterback, give it.',as:{QB:'Ride the mesh with your eyes on the end and decide.',RB:'Run your inside zone path; you don\'t know who gets the ball.',WR:'Block the defender over you.',TE:'Zone-block, or arc-block the linebacker for the keep.',OL:'Zone-block playside; leave the backside end alone.'},vs:'The scrape exchange: the end crashes on the back while a linebacker loops outside to take the quarterback.',pr:['qb','rb']},
+{t:'RPO',side:'Offense',sys:'qbr',k:'qrpo',what:'A run-pass option: a run play with a quick throw attached. The quarterback reads one conflict defender.',read:'The quarterback reads the conflict defender: he fills the run, throw it behind him; he widens, hand it off.',as:{QB:'Read the conflict defender during the mesh and decide fast.',RB:'Run it like a real run every time.',WR:'Run the quick route (bubble, slant or hitch) like the ball is coming.',TE:'Run-block.',OL:'Run-block, and stay within a yard of the line on a throw.'},vs:'Defenses disguise who the conflict defender is, or play the throw with a defensive back so the box stays full.',pr:['qb','rb','wr']},
+{t:'Play-action',side:'Offense',sys:'qbp',k:'qps',what:'A run fake that pulls linebackers and safeties forward, then a throw behind them.',read:'The quarterback reads the safety: he bites, take the shot; he stays deep, check it down.',as:{QB:'Sell the fake with your eyes and body, then find the safety.',RB:'Carry out a real-looking fake, then protect or release.',WR:'Sell the run for a step, then run your deep route.',TE:'Sell a block, then release into the route.',OL:'Show run-block looks without going downfield, then protect.'},vs:'Defenders who read their keys (linemen popping up into pass sets) instead of the back don\'t bite.',pr:['qb','s','lb']},
+{t:'Curl-flat vs Cover 3',side:'Offense',sys:'qbp',k:'qcf',what:'A two-receiver combination that puts one underneath defender in conflict: a curl outside and a route to the flat.',read:'The quarterback reads the curl-flat defender and throws opposite of what he does.',as:{QB:'Drop in rhythm and read the curl-flat defender.',RB:'Protect, or run the check-down.',WR:'Run the curl to the right depth and settle facing the quarterback.',TE:'Run to the flat quickly to stretch the defender.',OL:'Pass-protect.'},vs:'Rotate an extra defender down, or play match coverage so someone carries each route.',pr:['qb','lb','wr']},
+{t:'Smash vs Cover 2',side:'Offense',sys:'qbp',k:'qsm',what:'A hitch underneath and a corner route behind it, aimed at the Cover 2 corner.',read:'The quarterback reads the corner: he squats on the hitch, throw the corner route; he sinks, throw the hitch.',as:{QB:'Read the corner and throw before the safety arrives.',RB:'Protect or check-release.',WR:'Run a sharp hitch at 5–6 yards; the slot runs the corner route.',TE:'Clear out the middle, or protect.',OL:'Pass-protect.'},vs:'A corner who sinks under the corner route takes it away; Cover 4 and man coverage handle it differently.',pr:['qb','cb','wr']},
+{t:'Screen',side:'Offense',sys:'wc',k:'scr',what:'Let the rush through, then throw to the back behind a convoy of linemen.',read:'The back reads the convoy\'s first block: kick-out, go inside it; log, go outside.',as:{QB:'Drop deep to draw the rush, then loft it over them.',RB:'Sell pass protection for a beat, leak out, catch, follow the blockers.',WR:'Block the defender over you.',TE:'Release, or block the end.',OL:'Pass-set for a count, release the rushers, then lead downfield.'},vs:'Linemen who read the screen and sink, and linebackers who sniff out the convoy.',pr:['rb']},
+{t:'Cover 1',side:'Defense',sys:'sf',k:'dsc1',what:'Man coverage underneath with one free safety deep in the middle, often plus a robber or a blitzer.',read:'Everyone has a man. The free safety reads the quarterback and helps on anything deep inside.',as:{DL:'Rush with a plan; keep the quarterback in the pocket.',LB:'Man on the back or tight end, or robber in the hole, or blitz.',CB:'Man on the outside receiver with outside leverage; help is inside.',S:'Free safety in the deep middle; strong safety in man on the tight end.'},vs:'Offenses attack with crossers, rubs and a fast back on a linebacker.',pr:['s','cb','lb']},
+{t:'Cover 2',side:'Defense',sys:'sf',k:'ds2',what:'Two safeties split the deep field in halves; five defenders play zones underneath with the corners in the flats.',read:'Corners read the receiver\'s release (block = run, force it); safeties stay deeper than the deepest route on their side.',as:{DL:'Rush four; squeeze the run inside.',LB:'Hook and curl zones underneath.',CB:'Jam, play the flat, force outside runs back inside.',S:'Deep halves: width and depth first.'},vs:'Offenses attack the deep middle, the sideline behind the corner, and four verticals.',pr:['s','cb']},
+{t:'Cover 3',side:'Defense',sys:'cb',k:'dc3',what:'Three deep defenders split the field in thirds; four play underneath, with a safety rotating down against the run.',read:'Corners stay on top of the deepest route in their third; underneath defenders read the quarterback and break on the throw.',as:{DL:'Rush four; eight defenders are near the box to stop the run.',LB:'Hook and curl-flat zones.',CB:'Deep outside third: nothing behind you.',S:'Free safety in the deep middle; the strong safety rotates down to the curl-flat.'},vs:'Offenses stress the curl-flat defender and attack the seams.',pr:['cb','s','lb','qb']},
+{t:'Cover 4',side:'Defense',sys:'sf',k:'dsc4',what:'Four deep quarters with three underneath. Safeties read number 2 and fit the run fast.',read:'The safety reads number 2: vertical, take him; out or block, help on number 1 or fill the run.',as:{DL:'Rush four; the safeties are fast run support.',LB:'Curl-flat and hook zones.',CB:'Number 1 deep, man-to-man feel.',S:'Read number 2 and fill the run fast.'},vs:'Offenses attack the flats and short routes, and use play-action against aggressive safeties.',pr:['s','cb','lb']},
+{t:'Tampa 2',side:'Defense',sys:'sf',k:'dst2',what:'Cover 2, but the Mike linebacker sprints down the middle to take away the deep seam between the safeties.',read:'The safeties play wider halves because the Mike carries the seam.',as:{DL:'Rush four.',LB:'The Mike runs the deep middle; outside linebackers play hook-curl.',CB:'Jam, squat in the flat, sink against the hole shot.',S:'Wider deep halves; favor the outside receiver.'},vs:'Offenses attack under the Mike once he drops, and the flats.',pr:['s','lb','cb']},
+{t:'Edge pressure',side:'Defense',sys:'olb',k:'dlrz',what:'An outside linebacker rushes off the edge as part of a pressure call.',read:'The rusher reads the quarterback\'s launch point: contain the bootleg, squeeze the pocket on a drop-back.',as:{DL:'Rush inside lanes so the edge rusher can contain.',LB:'Rush to the quarterback\'s depth and keep him inside you.',CB:'Coverage behind the pressure, often man.',S:'Deep help, or rotate to cover the vacated zone.'},vs:'Offenses answer with bootlegs, screens and quick throws.',pr:['lb']},
+{t:'Run fit vs power',side:'Defense',sys:'olb',k:'dpw',what:'How a defense fits a gap run: someone takes on the puller, and the call decides how.',read:'The linebacker reads the guard. On a spill call, wrong-arm the puller; on a box call, keep the outside arm free.',as:{DL:'Squeeze the down blocks and don\'t get washed inside.',LB:'Meet the puller in the hole with the technique the call asks for.',CB:'Force or support by coverage.',S:'Alley player outside the spill.'},vs:'Offenses counter with misdirection (counter) and by reading the spill.',pr:['lb']}];
+const LA={pos:{},els:{},tok:0,hl:[]};
+const lsvg=()=>$('#lfield');
+const lmk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||lsvg()).appendChild(e);return e};
+function lfig(id,P,hl){const g=lmk('g',{}),on=hl.includes(id),off=OFF.includes(id);
+ if(off)lmk('circle',{r:on?9.5:7.5,fill:on?'#f5b700':'#22703f',stroke:'#fff','stroke-width':2.2},g);
+ else{if(on)lmk('circle',{r:10,fill:'#f5b700',stroke:'#fff','stroke-width':2.2},g);const t=lmk('text',{'text-anchor':'middle',y:5,fill:on?'#141414':'#fff','font-family':'Barlow Condensed,sans-serif','font-weight':700,'font-size':15},g);t.textContent=DL[id]}
+ return g}
+function ldraw(P,hl){const s=lsvg();s.innerHTML='';LA.pos={};LA.els={};
+ lmk('rect',{x:0,y:0,width:360,height:300,fill:'#22703f'});for(let y=20;y<300;y+=40)lmk('line',{x1:0,y1:y,x2:360,y2:y,stroke:'#fff','stroke-opacity':.22,'stroke-width':1.5});
+ lmk('line',{x1:0,y1:200,x2:360,y2:200,stroke:'#9fd0ff','stroke-width':2,'stroke-dasharray':'6 5','stroke-opacity':.8});LA.tr=lmk('g',{});
+ for(const id of new Set(Object.keys(BASE).concat(Object.keys(P.form)))){LA.pos[id]=[...(OFF.includes(id)?(P.form[id]||BASE[id]):(P.dform[id]||dpos('43',id)))];LA.els[id]=lfig(id,P,hl)}lplace()}
+function lplace(){for(const id in LA.els)LA.els[id].setAttribute('transform',`translate(${LA.pos[id][0].toFixed(1)},${LA.pos[id][1].toFixed(1)})`)}
+function ltween(moves,dur){const tok=LA.tok;return new Promise(res=>{const paths={};for(const id in moves){if(!LA.pos[id])continue;const pts=[[...LA.pos[id]],...moves[id]];let L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));paths[id]={pts,L}}
+ const t0=performance.now();const step=now=>{if(tok!==LA.tok)return res(false);const t=RM?1:Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
+ for(const id in paths){const {pts,L}=paths[id],tot=L[L.length-1];if(!tot)continue;const d=e*tot;let i=1;while(i<L.length-1&&L[i]<d)i++;const f=(d-L[i-1])/((L[i]-L[i-1])||1);LA.pos[id]=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]}lplace();t<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
+let LCUR=0,LHL='';
+function lres(e){const i=SYS[e.sys].plays.findIndex(v=>v.k===e.k);return resolve(e.sys,i)}
+async function lplay(){const e=LIB[LCUR],P=lres(e),sc=P.sc[0],ok=sc.opts.find(x=>x.ok),tok=++LA.tok;const hl=LHL?HL[LHL]:[P.me];
+ ldraw(P,hl);$('#lplay').textContent='Playing…';
+ if(!await ltween({...P.base,...sc.m},1800)||tok!==LA.tok)return;
+ if(ok.d&&ok.d.BALL){const g=lmk('g',{});lmk('ellipse',{rx:3.2,ry:5,fill:'#a0522d',stroke:'#fff','stroke-width':1},g);LA.els.BALL=g;LA.pos.BALL=[...LA.pos.QB];lplace()}
+ lmk('polyline',{points:[[...LA.pos[P.me]],...ok.p].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ffd25c','stroke-width':2.5,'stroke-dasharray':'5 4','stroke-opacity':.8},LA.tr);
+ await ltween({[P.me]:ok.p,...(ok.d||{})},1700);if(tok===LA.tok)$('#lplay').textContent='▶ Play it again'}
+function lopen(i){LCUR=i;LHL='';const e=LIB[i],P=lres(e),ks=Object.keys(e.as);
+ $('#llist').hidden=true;$('#ldetail').hidden=false;
+ $('#ltitle').textContent=e.t;$('#lside').textContent=e.side;$('#lwhat').textContent=e.what;$('#lread').textContent=e.read;$('#lvs').textContent=e.vs;
+ $('#lvslab').textContent=e.side==='Offense'?'How defenses stop it':'How offenses attack it';
+ $('#las').innerHTML=ks.map(k=>`<button class="asg" data-k="${k}" aria-pressed="false"><b>${k}</b><span>${e.as[k]}</span></button>`).join('');
+ $('#lpr').innerHTML=e.pr.map(p=>`<button class="try" data-p="${p}">Practice as ${POS[p].n.toLowerCase()}</button>`).join('');
+ ldraw(P,[P.me]);$('#lplay').textContent='▶ Play';window.scrollTo(0,0)}
+function llist(){LA.tok++;$('#llist').hidden=false;$('#ldetail').hidden=true;
+ $('#llist').innerHTML=['Offense','Defense'].map(s=>`<div class="grp"><h3>${s}</h3><div class="tiles">${LIB.map((e,i)=>[e,i]).filter(([e])=>e.side===s).map(([e,i])=>`<button class="tile ltile" data-i="${i}"><b>${e.t}</b><span>${e.read}</span></button>`).join('')}</div></div>`).join('')}
+$('#llist').addEventListener('click',e=>{const b=e.target.closest('.ltile');if(b)lopen(+b.dataset.i)});
+$('#lback').onclick=llist;$('#lplay').onclick=lplay;
+$('#las').addEventListener('click',e=>{const b=e.target.closest('.asg');if(!b)return;LHL=LHL===b.dataset.k?'':b.dataset.k;document.querySelectorAll('#las .asg').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===LHL));const P=lres(LIB[LCUR]);LA.tok++;ldraw(P,LHL?HL[LHL]:[P.me]);$('#lplay').textContent='▶ Play'});
+$('#lpr').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b)return;const p=b.dataset.p,E=LIB[LCUR];if(SYS[E.sys].pos===p)openPractice(p,E.sys,SYS[E.sys].plays.findIndex(v=>v.k===E.k));else openPractice(p)});
+llist();
+
+/* ---------- IQ quiz ---------- */
+let iqi=0,iqs=0;
+function iq(){const b=$('#iqbox');if(iqi>=QIQ.length){b.innerHTML=`<p class="qt">${iqs} / ${QIQ.length}</p><p>${iqs>=11?'Strong football IQ.':'Review Coverages and Plays & reads, then go again.'}</p><button class="go" id="iqr">Start over</button>`;$('#iqr').onclick=()=>{iqi=0;iqs=0;iq()};return}
+ const [t,os,a,w]=QIQ[iqi];b.innerHTML=`<div class="qn">Question ${iqi+1} of ${QIQ.length} · ${iqs} correct</div><div class="qt">${t}</div><div class="opts">${os.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div id="iqw"></div>`;
+ b.querySelector('.opts').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;const i=+x.dataset.i;b.querySelectorAll('.opts button').forEach((y,j)=>{y.disabled=true;if(j===a)y.classList.add('right');else if(j===i)y.classList.add('wrong')});if(i===a)iqs++;$('#iqw').innerHTML=`<p class="why">${w}</p><button class="go" id="iqn">Next</button>`;$('#iqn').onclick=()=>{iqi++;iq()}}}
+iq();
+
 /* ---------- Home + router ---------- */
 const VIEWS=[
-['simulator','Simulator','Practice','Snap the ball, watch the defense, make the read.',()=>`${Object.values(SYS).filter(s=>!s.def).length} formations · ${Object.values(SYS).filter(s=>!s.def).reduce((a,s)=>a+s.plays.length,0)} plays · 6 fronts`,'#f5b700'],
-['quiz','Quiz','Practice','Terms, rules and reads you\'ll hear in the huddle.',()=>`${QO.length+QD.length} questions`,'#f5b700'],
-['film','Your film','Practice','Your game clips and highlights.',()=>'Coming soon','#f5b700'],
-['videos','Videos','Learn','Plays broken down step by step, plus coaching clips.',()=>`${Object.values(SYS).reduce((a,s)=>a+s.plays.length,0)} breakdowns · ${[...CVO,...CVD].reduce((a,g)=>a+g[1].length,0)} coaching videos`,'#1b5e34'],
-['formations','Formations','Learn','Where you line up and what each system asks of you.',()=>`${FM.length} formations`,'#1b5e34'],
-['defenses','Fronts & fits','Defense','Fronts, run fits, coverages and pressures from your side of the ball.',()=>`${DF.length} fronts · coverages · pressures`,'#1b5e34'],
-['reads','Gaps & reads','Learn','Gap names, aiming points and the read for every play.',()=>'Cheat sheet','#1b5e34'],
-['fundamentals','Fundamentals','Learn','Stance, mesh, ball security, vision, cuts, contact, protection, catching.',()=>`${F.length} skills`,'#1b5e34'],
-['her-game','Your game','Learn','What carries over from defense, and how a fast, tough back wins.',()=>'Defense to offense','#1b5e34'],
-['drills','Drills','Train','Setups, reps and coaching points, solo or with a partner.',()=>`${DR.filter(d=>!d[7]).length} offense · ${DR.filter(d=>d[7]).length} defense`,'#0b5d8a'],
-['plan','6-week plan','Train','Three sessions a week, from foundations to game ready.',()=>{let n=0,t=0;W.forEach((w,wi)=>w[2].forEach((x,si)=>{t++;if(done['w'+wi+'s'+si])n++}));return `${n} of ${t} sessions done`},'#0b5d8a'],
-['coverages','Coverages','Defense','Man vs zone, Cover 0 to 4 and Tampa 2, with diagrams.',()=>'7 coverages','#1b5e34'],
-['dsim','Defense simulator','Defense','Outside linebacker, corner and safety: read the offense, make the fit.',()=>`3 positions · ${['olb','cb','sf'].reduce((a,k)=>a+SYS[k].plays.length,0)} plays`,'#b3261e'],
-['roles','Defensive roles','Defense','Alignment, keys, run fits and coverage for each position.',()=>'OLB · corner · safety','#b3261e'],
-['glossary','Glossary','Learn','Football words in plain language. Searchable.',()=>`${GLOS.length} terms`,'#1b5e34'],
-['pick-me-up','Pick-me-up','For a tough day','Open this one when you need it.',()=>'Read me','#f5b700']];
+['library','Plays & reads','IQ','How each play works for the whole team, and who reads what.',()=>`${LIB.length} plays`],
+['coverages','Coverages','IQ','Man vs zone, Cover 0 to 4 and Tampa 2, with diagrams.',()=>'7 coverages'],
+['defenses','Fronts & fits','IQ','Defensive fronts, run fits and pressures.',()=>`${DF.length} fronts`],
+['formations','Formations','IQ','Power I, West Coast, shotgun and goal line.',()=>'4 formations'],
+['reads','Gaps & reads','IQ','Gap names, aiming points and a cheat sheet of reads.',()=>'Cheat sheet'],
+['glossary','Glossary','IQ','Football words in plain language. Searchable.',()=>`${GLOS.length} terms`],
+['iq','IQ quiz','IQ','Test your general football knowledge.',()=>`${QIQ.length} questions`]];
+const PGRP=[['Offense',['qb','rb','wr','te','ol']],['Defense',['dl','lb','cb','s']],['Special teams',['st']]];
 function home(){
- const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';let n=0,t=0;[[W,''],[WD,'d']].forEach(([WW,pre])=>WW.forEach((w,wi)=>w[2].forEach((x,si)=>{t++;if(done[pre+'w'+wi+'s'+si])n++})));
- $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>accuracy</span></div><div><b>${n}/${t}</b><span>sessions</span></div>`;
- const g=['Practice','Learn','Defense','Train','For a tough day'];
- $('#hgroups').innerHTML=`<div class="homecap"><h1>Playbook</h1><p>Read plays, learn the why, train between practices.</p><button class="how" id="howbtn">New here? See how it works ›</button></div>
- <div class="start"><a href="#simulator"><i>Offense</i><b>Running back</b><span>Read the defense and find the hole. ${Object.values(SYS).filter(s=>!s.def).reduce((a,s)=>a+s.plays.length,0)} plays.</span></a><a href="#dsim" class="def"><i>Defense</i><b>OLB · Corner · Safety</b><span>Read the offense and make the play. ${['olb','cb','sf'].reduce((a,k)=>a+SYS[k].plays.length,0)} plays.</span></a></div>`+
- g.map(G=>{const L=VIEWS.filter(v=>v[2]===G&&v[0]!=='simulator'&&v[0]!=='dsim');return L.length?`<div class="grp"><h3>${G}</h3><div class="tiles">${L.map(([id,t,,d,m])=>`<a class="tile" href="#${id}"><b>${t}</b><span>${d}</span><small>${m()}</small></a>`).join('')}</div></div>`:''}).join('');
+ const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';
+ $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>accuracy</span></div><div><b>${Object.keys(stats.by||{}).length}</b><span>plays tried</span></div>`;
+ $('#hgroups').innerHTML=`<div class="homecap"><h1>Playbook</h1><p>Build football IQ, then train your position.</p><button class="how" id="howbtn">New here? See how it works ›</button></div>
+ <div class="grp"><h3>Pick your position</h3></div>`+PGRP.map(([g,L])=>`<div class="pgrp"><h4>${g}</h4><div class="pgrid">${L.map(k=>`<a class="ptile${POS[k].ready?'':' soonp'}" href="#${k}"><b>${POS[k].a}</b><span>${POS[k].n}</span>${POS[k].ready?'':'<i>Coming soon</i>'}</a>`).join('')}</div></div>`).join('')+
+ `<div class="grp"><h3>Football IQ: for every position</h3><div class="tiles">${VIEWS.map(([id,t,,d,m])=>`<a class="tile" href="#${id}"><b>${t}</b><span>${d}</span><small>${m()}</small></a>`).join('')}</div></div>`;
 }
-VIEWS.forEach(([id],i)=>{const sec=id==='pick-me-up'?$('#pick-me-up .wrap'):$('#'+id);if(!sec)return;const nx=VIEWS[i+1];const d=document.createElement('div');d.className='wrap nextnav';d.innerHTML=`<a href="#home">‹ All sections</a>${nx?`<a href="#${nx[0]}">Next: ${nx[1]} ›</a>`:''}`;sec.appendChild(d)});
+VIEWS.forEach(([id],i)=>{const sec=$('#'+id);if(!sec)return;const nx=VIEWS[i+1];const d=document.createElement('div');d.className='wrap nextnav';d.innerHTML=`<a href="#home">‹ Home</a>${nx?`<a href="#${nx[0]}">Next: ${nx[1]} ›</a>`:''}`;sec.appendChild(d)});
 function route(){
- const h=location.hash.slice(1),id=VIEWS.some(v=>v[0]===h)?h:'home',el=id==='dsim'?'simulator':id;
- if(id==='dsim')setSide('def');else if(id==='simulator')setSide('off');
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===el));
+ let h=location.hash.slice(1);if(h==='simulator')h='rb';if(h==='dsim')h='lb';
+ const isPos=!!POS[h],id=isPos?'pos':(VIEWS.some(v=>v[0]===h)?h:'home');
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
  document.querySelector('.bar').hidden=id==='home';
- $('#bartitle').textContent=id==='home'?'Playbook':VIEWS.find(v=>v[0]===id)[1];
+ $('#bartitle').textContent=id==='home'?'Playbook':isPos?POS[h].n:VIEWS.find(v=>v[0]===id)[1];
  if(id==='home')home();
- if(id==='film')loadFilm();
- if(id!=='videos'&&typeof vstop==='function'&&V.running)vstop();
+ if(isPos)hub(h);
+ if(typeof vstop==='function'&&V.running&&!isPos)vstop();
  window.scrollTo(0,0);
 }
-function menu(open){$('#menu').hidden=!open;$('#menubtn').setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(open){const h=location.hash.slice(1);$('#mlist').innerHTML=`<a href="#home" class="${h===''||h==='home'?'cur':''}">Home</a>`+['Practice','Learn','Defense','Train','For a tough day'].map(G=>`<h4>${G}</h4>`+VIEWS.filter(v=>v[2]===G).map(v=>`<a href="#${v[0]}" class="${v[0]===h?'cur':''}">${v[1]}</a>`).join('')).join('')}}
+function menu(open){$('#menu').hidden=!open;$('#menubtn').setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(open){const h=location.hash.slice(1);$('#mlist').innerHTML=`<a href="#home" class="${h===''||h==='home'?'cur':''}">Home</a>`+PGRP.map(([g,L])=>`<h4>${g}</h4>`+L.map(k=>`<a href="#${k}" class="${k===h?'cur':''}">${POS[k].n}${POS[k].ready?'':' <small style="color:var(--mute);font-size:14px">(soon)</small>'}</a>`).join('')).join('')+`<h4>Football IQ</h4>`+VIEWS.map(v=>`<a href="#${v[0]}" class="${v[0]===h?'cur':''}">${v[1]}</a>`).join('')}}
 $('#menubtn').onclick=()=>menu(true);$('#menuclose').onclick=()=>menu(false);$('#mlist').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 $('#hgroups').addEventListener('click',e=>{if(e.target.closest('#howbtn'))openTour()});
