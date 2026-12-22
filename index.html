@@ -2209,6 +2209,71 @@ dopt:{type:'Run',name:'vs Triple option',me:'S',key:'E2',read:'The call tells yo
  ds2:['c2'],dsr:['c2'],dspa:['c2'],dsc1:['c1'],dsc3:['c3'],dsc4:['c4'],dst2:['t2'],srob:[['c1',{z:[240,160,'Robber']}]],smot:['c3',['c1',{man:'H'}]],s4v:['c3']};
  for(const [k,L] of Object.entries(OLDCOV)){const Q=PLAYS[k];if(!Q)continue;Q.sc.forEach((x,i)=>{const t=L[Math.min(i,L.length-1)],[c,ov]=Array.isArray(t)?t:[t,{}];
   x.cov=c;x.my=ov;if(!x.call)x.call=CVG[c].n;const df={...CVG[c].df};for(const d in (Q.dform||{}))delete df[d];if(Q.me)delete df[Q.me];x.df={...df,...(x.df||{})}})}}
+/* ---------- Edge (defensive end) reps ---------- */
+const EDGE1=['Squeeze and wrong-arm the puller','Set the edge: keep your outside arm free','Rush upfield past the block'];
+const EDGE2=['Crash on the back','Stay home and take the quarterback','Rush upfield at the quarterback'];
+const EDGE3=['Chase the run down the line','Stay home and contain the boot','Rush upfield wide'];
+const EDGE4=['Speed rush: dip and rip around the edge','Counter inside','Bull rush'];
+const EDGE5=['Drop to the curl-flat and wall #2','Rush with contain','Spy the quarterback'];
+const QPX={...QPASS};delete QPX.E2;
+Object.assign(PLAYS,{
+dere:{type:'Run',name:'Read the tackle: down or reach',me:'E2',key:'RT',read:'The tackle in front of you. His first step tells you the play.',role:'Tackle blocks down: squeeze and wrong-arm the puller so the ball spills outside. Tackle reaches you: set the edge with your outside arm free.',
+ base:{QB:[[186,236]]},
+ sc:[
+ {m:{RT:[[228,198]],TE:[[258,198]],LG:[[166,224],[248,224],[268,212]],RB:[[196,252],[228,236],[250,216]]},blocks:[['RT','T2'],['TE','S']],
+  opts:[o(EDGE1[0],[[264,208]],1,{LG:[[268,210]],RB:[[276,226],[300,206]]}),o(EDGE1[1],[[298,200]],0,{RB:[[256,214],[252,170],[250,110]]}),o(EDGE1[2],[[284,232]],0,{RB:[[256,214],[252,170],[250,110]]})],
+  ex:'The tackle blocked down and the guard pulled at you: power. Squeeze down the line and wrong-arm the puller. That spills the ball outside to your force player and blows up the hole.'},
+ {m:{RT:[[256,198]],RB:[[214,250],[262,236],[292,222]],...shift(8,-4)},blocks:[['RT','E2'],['TE','S']],
+  opts:[o(EDGE1[0],[[262,208]],0,{RB:[[310,214],[318,160],[320,100]]}),o(EDGE1[1],[[302,204]],1,{RB:[[292,224]]}),o(EDGE1[2],[[290,232]],0,{RB:[[310,210],[318,150]]})],
+  ex:'The tackle stepped outside to reach you: outside zone. Keep your outside arm free and set a hard edge. The back has to cut inside into your help.'}
+ ]},
+dezr:{type:'Run',name:'Zone read: the unblocked end',me:'E2',key:'QB',read:'The call, then the mesh. You\'re left unblocked on purpose, so the quarterback is reading you.',role:'Play the call. Squeeze-scrape: crash on the back and the linebacker takes the quarterback. "You have the quarterback": stay home and take him.',
+ form:{QB:[180,236],RB:[206,236]},base:{...shift(-6,-4),RB:[[196,236],[176,230]],QB:[[184,238]]},
+ sc:[
+ {call:'Squeeze-scrape: you take the back',m:{S:[[262,186]]},blocks:[['RT','T2'],['RG','M']],
+  opts:[o(EDGE2[0],[[214,224]],1,{QB:[[238,230],[256,206]],S:[[258,204]]}),o(EDGE2[1],[[266,216]],0,{RB:[[166,226],[150,180],[146,110]]}),o(EDGE2[2],[[230,236]],0,{RB:[[166,226],[150,180],[146,110]]})],
+  ex:'The call is squeeze-scrape: crash down hard on the back. The quarterback pulls it, and the scraping linebacker is there to take him.'},
+ {call:'You have the quarterback',m:{S:[[250,170]]},blocks:[['RT','T2'],['RG','M']],
+  opts:[o(EDGE2[0],[[214,224]],0,{QB:[[240,230],[262,190],[270,120]]}),o(EDGE2[1],[[262,218]],1,{RB:[[170,226],[160,206]],QB:[[188,238]]}),o(EDGE2[2],[[230,236]],0,{QB:[[240,230],[262,190],[270,120]]})],
+  ex:'This call gives you the quarterback. Stay home, square up and take him away; the inside defenders have the back.'}
+ ]},
+deboot:{type:'Run/Pass',name:'Bootleg contain',me:'E2',key:'QB',read:'The quarterback after the handoff fake: does he keep it coming your way?',role:'Run away from you: chase flat down the line. Quarterback bootlegging toward you: stay home and contain him.',
+ base:{...shift(-8,-4),RB:[[170,250],[140,236]],QB:[[176,232]]},
+ sc:[
+ {m:{QB:[[214,244],[248,240]],TE:[[284,200],[318,186]]},blocks:[['LT','E1'],['LG','T1']],
+  opts:[o(EDGE3[0],[[200,214]],0,{QB:[[262,226],[290,190],[300,120]]}),o(EDGE3[1],[[268,226]],1,{QB:[[256,238]]}),o(EDGE3[2],[[304,236]],0,{QB:[[236,214],[230,160]]})],
+  ex:'The back faked away, but the quarterback kept it on a bootleg toward you. That\'s why you stay home: contain him and force the throw.'},
+ {m:{RB:[[120,236],[100,200]],QB:[[180,236]]},blocks:[['LT','E1'],['LG','T1']],
+  opts:[o(EDGE3[0],[[216,216],[160,218]],1,{RB:[[110,214]]}),o(EDGE3[1],[[268,226]],0,{RB:[[96,170],[94,110]]}),o(EDGE3[2],[[304,236]],0,{RB:[[96,170],[94,110]]})],
+  ex:'The back really has it and the quarterback stayed put. Chase flat down the line: the backside end makes tackles from behind and stops the cutback.'}
+ ]},
+derush:{type:'Pass',name:'Pass rush: beat the tackle',me:'E2',key:'RT',read:'How the tackle sets: deep and wide, short and leaning, or sitting back soft.',role:'Have a plan and a counter. He oversets wide: counter inside. He sets short and leans: dip and rip around him. He sits back soft: bull rush.',
+ base:{...QPX,RB:[[206,236]]},
+ sc:[
+ {m:{RT:[[262,226]]},blocks:[],
+  opts:[o(EDGE4[0],[[300,234]],0,{BALL:[[300,150]]}),o(EDGE4[1],[[236,220],[192,244]],1,{QB:[[184,250]]}),o(EDGE4[2],[[262,222]],0,{BALL:[[300,150]]})],
+  ex:'He oversetted wide to stop your speed. Counter back inside; the lane to the quarterback is open.'},
+ {m:{RT:[[244,214]]},blocks:[],
+  opts:[o(EDGE4[0],[[272,230],[214,250]],1,{QB:[[186,250]]}),o(EDGE4[1],[[236,218]],0,{BALL:[[300,150]]}),o(EDGE4[2],[[248,220]],0,{BALL:[[300,150]]})],
+  ex:'He set short and leaned. Get your shoulder past him: dip and rip around the edge and flatten to the quarterback.'},
+ {m:{RT:[[246,226]]},blocks:[],
+  opts:[o(EDGE4[0],[[300,234]],0,{BALL:[[300,150]]}),o(EDGE4[1],[[236,220]],0,{BALL:[[300,150]]}),o(EDGE4[2],[[248,230],[198,246]],1,{QB:[[184,250]]})],
+  ex:'He sat back soft with high hands. Get your hands inside and drive him back into the quarterback.'}
+ ]},
+dedrop:{type:'Pass',name:'Zone blitz: drop or rush',me:'E2',key:'H',read:'The call, then #2 (the slot) on your side.',role:'On a fire-zone call you drop: wall off the hot throw to #2. On a rush call you have contain: rush, but don\'t let the quarterback outside.',
+ form:{H:[298,208],QB:[180,236],RB:[206,236]},base:{...QPX,RB:[[206,236]],H:[[300,186]]},
+ sc:[
+ {call:'Fire zone: you drop to the curl-flat',m:{S:[[230,214],[200,236]]},blocks:[],
+  opts:[o(EDGE5[0],[[300,180]],1,{BALL:[[302,182]]}),o(EDGE5[1],[[286,226],[204,248]],0,{BALL:[[298,184]],H:[[296,180],[290,120]]}),o(EDGE5[2],[[232,214]],0,{BALL:[[298,184]],H:[[296,180],[290,120]]})],
+  ex:'Fire zone: the Sam blitzed and you drop. The quarterback looks hot to the slot, and you\'re right in the throwing lane.'},
+ {call:'Rush: you have contain',m:{},blocks:[],
+  opts:[o(EDGE5[0],[[300,180]],0,{QB:[[214,250],[262,236],[280,200]]}),o(EDGE5[1],[[288,228],[204,248]],1,{QB:[[184,250]]}),o(EDGE5[2],[[232,214]],0,{QB:[[214,250],[262,236],[280,200]]})],
+  ex:'Rush call: get after him, but stay outside him. If he escapes the pocket on your side, the play is broken.'}
+ ]}
+});
+SYS.de1={name:'Edge',def:true,front:'43',me:'E2',pos:'de',form:{},plays:['dere','dezr','deboot','derush','dedrop'].map(k=>({k}))};
+SYS.dl1.name='Defensive tackle';
+
 SYS.rbx={name:'More run schemes',pos:'rb',form:{QB:[180,228],RB:[180,262]},plays:['trp','wham','duo','spz','ppl'].map(k=>({k}))};
 PLAYS.dopt.carrier='QB';SYS.qbr.plays.push({k:'spo'},{k:'tro'});SYS.wr1.plays.push({k:'jet'});SYS.samrun.plays.push({k:'dopt'});
 
@@ -2250,7 +2315,7 @@ let opt=Object.assign({routes:'on',sit:'off',cov:'rand',front:'rand',dir:'R',spe
 let rev=false,pI=0;
 let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
 const firstSys=p=>Object.keys(SYS).find(k=>SYS[k].pos===p);
-if(!['qb','rb','wr','te','ol','dl','lb','cb','s'].includes(curPos))curPos='rb';
+if(!['qb','rb','wr','te','ol','dl','de','lb','cb','s'].includes(curPos))curPos='rb';
 sys=store.get('rbSys_'+curPos,null);if(!SYS[sys]||SYS[sys].pos!==curPos)sys=firstSys(curPos);
 const gsName=()=>Object.values(SYS).filter(x=>x.pos===curPos).length>1?SYS[sys].name+': ':'';
 function setPos(p){curPos=p;sys=store.get('rbSys_'+p,null);if(!SYS[sys]||SYS[sys].pos!==p)sys=firstSys(p);cur=0;pick=null;chips();ready()}
@@ -3159,6 +3224,45 @@ SITS.ol=[{sb:['Q4 0:50','Down 2','1st & 10','Opp 40','Your TOs: 0'],q:'A complet
  {sb:['Q4 2:00','Up 3','3rd & 5','Own 30','Opp TOs: 1'],q:'The defensive end jumps offside and hits you.',o:['Shove him back','Stay calm and let the official call it','Leave the field'],a:1,w:'Don\'t retaliate: it would offset the penalty. Let the official throw the flag.'}];
 
 
+/* ---------- Defensive tackle vs edge ---------- */
+POS.dl.a='DT';POS.dl.n='Defensive tackle';POS.dl.blurb='Own the inside: control your gap, beat double teams and collapse the pocket from the middle.';
+POS.de={a:'DE',n:'Edge (defensive end)',side:'Defense',ready:1,blurb:'Set the edge, contain the quarterback, play the read and option, and win off the corner as a rusher.'};
+ROLE.dl=[['Alignment','Inside, over or between the guards and center. The technique number says which shoulder: 0 on the center, 1 in the A gap, 2 on the guard, 3 outside the guard.'],['Keys','The guard or center in front of you: his first step tells you run or pass, and which way.'],['Run game','Control your gap: get your hands inside, lock out, find the ball, shed and tackle. Hold your ground against double teams so the linebackers run free.'],['Pass game','Push the pocket from the middle so the quarterback can\'t step up. Read the guard\'s set and use a move with a counter.'],['Body and effort','Low pad level wins. Chase every play: tackles make plays downfield by running.']];
+ROLE.de=[['Alignment','On the edge: over the tackle\'s outside shoulder (5 technique), on the tight end (6 or 7), or wide (9). Stand-up edges often look like outside linebackers.'],['Keys','The tackle or tight end in front of you, then the near back. Down block means a puller is coming; reach means outside run; pass set means rush.'],['Run game','Set the edge with your outside arm free on runs at you. Squeeze down blocks and wrong-arm pullers when the call says spill. On runs away, chase flat down the line for cutbacks and bootlegs.'],['Read and option plays','You\'re often the defender left unblocked. Play the call: crash on the back or stay home on the quarterback.'],['Pass game','Rush with contain: speed around the corner, counter inside, or bull rush. On zone blitzes you may drop to the flat.']];
+FUNDS.de=[
+['Stance and get-off','"Move on the ball, not the count."',['Weight forward so your first step goes straight upfield.','Watch the ball and explode when it moves.','Two-point or three-point: same burst either way.']],
+['Setting the edge','"Outside arm free."',['Against a reach block, keep your outside arm and shoulder free.','Squeeze the run back inside to your help; don\'t get hooked.','Never let the ball get outside you on runs at you.']],
+['Squeeze and spill','"Close the hole, wrong-arm the puller."',['Down block from the tackle: get skinny and squeeze down the line.','When the puller comes, attack him with your inside arm (wrong-arm) to spill the ball outside.','Only spill when the call says so; otherwise box it.']],
+['Read plays and option','"Play the call, not the ball."',['On zone read you\'re often unblocked on purpose.','Squeeze-scrape: crash on the back and let the linebacker take the quarterback.','Quarterback call: stay home and take the keeper.']],
+['Contain','"Nothing gets outside you."',['On passes, rush with contain: stay outside the quarterback.','On runs away, check bootleg and reverse before you chase.','A quarterback escaping your side is a broken play.']],
+['Pass rush plan','"A main move and a counter."',['Speed rush: dip and rip around the tackle and flatten to the quarterback.','Counter inside when he oversets wide.','Bull rush when he sits back soft.']],
+['Hands','"Strike first."',['Hands inside, thumbs up, lock out.','Swipe or chop his hands when he punches early.','Keep your hands active when you can\'t get there: get them up in the throwing lane.']],
+['Zone blitz drops','"Wall #2, eyes on the quarterback."',['On a fire zone, drop to the curl-flat.','Wall off the hot throw to #2 and break on the ball.','Then rally and tackle.']]];
+DR.push(
+['ed1','Get-off','Get-off on the ball','Partner','A partner moves a ball.','10 reps','Explode on movement, first step upfield, low.','de'],
+['ed2','Run','Set the edge vs a reach','Partner','A blocker steps to reach you.','8 reps','Outside arm free, squeeze him back inside.','de'],
+['ed3','Run','Squeeze and wrong-arm','Group','A tackle blocks down and a puller comes at you.','8 reps','Get skinny, squeeze, attack the puller with your inside arm.','de'],
+['ed4','Read','Zone read: crash or stay','Partner','A quarterback and back mesh; a coach gives the call.','10 reps','Play the call, not the ball.','de'],
+['ed5','Pass rush','Speed rush hoop drill','Solo','A hoop or a cone circle.','6 each side','Dip your shoulder, rip, lean, flatten to the quarterback spot.','de'],
+['ed6','Pass rush','Main move and counter','Partner','A blocker in a pass set.','8 reps','Main move first; counter when he stops it.','de'],
+['ed7','Contain','Bootleg contain','Partner','A quarterback fakes away and boots toward you.','6 reps','Stay home, contain, force the throw.','de'],
+['ed8','Coverage','Zone blitz drop','Partner','A slot runs a hot route.','6 reps','Drop to the curl-flat, wall #2, break on the ball.','de']);
+DRL.de=['ed1','ed2','ed3','ed4','ed5','ed6','ed7','ed8'];
+PLANS.de=[['Get-off and the edge','Stance, get-off, setting the edge',[['Get-off',['ed1','ed2']],['Set the edge',['ed2','ed1']],['Simulator: read the tackle',['ed2']]]],
+['Run reads','Squeeze, spill and the read play',[['Squeeze and wrong-arm',['ed3','ed2']],['Zone read',['ed4','ed7']],['Simulator: zone read and bootleg',['ed4']]]],
+['Pass rush','Speed, counters and power',[['Speed rush',['ed5','ed1']],['Main move and counter',['ed6','ed5']],['Simulator: beat the tackle',['ed6']]]],
+['Game ready','Contain, drops and full sessions',[['Contain and drops',['ed7','ed8']],['Full session',['ed1','ed3','ed6']],['Simulator: mixed with the clock',['ed8']]]]];
+QZ.de=[['The tackle steps outside to reach you. You…',['Squeeze inside','Set the edge with your outside arm free','Rush upfield'],1,'Keep the ball from getting outside you.'],
+['The tackle blocks down and a guard pulls at you. With a spill call, you…',['Kick out the guard','Squeeze and wrong-arm the puller','Chase the tight end'],1,'Wrong-arming spills the ball outside to your force player.'],
+['On zone read with a squeeze-scrape call, you…',['Take the quarterback','Crash on the back','Drop into coverage'],1,'The scraping linebacker takes the quarterback.'],
+['The run goes away from you. First you check…',['Nothing; chase it','Bootleg and reverse, then chase flat','Drop deep'],1,'Contain first, then chase down the line.'],
+['The tackle oversets wide in pass protection. You…',['Speed rush wider','Counter inside','Stop rushing'],1,'Attack the space he gave you.'],
+['What does "rush with contain" mean?',['Rush as fast as possible inside','Rush, but stay outside the quarterback','Drop to the flat'],1,'If he escapes your side, the play is broken.'],
+['On a fire-zone call you drop. Your job is…',['Deep third','Wall off #2 in the curl-flat','Man on the running back'],1,'You take away the hot throw.'],
+['Edge vs defensive tackle: who sets the edge on runs at you?',['The defensive tackle','The edge','The safety, always'],1,'Inside players control gaps; the edge keeps the ball from getting outside.']];
+VIDS.de=[['Pass rush',[['vq-XASnTWGA','Maxx Crosby\'s pass rush drills','Get-off, hands, the edge and the spin'],['i65JcZlZa9U','Pass rush drills','Winston DeLattibourde III, Arizona Cardinals'],['wogfE9lj8Qw','Pass rush hoop drills','Ryan Arnold, Pleasant Valley HS']]],
+ ['Get-off and run defense',[['U3w9GuypQgU','Ball get-off drills','Corey Burns, Fordham'],['yWYpe9HkSNA','4 drills to get off blocks','Chuka Ndulue, Los Angeles Chargers'],['etmpTJg8Ijk','Read and react vs run blocks','Mike Isom, Central Arkansas']]]];
+
 /* ---------- Hub ---------- */
 const HUBT=['Practice','Role','Skills','Drills','Plan','Quiz','Videos'];
 if(!POS[curHub])curHub='rb';
@@ -3275,7 +3379,7 @@ L2('Jet sweep','wr1','jet','A receiver in full-speed motion takes the handoff an
 L2('Speed option','qbr','spo','The quarterback attacks the edge with the back in pitch relationship and reads the unblocked end.','The quarterback reads the end: he takes you, pitch; he takes the pitch, keep it.',{QB:'Attack the end\'s outside shoulder and read him.',RB:'Stay in pitch relationship: about 4 yards wide and a yard deep.',OL:'Reach toward the option.',TE:'Block the linebacker.',WR:'Block the corner and safety.'},'Defenses assign one defender to the quarterback and one to the pitch.',['qb','rb']),
 L2('Triple option','qbr','tro','Three ball carriers: a dive back, the quarterback and a pitch back. Two defenders are left unblocked and read.','First read the dive key: give or pull. Then read the pitch key: pitch or keep.',{QB:'Ride the dive and read the end; then attack the pitch key.',RB:'Dive back: hit the line. Pitch back: stay in relationship.',OL:'Block everyone except the two read defenders.',WR:'Block the corner and the safety.',TE:'Block the linebacker.'},'Assignment football: one defender each on the dive, the quarterback and the pitch.',['qb','rb','lb']));
 
-LIB.forEach(e=>{if(e.side==='Offense'){if(!e.pr.includes('ol'))e.pr.push('ol');if(/zone|Power|Counter|Iso|Toss|read|Play-action/i.test(e.t)&&!e.pr.includes('te'))e.pr.push('te')}else if(!e.pr.includes('dl'))e.pr.push('dl')});
+LIB.forEach(e=>{if(e.side==='Offense'){if(!e.pr.includes('ol'))e.pr.push('ol');if(/zone|Power|Counter|Iso|Toss|read|Play-action/i.test(e.t)&&!e.pr.includes('te'))e.pr.push('te')}else{if(!e.pr.includes('dl'))e.pr.push('dl');if(!e.pr.includes('de'))e.pr.push('de')}});
 llist();
 /* ---------- IQ quiz ---------- */
 let iqi=0,iqs=0;
@@ -3349,7 +3453,7 @@ const VIEWS=[
 ['reads','Gaps & reads','IQ','Gap names, aiming points and a cheat sheet of reads.',()=>'Cheat sheet'],
 ['glossary','Glossary','IQ','Football words in plain language. Searchable.',()=>`${GLOS.length} terms`],
 ['iq','IQ quiz','IQ','Test your general football knowledge.',()=>`${QIQ.length} questions`]];
-const PGRP=[['Offense',['qb','rb','wr','te','ol']],['Defense',['dl','lb','cb','s']],['Special teams',['st']]];
+const PGRP=[['Offense',['qb','rb','wr','te','ol']],['Defense',['dl','de','lb','cb','s']],['Special teams',['st']]];
 function home(){
  const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';
  $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>accuracy</span></div><div><b>${Object.keys(stats.by||{}).length}</b><span>plays tried</span></div>`;

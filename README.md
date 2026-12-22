@@ -10,7 +10,7 @@ An interactive football training app for every position. It's a single HTML page
   - **Plays & reads:** an animated, team-level library of 20 plays. Each one covers what it is, who makes the read, every position's job, and how the other side answers.
   - **Coverages:** man vs zone, Cover 0 to 4 and Tampa 2, with diagrams.
   - **Fronts & fits, Formations, Gaps & reads, Glossary and an IQ quiz.**
-- **Position hubs** for QB, RB, WR, TE, OL, DL, LB (outside and inside), CB and S, each with:
+- **Position hubs** for QB, RB, WR, TE, OL, defensive tackle, edge, LB (outside and inside), CB and S, each with:
   - **Practice:** a simulator where you read the play as that position.
   - **Role, Skills, Drills, Plan and Quiz.**
   - **Videos:** narrated play breakdowns and coaching clips.
