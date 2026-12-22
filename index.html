@@ -2393,6 +2393,27 @@ tedn:{type:'Run',name:'Power: who do you down-block?',me:'TE',key:'E2',read:'Whe
 });
 SYS.ol1.plays.push({k:'olsl'},{k:'olrc'},{k:'olst'});SYS.dl1.plays.push({k:'dttw'},{k:'dtcl'});SYS.te1.plays.push({k:'tepp'},{k:'tedn'});
 
+/* ---------- Disguise and motion ---------- */
+const DPAIRS=[['c2','c3','rotated a safety down into Cover 3'],['c2','c1','spun to one deep safety in Cover 1 man'],['c4','c0','brought everyone in a Cover 0 blitz'],['c3','c2','bailed to two deep safeties in Cover 2'],['c1','c4','spun to quarters (Cover 4)'],['c3','t2','dropped into Tampa 2']];
+const SHN=c=>CVG[c].sh===2?'two-high':(c==='c0'?'zero (no deep safety)':'one-high');
+function disgGen(k){const C=CONC[k],sc=[];
+ for(const [show,real,verb] of DPAIRS){if(!C.tab[real])continue;const g=covGen({...C,tab:{[real]:C.tab[real]}}).sc[0];
+  g.df={...CVG[show].df};g.shSh=CVG[show].sh;g.ex=`Disguise: they showed ${SHN(show)} before the snap, then ${verb}. `+C.tab[real].ex;sc.push(g)}
+ return {...covGen(C),name:C.name+': disguised',sc};}
+Object.assign(PLAYS,{
+qmot:{type:'Pass',name:'Motion: man or zone?',me:'QB',key:'$',read:'Watch who goes with the slot when he motions across.',role:'A defender running with the motion means man: throw the route that beats man. Defenders shifting over instead means zone: throw to the window.',
+ form:{QB:[180,236],RB:[206,236],H:[298,208]},base:{...QPASS,RB:[[206,236]],WR2:[[330,190],[300,172]],TE:[[262,178],[226,170]],H:[[90,214],[60,206]]},
+ sc:[
+ {cov:'c1',mo:{H:[[200,216],[120,212]],$:[[220,190],[130,196]]},df:{...CVG.c1.df},m:{$:[[96,204],[64,206]],C2:[[334,194],[312,180]],S:[[262,184],[232,172]],F:[[180,74]],M:[[182,172]]},blocks:RUSH4,
+  opts:[o('Throw the slant',[[180,248]],1,{BALL:[[300,172]]}),o('Throw to the window over the middle',[[180,248]],0,{BALL:[[226,170]],S:[[228,172]]}),o('Check down to the back',[[180,248]],0,{BALL:[[206,236]],W:[[206,230]]})],
+  ex:'The strong safety ran across the formation with the motion: man coverage. The slant beats the corner\'s outside leverage. In man, the middle is crowded with defenders running with receivers.'},
+ {cov:'c3',mo:{H:[[200,216],[120,212]],W:[[96,176]],M:[[150,164]]},df:{...CVG.c3.df},m:{C1:[[40,96]],C2:[[320,96]],F:[[180,74]],$:[[300,176]],S:[[262,166]],W:[[70,190]],M:[[140,166]]},blocks:RUSH4,
+  opts:[o('Throw the slant',[[180,248]],0,{BALL:[[300,172]],$:[[298,174]]}),o('Throw to the window over the middle',[[180,248]],1,{BALL:[[226,170]]}),o('Check down to the back',[[180,248]],0,{BALL:[[206,236]]})],
+  ex:'Nobody ran with the motion; the linebackers shifted over instead: zone. The curl-flat defender sits on the slant, and the tight end finds the window in the middle.'}
+ ]}});
+for(const k of ['qcf','qsm','qfv','qdag'])PLAYS['dg'+k]=disgGen(k);
+SYS.qbd={name:'Disguise & motion',pos:'qb',form:{QB:[180,236],RB:[206,236]},plays:[{k:'qmot'},...['qcf','qsm','qfv','qdag'].map(k=>({k:'dg'+k}))]};
+
 SYS.rbx={name:'More run schemes',pos:'rb',form:{QB:[180,228],RB:[180,262]},plays:['trp','wham','duo','spz','ppl'].map(k=>({k}))};
 PLAYS.dopt.carrier='QB';SYS.qbr.plays.push({k:'spo'},{k:'tro'});SYS.wr1.plays.push({k:'jet'});SYS.samrun.plays.push({k:'dopt'});
 
@@ -2560,7 +2581,7 @@ function preSnapD(){
  };
 }
 function preSnap(){
- const box=!sc.cov&&Math.random()<.5,ans=box?boxN(fr):(sc.cov?CVG[sc.cov].sh:shell(fr)),ch=box?[6,7,8]:[1,2];
+ const box=!sc.cov&&Math.random()<.5,ans=box?boxN(fr):(sc.cov?(sc.shSh||CVG[sc.cov].sh):shell(fr)),ch=box?[6,7,8]:[1,2];
  stage(`<p class="fb"><b>Pre-snap ID</b>${box?'How many defenders are in the box (between the edges, within about 5 yards of the line)?':'What\'s the safety shell?'}</p><div class="opts">${ch.map(c=>`<button data-v="${c}">${box?c+' in the box':c+'-high'}</button>`).join('')}</div>`);
  $('#stage .opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=+b.dataset.v,ok=v===ans;
   stats.pre.n++;if(ok)stats.pre.r++;store.set('rbSim',stats);acc();
@@ -2571,6 +2592,11 @@ function preSnap(){
 }
 function snap(){
  if(busy)return;busy=true;window._bx.innerHTML='';if(window._pre){window._pre.remove();window._pre=null}stage('<p class="fb">Ball is snapped… watch your key.</p>');
+ const flow={};if(!sc.fr)for(const d of DIDS)if(FR[fr].p[d]&&!(sc.df&&sc.df[d]))flow[d]=[BASE[d]];
+ if(sc.mo&&!sc._moDone){sc._moDone=1;stage('<p class="fb">Motion… watch who goes with him.</p>');tween(Mm(sc.mo),1100,()=>{busy=false;sc._moDone=0;snapGo()});return}
+ snapGo();
+}
+function snapGo(){busy=true;stage('<p class="fb">Ball is snapped… watch your key.</p>');
  const flow={};if(!sc.fr)for(const d of DIDS)if(FR[fr].p[d]&&!(sc.df&&sc.df[d]))flow[d]=[BASE[d]];
  if(ballMode()){const c=snapCar();_car=c==='QB'?'QB':{to:c}}const st0={};for(const id in pos)st0[id]=[...pos[id]];
  tween(Mm({...flow,...P.base,...sc.m}),1500,()=>{
