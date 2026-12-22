@@ -2989,6 +2989,7 @@ $('#bkGo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($(
   if(!confirm('Replace the progress on this device with the backup?'))return;Object.entries(o.d).forEach(([k,v])=>{if(/^rb/.test(k))localStorage.setItem(k,v)});location.reload()}
  catch(e){$('#bkMsg').textContent='That code didn\'t work. Paste the whole code exactly as it was copied.'}};
 $('#bkClose').onclick=closeBk;$('#bk').addEventListener('keydown',e=>{if(e.key==='Escape')closeBk()});
+try{if(window.self!==window.top)$('#bkFile').hidden=true}catch(e){$('#bkFile').hidden=true}
 $('#bkbtn').onclick=openBk;$('#hBk').onclick=openBk;
 
 if(!store.get('rbTour',0))openTour();
