@@ -321,7 +321,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <ol>
 <li><b>Pick a group and a play</b> from the chips at the top. <b>Mixed</b> shuffles every play in the group.</li>
 <li><b>Read the card above the field:</b> the play, the defense or the coverage call, <b>Watch</b> (your key) and <b>Your job</b>.</li>
-<li><b>See the play call.</b> On offense, dashed gold lines show every route before the snap (your own is brighter), with route names on pass concepts. They clear at the snap. Turn them off in Options → Pre-snap routes.</li>
+<li><b>See the play call.</b> On offense, dashed gold lines show every route before the snap (your own is brighter), with route names on pass concepts. They clear at the snap. On defensive coverage reps you see the call instead: man lines to each receiver, zone bubbles and blitz arrows. Turn either off in Options → Pre-snap diagram.</li>
 <li><b>Find yourself on the field.</b> You're the solid gold player. The player with the <b>dashed gold ring</b> is the one to watch. Circles are offense; letters are defense.</li>
 <li><b>Tap Snap.</b> Everyone moves. Keep your eyes on your key.</li>
 <li><b>Pick your choice.</b> The play finishes and you get the right answer and why.</li>
@@ -1720,13 +1720,14 @@ const CVG={
  c3:{n:'Cover 3',sh:1,z:{C1:[40,96],C2:[320,96],F:[180,74],W:[76,178],M:[150,164],S:[220,164],$:[300,178]},df:{C1:[30,152],C2:[330,152],F:[180,86],$:[268,152]}},
  c4:{n:'Cover 4',sh:2,z:{C1:[40,90],C2:[320,90],F:[130,88],$:[236,88],W:[86,178],M:[182,162],S:[286,178]},df:{C1:[30,150],C2:[330,150],F:[124,100],$:[236,100]}},
  t2:{n:'Tampa 2',sh:2,z:{C1:[40,182],C2:[320,182],F:[96,80],$:[264,80],W:[120,166],M:[182,104],S:[244,166]},df:{C1:[30,180],C2:[330,180],F:[110,88],$:[250,88]}}};
+const ZLAB={c3:{C1:'Deep 1/3',C2:'Deep 1/3',F:'Deep middle 1/3',W:'Curl-flat',M:'Hook',S:'Hook',$:'Curl-flat'},c2:{C1:'Flat',C2:'Flat',F:'Deep 1/2',$:'Deep 1/2',W:'Hook-curl',M:'Middle hook',S:'Hook-curl'},c4:{C1:'Deep 1/4',C2:'Deep 1/4',F:'Deep 1/4',$:'Deep 1/4',W:'Flat',M:'Hook',S:'Flat'},t2:{C1:'Flat',C2:'Flat',F:'Deep 1/2',$:'Deep 1/2',W:'Hook',M:'Deep middle',S:'Hook'},c1:{F:'Deep middle',M:'Robber'}};
 const RUSH4=[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']];
 function covGen(C){
  const sc=[];
  for(const [c,T] of Object.entries(C.tab)){
-  const K=CVG[c],df={...K.df},m={},start=id=>df[id]||BASE[id],rpath=r=>[C.form[r]||BASE[r],...(C.base[r]||[])];
+  const K=CVG[c],df={...K.df},m={},asg=[],start=id=>df[id]||BASE[id],rpath=r=>[C.form[r]||BASE[r],...(C.base[r]||[])];
   if(K.man){
-   const free=[...K.man],take=(d,r)=>{free.splice(free.indexOf(d),1);const P=rpath(r),s0=start(d),dx=Math.max(-8,Math.min(8,s0[0]-P[0][0]))*.6;m[d]=P.slice(1).map(p=>[p[0]+dx,p[1]+7])};
+   const free=[...K.man],take=(d,r)=>{free.splice(free.indexOf(d),1);asg.push([d,r]);const P=rpath(r),s0=start(d),dx=Math.max(-8,Math.min(8,s0[0]-P[0][0]))*.6;m[d]=P.slice(1).map(p=>[p[0]+dx,p[1]+7])};
    for(const [d,r] of [['C1','WR1'],['C2','WR2']])if(C.rec.includes(r))take(d,r);
    for(const r of C.rec.filter(r=>r!=='WR1'&&r!=='WR2')){if(!free.length)break;const p=rpath(r)[0];const d=free.slice().sort((a,b)=>Math.abs(start(a)[0]-p[0])-Math.abs(start(b)[0]-p[0]))[0];take(d,r)}
    Object.assign(m,Object.fromEntries(Object.entries(K.deep||{}).map(([d,p])=>[d,[p]])),Object.fromEntries(Object.entries(K.rob||{}).map(([d,p])=>[d,[p]])));
@@ -1845,15 +1846,15 @@ for(const [k,C] of Object.entries(CONC))PLAYS[k]=covGen(C);
 SYS.qbp.plays=[{k:'qcf'},{k:'qsm'},{k:'qfv'},{k:'qmesh'},{k:'qstk'},{k:'qfl'},{k:'qsf'},{k:'qhot'},{k:'qps'}];
 /* ---------- Defensive coverage engine: you get the call, the offense runs its concept ---------- */
 function defMoves(C,c){
- const K=CVG[c],df={...K.df},m={},start=id=>df[id]||BASE[id],rpath=r=>[C.form[r]||BASE[r],...(C.base[r]||[])];
+ const K=CVG[c],df={...K.df},m={},asg=[],blz=[],start=id=>df[id]||BASE[id],rpath=r=>[C.form[r]||BASE[r],...(C.base[r]||[])];
  if(K.man){
-  const free=[...K.man],take=(d,r)=>{free.splice(free.indexOf(d),1);const P=rpath(r),s0=start(d),dx=Math.max(-8,Math.min(8,s0[0]-P[0][0]))*.6;m[d]=P.slice(1).map(p=>[p[0]+dx,p[1]+7])};
+  const free=[...K.man],take=(d,r)=>{free.splice(free.indexOf(d),1);asg.push([d,r]);const P=rpath(r),s0=start(d),dx=Math.max(-8,Math.min(8,s0[0]-P[0][0]))*.6;m[d]=P.slice(1).map(p=>[p[0]+dx,p[1]+7])};
   for(const [d,r] of [['C1','WR1'],['C2','WR2']])if(C.rec.includes(r))take(d,r);
   for(const r of C.rec.filter(r=>r!=='WR1'&&r!=='WR2')){if(!free.length)break;const p=rpath(r)[0];const d=free.slice().sort((a,b)=>Math.abs(start(a)[0]-p[0])-Math.abs(start(b)[0]-p[0]))[0];take(d,r)}
   for(const [d,p] of Object.entries({...(K.deep||{}),...(K.rob||{})}))m[d]=[p];
-  for(const d of [...(K.blitz||[]),...free])m[d]=[[186+(d.charCodeAt(0)%5)*4,238]];
+  for(const d of [...(K.blitz||[]),...free]){m[d]=[[186+(d.charCodeAt(0)%5)*4,238]];blz.push(d)}
  } else for(const [d,p] of Object.entries(K.z))m[d]=[p];
- return {df,m,rpath};
+ return {df,m,rpath,asg,blz};
 }
 const DESC={qcf:{n1:'curl',v1:0,n2:'flat',r2:'H',v2:0},qsm:{n1:'hitch',v1:0,n2:'corner route',r2:'H',v2:1},qfv:{n1:'go',v1:1,n2:'seam',r2:'H',v2:1},
  qstk:{n1:'fade',v1:1,n2:'flat',r2:'H',v2:0},qfl:{n1:'go',v1:1,n2:'deep out',r2:'H',v2:0},qmesh:{n1:'corner route',v1:1,n2:'shallow cross',r2:'TE',v2:0}};
@@ -1880,14 +1881,14 @@ const DROLE={
 function dcovGen(k,me){
  const C=CONC[k],D=DESC[k],R0=DROLE[me],sc=[];
  for(const c of Object.keys(C.tab)){
-  const {df,m,rpath}=defMoves(C,c);const mm=m[me];delete m[me];
+  const {df,m,rpath,asg,blz}=defMoves(C,c);const mm=m[me];delete m[me];
   const end=r=>{const p=rpath(r);return p[p.length-1]};
   const R=R0.rule(c,D,C,end);R.trail=(me==='C2'||me==='$')?rpath(me==='$'?D.r2:'WR2').slice(1).map(p=>[p[0]+5,p[1]+7]):(mm&&mm.length?mm:[[BASE[me][0],BASE[me][1]-10]]);R.p2=end(D.r2);
   let open=R.open,to;if(!open){const q=C.opts[C.tab[c].a];open=q.r;to=(C.tab[c].at&&C.tab[c].at[C.tab[c].a])||q.at}else to=end(open);
   const opts=R0.opts.map((t,i)=>{const p=R0.path(i,c,R),e=p[p.length-1];
    if(i===R.a)return me==='M'&&i===3?o(t,p,1,{QB:[[182,250]]}):o(t,p,1,{BALL:[[e[0]-2,e[1]-2]]});
    return o(t,p,0,{BALL:[to],[open]:[to]})});
-  sc.push({cov:c,call:CVG[c].n,df,m,blocks:[],opts,ex:`${CVG[c].n} vs ${C.name.toLowerCase()}. ${R.ex}`});
+  sc.push({cov:c,call:CVG[c].n,df,m,man:asg,blz,blocks:[],opts,ex:`${CVG[c].n} vs ${C.name.toLowerCase()}. ${R.ex}`});
  }
  return {type:'Pass',name:`vs ${C.name}`,me,key:R0.key,read:R0.read,role:R0.role,form:C.form,base:C.base,sc};
 }
@@ -2087,7 +2088,7 @@ function runGen(me,dir){
   const opts=RUNO[me].map((t,i)=>{const e=P[i][P[i].length-1];
    if(i===a)return o(t,P[i],1,{RB:[[Math.abs(e[0]-P0[2][0])<50&&e[1]>170?e[0]-3:P0[2][0],204]]});
    return o(t,P[i],0,{RB:brk})});
-  sc.push({cov:c,call:K.n,df,m,blocks:[],opts,ex:`${K.n}, run ${dir==='t'?'toward you':'away from you'}. ${ex}`});
+  {const dm=defMoves({form:{QB:[180,228],RB:[180,262]},base:{},rec:['WR1','WR2','TE','RB']},c);sc.push({cov:c,call:K.n,df,m,man:dm.asg,blz:dm.blz,blocks:[],opts,ex:`${K.n}, run ${dir==='t'?'toward you':'away from you'}. ${ex}`})}
  }
  return {type:'Run',name:`${dir==='t'?'Run toward you':'Run away'}${me==='F'?' (free safety)':me==='$'?' (strong safety)':''}`,me,key:'RB',read:'The call first, then the backfield and the blockers: low linemen mean run.',role:'Your run job depends on the coverage call: force, alley, deep, or man until he blocks.',form:{QB:[180,228],RB:[180,262]},base,sc};
 }
@@ -2234,9 +2235,9 @@ const OPTD={front:'Which defensive front lines up against you on running back pl
  clock:'Gives you 3 or 2 seconds to choose after the play stops. Builds game speed.',
  blocks:'Shows white lines between blockers and the players they block.',
  key:'Shows the dashed gold ring on the player to watch. Turn it off to find your key yourself.',
- routes:'On offense, shows the play call before the snap: every route (and the ball carrier\'s path on runs). The lines clear at the snap.',
+ routes:'Before the snap. Offense: the play call (every route, and the ball carrier\'s path on runs). Defense coverage reps: your coverage (man lines to each receiver, zone bubbles, blitz arrows). It clears at the snap.',
  cov:'For coverage reps: pick one coverage to drill, or Mixed for all of them.'};
-const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['routes','Pre-snap routes',[['on','On'],['off','Off']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
+const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['routes','Pre-snap diagram',[['on','On'],['off','Off']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
 let opt=Object.assign({routes:'on',sit:'off',cov:'rand',front:'rand',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';opt.sit='off';if(!store.get('rbFrontR',0)){opt.front='rand';store.set('rbFrontR',1);store.set('rbOpt',opt)}
 let rev=false,pI=0;
 let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
@@ -2269,9 +2270,20 @@ function draw(){
  _car=null;if(ballMode()){carBall();_car='QB'}
  place();preRoutes();
 }
-function preRoutes(){window._pre&&window._pre.remove();window._pre=null;if(opt.routes==='off'||SYS[sys].def)return;
- const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,svg.children[1]||null);
- if(!svg.querySelector('#rarr')){const d=mk('defs',{});const m=mk('marker',{id:'rarr',viewBox:'0 0 8 8',refX:6,refY:4,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},d);mk('path',{d:'M0,0 L8,4 L0,8 z',fill:'#f0dfa0'},m);svg.insertBefore(d,svg.firstChild)}
+function preDefs(){if(!svg.querySelector('#rarr')){const d=mk('defs',{});const m=mk('marker',{id:'rarr',viewBox:'0 0 8 8',refX:6,refY:4,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},d);mk('path',{d:'M0,0 L8,4 L0,8 z',fill:'#f0dfa0'},m);svg.insertBefore(d,svg.firstChild)}}
+function preCov(g){const c=sc.cov,K=CVG[c],me=P.me,Z=ZLAB[c]||{};
+ if(K.z||K.deep||K.rob){const pts={...(K.z||{}),...(K.deep||{}),...(K.rob||{})};
+  for(const [d,p0] of Object.entries(pts)){const p=Mp(p0),deep=p0[1]<120,mine=d===me;
+   mk('ellipse',{cx:p[0],cy:p[1],rx:deep?(c==='c4'?36:c==='c3'?44:58):30,ry:deep?26:16,fill:mine?'rgba(212,175,55,.28)':'rgba(255,255,255,.10)',stroke:mine?'#d4af37':'#fff','stroke-opacity':mine?.95:.45,'stroke-width':mine?2:1.2,'stroke-dasharray':'4 3'},g);
+   if(pos[d]){const a=pos[d];mk('line',{x1:a[0],y1:a[1],x2:p[0],y2:p[1],stroke:mine?'#d4af37':'#fff','stroke-opacity':mine?.8:.25,'stroke-width':1,'stroke-dasharray':'2 3'},g)}
+   const t=mk('text',{x:Math.min(340,Math.max(22,p[0])),y:p[1]+3,'text-anchor':'middle',fill:mine?'#f0dfa0':'#fff','fill-opacity':mine?1:.75,'font-size':8,'font-weight':700,'font-family':'Barlow Condensed,sans-serif'},g);t.textContent=Z[d]||''}}
+ for(const [d,r] of sc.man||[]){if(!pos[d]||!pos[r])continue;const a=pos[d],b=pos[r],mine=d===me;mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:mine?'#d4af37':'#fff','stroke-opacity':mine?.95:.55,'stroke-width':mine?2.2:1.4,'stroke-dasharray':'4 3'},g);mk('circle',{cx:b[0],cy:b[1],r:10.5,fill:'none',stroke:mine?'#d4af37':'#fff','stroke-opacity':mine?.95:.4,'stroke-width':1.2},g)}
+ for(const d of sc.blz||[]){if(!pos[d]||!pos.QB)continue;const a=pos[d],b=pos.QB,mine=d===me,ex=a[0]+(b[0]-a[0])*.55,ey=a[1]+(b[1]-a[1])*.55;mk('line',{x1:a[0],y1:a[1],x2:ex,y2:ey,stroke:mine?'#d4af37':'#ff8a80','stroke-opacity':.9,'stroke-width':1.8,'marker-end':'url(#rarr)'},g)}
+ const lg=mk('text',{x:6,y:294,fill:'#fff','fill-opacity':.8,'font-size':9,'font-family':'Barlow Condensed,sans-serif','font-weight':700},g);lg.textContent=`${K.n}: ${K.man?'man (lines to each receiver)'+(sc.blz&&sc.blz.length?', blitzers (arrows)':''):'zone (bubbles of responsibility)'}`}
+function preRoutes(){window._pre&&window._pre.remove();window._pre=null;if(opt.routes==='off')return;
+ if(SYS[sys].def){if(!sc||!sc.cov)return;const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,svg.children[1]||null);preDefs();preCov(g);return}
+ const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,svg.children[1]||null);preDefs();
+ if(false){const d=mk('defs',{});const m=mk('marker',{id:'rarr',viewBox:'0 0 8 8',refX:6,refY:4,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},d);mk('path',{d:'M0,0 L8,4 L0,8 z',fill:'#f0dfa0'},m);svg.insertBefore(d,svg.firstChild)}
  const ids=['WR1','WR2','H','Y','TE','RB'].concat(ballMode()==='run'&&P.me!=='QB'?[]:[]);
  for(const id of ids){const mv=P.base[id];if(!mv||!pos[id])continue;const pts=[pos[id],...mv.map(Mp)];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(L<14)continue;
   const isMe=id===P.me;mk('polyline',{points:pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:isMe?'#d4af37':'#f0dfa0','stroke-opacity':isMe?.95:.7,'stroke-width':isMe?2.4:1.8,'stroke-dasharray':'5 4','stroke-linecap':'round','marker-end':'url(#rarr)'},g);
