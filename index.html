@@ -1195,6 +1195,363 @@ for(const [k,p] of [['pi','rb'],['wc','rb'],['sg','rb'],['gl','rb'],['olb','lb']
 SYS.qbr={name:'Run game',pos:'qb',form:{QB:[180,236],RB:[206,236]},plays:[{k:'qzr'},{k:'qrpo'}]};
 SYS.qbp={name:'Pass game',pos:'qb',form:{QB:[180,236],RB:[206,236]},plays:[{k:'qcf'},{k:'qsm'},{k:'qhot'},{k:'qps'}]};
 SYS.wr1={name:'Receiver',pos:'wr',form:{QB:[180,236],RB:[206,236]},plays:[{k:'wrel'},{k:'wopt'},{k:'wsight'},{k:'wstalk'},{k:'wscr'}]};
+/* ---------- More reps for every position ---------- */
+const C3D={C1:[40,92],C2:[320,92],F:[180,70],$:[300,160]};
+Object.assign(PLAYS,{
+qfv:{type:'Pass',name:'Four verticals vs Cover 3',me:'QB',key:'F',read:'The free safety. One deep-middle defender can\'t cover two seams.',role:'Take your drop with your eyes on the free safety. Throw the seam he moves away from.',
+ form:{QB:[180,236],RB:[206,236],H:[298,208],Y:[62,208]},dform:C3D,base:{...QPASS,RB:[[206,236]],WR1:[[30,120],[34,60]],Y:[[70,150],[76,70]],H:[[290,150],[286,70]],WR2:[[336,120],[336,60]],TE:[[268,206]]},
+ sc:[
+ {m:{F:[[110,74]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o('Throw the right seam',[[180,248]],1,{BALL:[[286,80]],H:[[286,74]]}),o('Throw the left seam',[[180,248]],0,{BALL:[[76,80]],F:[[78,82]]}),o('Check down to the back',[[180,248]],0,{BALL:[[210,238]],S:[[214,232]]})],
+  ex:'Four verticals puts two seams on one deep-middle safety. He drifted toward the left seam, so throw the right seam on time, before he can recover.'},
+ {m:{F:[[250,74]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o('Throw the right seam',[[180,248]],0,{BALL:[[286,80]],F:[[284,82]]}),o('Throw the left seam',[[180,248]],1,{BALL:[[76,80]],Y:[[76,74]]}),o('Check down to the back',[[180,248]],0,{BALL:[[210,238]],S:[[214,232]]})],
+  ex:'He drifted toward the right seam, which leaves the left seam open. Read him, then throw away from him.'}
+ ]},
+qsf:{type:'Pass',name:'Slant-flat (hi-lo)',me:'QB',key:'S',read:'The outside linebacker between the slant and the flat.',role:'Read the linebacker: he widens to the flat, throw the slant; he sits under the slant, throw the flat.',
+ form:{QB:[180,236],RB:[206,236],H:[298,208]},dform:{S:[292,172]},base:{...QPASS,RB:[[206,236]],WR2:[[330,190],[302,172]],H:[[318,202],[338,196]],TE:[[268,206]]},
+ sc:[
+ {m:{S:[[322,186]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o('Throw the slant',[[180,248]],1,{BALL:[[302,172]],WR2:[[286,160]]}),o('Throw the flat',[[180,248]],0,{BALL:[[338,196]],S:[[336,196]]}),o('Check down to the back',[[180,248]],0,{BALL:[[210,238]],M:[[208,226]]})],
+  ex:'The linebacker widened toward the flat, so the slant is open behind him. Throw it as soon as the receiver clears his hands.'},
+ {m:{S:[[300,176]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o('Throw the slant',[[180,248]],0,{BALL:[[302,172]],S:[[300,172]]}),o('Throw the flat',[[180,248]],1,{BALL:[[338,196]],H:[[344,170]]}),o('Check down to the back',[[180,248]],0,{BALL:[[210,238]],M:[[208,226]]})],
+  ex:'He sat under the slant. That leaves the flat open: hit the slot receiver in stride.'}
+ ]},
+qboot:{type:'Run/Pass',name:'Bootleg',me:'QB',key:'E2',read:'The end on the side you\'re rolling to.',role:'Fake the run one way, roll out the other, and read the end: he contains you, throw it; he bit on the fake, run it.',
+ form:{QB:[180,226],RB:[180,262]},base:{...shift(-6,-4),RB:[[166,254],[146,236]],QB:[[170,232],[214,244],[248,240]],TE:[[284,200],[318,190]],WR2:[[336,150],[330,160]],E1:[[110,206]],T1:[[160,204]],T2:[[214,204]]},
+ sc:[
+ {m:{E2:[[262,226]],S:[[270,160]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2']],
+  opts:[o('Throw it to the flat',[[250,240]],1,{BALL:[[318,190]],TE:[[326,170]]}),o('Pull it down and run',[[266,234]],0,{E2:[[258,236]]}),o('Throw it away',[[250,240]],0,{})],
+  ex:'The end didn\'t bite on the fake and he\'s coming at you. Get the ball out to the tight end in the flat before he arrives.'},
+ {m:{E2:[[204,214]],S:[[306,186]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2']],
+  opts:[o('Throw it to the flat',[[250,240]],0,{BALL:[[318,190]],S:[[318,192]]}),o('Pull it down and run',[[284,226],[310,190],[318,140]],1),o('Throw it away',[[250,240]],0,{})],
+  ex:'The end bit on the run fake and crashed inside. Nobody is containing you, and the flat is covered, so tuck it and run.'}
+ ]},
+qchk:{type:'Run/Pass',name:'Run check vs the box',me:'QB',key:'$',read:'The strong safety. Count the box: more defenders than blockers means get out of the run.',role:'The run is called. Watch the safety: he walks into the box, check to the quick pass; he stays deep, keep the run.',
+ form:{QB:[180,226],RB:[180,262]},base:{},
+ sc:[
+ {m:{$:[[262,172]],F:[[180,72]],S:[[246,168]]},blocks:[],
+  opts:[o('Keep the run call',[[188,232]],0,{RB:[[204,232],[208,212]],$:[[210,214]]}),o('Check to the quick pass',[[180,240]],1,{BALL:[[334,190]],WR2:[[336,186],[330,160]]}),o('Call timeout',[[180,228]],0,{})],
+  ex:'The strong safety walked down: that\'s eight in the box against seven blockers. Check out of the run to the quick hitch; the corner is playing off.'},
+ {m:{$:[[252,88]],S:[[262,150]],F:[[130,86]]},blocks:[],
+  opts:[o('Keep the run call',[[188,232]],1,{RB:[[204,232],[226,212],[234,180],[238,120]]}),o('Check to the quick pass',[[180,240]],0,{BALL:[[334,190]],C2:[[336,186]]}),o('Call timeout',[[180,228]],0,{})],
+  ex:'Both safeties stayed deep: only six in the box. The numbers favor the run, so keep it.'}
+ ]},
+wbs:{type:'Pass',name:'Go route: back shoulder',me:'WR2',key:'C2',read:'The corner\'s position as you run the go: on top of you or trailing.',role:'Run the go. If the corner is on top of you, stop and work back for the back-shoulder throw. If he\'s trailing, keep running.',
+ form:{QB:[180,236],RB:[206,236]},dform:{C2:[336,178]},base:{...QPASS,RB:[[206,236]],TE:[[290,160]],WR2:[[340,150],[342,112]]},
+ sc:[
+ {m:{C2:[[346,100]]},blocks:[],
+  opts:[o('Stop and work back for the back-shoulder throw',[[342,124]],1,{BALL:[[342,126]]}),o('Keep running',[[344,70]],0,{C2:[[346,72]]}),o('Cut inside on a post',[[318,96]],0,{F:[[300,96]]})],
+  ex:'The corner got on top of you and is between you and the deep ball. Stop, turn to the back shoulder and catch it away from him. The quarterback throws to your outside shoulder.'},
+ {m:{C2:[[338,140]]},blocks:[],
+  opts:[o('Stop and work back for the back-shoulder throw',[[342,124]],0,{C2:[[340,126]]}),o('Keep running',[[344,70]],1,{BALL:[[344,72]]}),o('Cut inside on a post',[[318,96]],0,{F:[[300,96]]})],
+  ex:'He\'s trailing behind you. You\'ve beaten him: keep running and track the ball over your shoulder.'}
+ ]},
+wdig:{type:'Pass',name:'Dig: man or zone',me:'WR2',key:'C2',read:'Your defender after the break. Did he run with you (man) or stay in his area (zone)?',role:'Run the dig across at 12 yards. Against man, keep running away from him. Against zone, settle in the window between linebackers.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],TE:[[268,206]],WR2:[[336,150],[312,146]]},
+ sc:[
+ {m:{C2:[[334,110]],M:[[188,150]],S:[[244,150]],F:[[150,80]],$:[[250,80]]},blocks:[],
+  opts:[o('Settle in the window between the linebackers',[[272,146]],1,{BALL:[[272,146]]}),o('Keep running across',[[220,146]],0,{S:[[226,146]]}),o('Turn it upfield',[[312,100]],0,{$:[[300,100]]})],
+  ex:'Zone: the corner bailed and the linebackers sat in their hooks. Settle in the window between them, face the quarterback and catch it.'},
+ {m:{C2:[[316,150]],M:[[182,124]],S:[[262,170]]},blocks:[],
+  opts:[o('Settle in the window between the linebackers',[[272,146]],0,{C2:[[276,148]]}),o('Keep running across',[[240,146],[204,146]],1,{BALL:[[212,146]]}),o('Turn it upfield',[[312,100]],0,{C2:[[314,104]]})],
+  ex:'Man: the corner is on your hip. Stopping lets him catch up. Keep running away from him across the field and catch it on the move.'}
+ ]},
+wcb:{type:'Pass',name:'Comeback vs cushion',me:'WR2',key:'C2',read:'The corner\'s cushion: how far off you he stays as you push vertical.',role:'Push hard upfield. If he keeps bailing, break back to the sideline. If he stops and sits, take the top off.',
+ form:{QB:[180,236],RB:[206,236]},dform:{C2:[334,150]},base:{...QPASS,RB:[[206,236]],TE:[[290,160]],WR2:[[338,140]]},
+ sc:[
+ {m:{C2:[[336,92]]},blocks:[],
+  opts:[o('Break back on the comeback',[[346,154]],1,{BALL:[[346,154]]}),o('Keep running the go',[[340,70]],0,{C2:[[338,72]]}),o('Break in on a post',[[310,100]],0,{F:[[300,100]]})],
+  ex:'He kept bailing to stay on top, giving you a big cushion. Plant, break back toward the sideline and catch it in front of him.'},
+ {m:{C2:[[340,148]]},blocks:[],
+  opts:[o('Break back on the comeback',[[346,154]],0,{C2:[[346,156]]}),o('Keep running the go',[[340,90],[340,70]],1,{BALL:[[340,72]]}),o('Break in on a post',[[310,100]],0,{F:[[300,100]]})],
+  ex:'He stopped and sat on the comeback. If the call allows the adjustment, keep running: you\'re by him.'}
+ ]},
+wbub:{type:'Pass',name:'Bubble screen',me:'H',key:'S',read:'The first defender not blocked, usually the linebacker over the slot.',role:'Catch the bubble moving forward, then read the first unblocked defender and go the other way.',
+ form:{QB:[180,236],RB:[206,236],H:[298,208]},base:{H:[[318,214]],WR2:[[332,188]],C2:[[334,180]]},
+ sc:[
+ {m:{S:[[322,190]]},blocks:[['WR2','C2']],
+  opts:[o('Cut it up inside',[[310,200],[298,160],[292,110]],1),o('Race to the sideline',[[340,206]],0,{S:[[338,204]]}),o('Stop and wait for blocks',[[318,214]],0,{S:[[318,208]]})],
+  ex:'The linebacker flew outside to beat the block. Catch it, plant, and cut it up inside him.'},
+ {m:{S:[[300,196]]},blocks:[['WR2','C2']],
+  opts:[o('Cut it up inside',[[306,200]],0,{S:[[304,200]]}),o('Race to the sideline',[[340,208],[346,160],[348,100]],1),o('Stop and wait for blocks',[[318,214]],0,{S:[[318,208]]})],
+  ex:'The linebacker came hard inside. Bounce it outside your receiver\'s block and get up the sideline.'}
+ ]},
+rwheel:{type:'Pass',name:'Wheel route',me:'RB',key:'S',read:'The linebacker covering you as you swing out.',role:'Swing to the flat, then read the linebacker: he chases underneath, turn it up the sideline; he runs deep with you, sit down in the flat.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[240,230],[290,206]],WR2:[[336,150],[312,120]],TE:[[268,206]]},
+ sc:[
+ {m:{S:[[288,198]]},blocks:[],
+  opts:[o('Turn it up the sideline',[[312,180],[320,120],[322,80]],1,{BALL:[[322,84]]}),o('Sit in the flat',[[296,200]],0,{S:[[294,200]]}),o('Cut back inside',[[262,196]],0,{M:[[264,190]]})],
+  ex:'The linebacker chased you underneath, expecting the flat. Turn it up the sideline: he can\'t turn and run with you.'},
+ {m:{S:[[304,152]]},blocks:[],
+  opts:[o('Turn it up the sideline',[[312,160],[316,110]],0,{S:[[314,114]]}),o('Sit in the flat',[[298,202]],1,{BALL:[[298,202]]}),o('Cut back inside',[[262,196]],0,{M:[[264,190]]})],
+  ex:'He sprinted deep to take the wheel away. That leaves the flat empty: sit down, catch it and turn upfield.'}
+ ]},
+rchip:{type:'Pass',name:'Chip and release',me:'RB',key:'E2',read:'The end you\'re chipping, then the Mike.',role:'Help the tackle with a chip on the end, then release into the flat. If a linebacker blitzes, he comes first.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[226,226]],WR2:[[336,150],[312,120]],TE:[[290,150]]},
+ sc:[
+ {m:{E2:[[268,222]],M:[[182,124]]},blocks:[['RT','E2']],
+  opts:[o('Chip him, then release',[[250,222],[290,206],[312,196]],1,{BALL:[[312,196]]}),o('Block him the whole play',[[256,224]],0,{}),o('Release without chipping',[[290,206]],0,{E2:[[200,246]]})],
+  ex:'The end is rushing wide at your tackle. Give him a hard chip to help, then release to the flat as the outlet.'},
+ {m:{E2:[[290,170]],M:[[196,206]]},blocks:[['RT','T2']],
+  opts:[o('Chip the end, then release',[[262,214]],0,{M:[[184,242]]}),o('Pick up the blitzing Mike',[[200,220]],1,{M:[[200,212]]}),o('Release to the flat',[[290,206]],0,{M:[[184,242]]})],
+  ex:'The end dropped into coverage (a zone blitz) and the Mike is coming through the A gap. The blitzer comes first: step up and pick him up.'}
+ ]},
+lmz:{type:'Run/Pass',name:'Mike: inside zone fit',me:'M',key:'RG',read:'The guards. Low and coming at you means run; popping up means pass.',role:'Read the guards: on the run, fill your gap downhill and take on the guard; on a pass, drop to your hook zone.',
+ base:{QB:[[182,234]]},
+ sc:[
+ {m:{...shift(6,-4),RB:[[192,248],[205,230]],RG:[[206,188]],C:[[194,204]],T2:[[202,198]],TE:[[276,200]],E2:[[282,196]],RT:[[246,196],[252,170]],S:[[254,162]]},blocks:[['RT','S'],['C','T2'],['TE','E2']],
+  opts:[o('Fill your gap downhill and take on the guard',[[202,192]],1,{RB:[[206,214],[204,204]]}),o('Scrape over the top',[[246,168]],0,{RB:[[202,214],[198,190],[196,130]]}),o('Sit and wait',[[182,152]],0,{RB:[[202,214],[198,170],[196,130]]})],
+  ex:'The guards fired out low and the playside guard is climbing to you. Fill your gap downhill and take him on in the hole, as close to the line as you can. Sitting back lets him get his hands on you.'},
+ {m:{...QPASS,QB:[[188,228],[184,250]],RB:[[196,250],[208,232]],TE:[[262,150],[204,132]],WR2:[[336,150],[310,120]]},blocks:[],
+  opts:[o('Fill your gap downhill',[[200,196]],0,{TE:[[182,126]]}),o('Drop to your hook zone',[[200,132]],1,{TE:[[206,134]]}),o('Blitz the quarterback',[[196,214]],0,{TE:[[182,126]]})],
+  ex:'The back faked, but the guards popped up into pass sets. That\'s pass. Drop to your hook zone and wall off the tight end crossing behind you.'}
+ ]},
+lmd:{type:'Run/Pass',name:'Mike: draw and screen',me:'M',key:'RB',read:'The back and the linemen. Pass sets plus a back who stays in can mean draw or screen.',role:'Start your drop, but keep your eyes on the back. Draw: trigger downhill. Screen: find the back behind the linemen.',
+ base:{...QPASS,QB:[[180,246]],WR2:[[336,150],[330,110]]},
+ sc:[
+ {m:{RB:[[184,248],[184,244]],M:[[182,138]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2'],['RT','E2']],
+  opts:[o('Trigger on the draw',[[186,190]],1,{RB:[[184,226],[184,198]]}),o('Keep dropping to your zone',[[182,108]],0,{RB:[[184,226],[182,170],[180,110]]}),o('Rush the quarterback',[[204,214]],0,{RB:[[184,226],[200,170],[204,110]]})],
+  ex:'The linemen set like a pass, then the back took a late handoff: draw. Stop your drop and trigger downhill into the hole.'},
+ {m:{RB:[[200,240],[246,226]],M:[[182,138]],C:[[200,216],[232,206]],RG:[[214,216],[250,202]],E1:[[118,236]],T1:[[166,232]],T2:[[204,236]],E2:[[262,238]]},blocks:[],
+  opts:[o('Read the screen and get to the back',[[240,212]],1,{RB:[[248,224]]}),o('Rush the quarterback',[[196,214]],0,{RB:[[262,212],[268,160],[270,90]]}),o('Keep dropping deep',[[182,106]],0,{RB:[[262,212],[268,160],[270,100]]})],
+  ex:'The linemen let the rushers through and released downfield, and the back slipped out behind them: screen. Find the back and beat the linemen to him.'}
+ ]},
+lmh:{type:'Pass',name:'Mike: hook drop',me:'M',key:'QB',read:'The quarterback\'s eyes and the routes crossing your zone.',role:'Cover 3 hook: sink under the dig, wall off crossers, and rally when the quarterback runs.',
+ base:{...QPASS,RB:[[206,236]],F:[[180,70]],C1:[[40,92]],C2:[[320,92]],$:[[300,160]]},
+ sc:[
+ {m:{WR2:[[336,150],[300,144]],TE:[[266,192],[222,184]],M:[[196,150]]},blocks:[],
+  opts:[o('Sink under the dig',[[236,140]],1,{BALL:[[238,142]]}),o('Jump the shallow drag',[[214,184]],0,{WR2:[[240,142]],BALL:[[240,142]]}),o('Bail to the deep middle',[[190,90]],0,{TE:[[200,180]]})],
+  ex:'The dig is coming across behind you and the drag in front. The dig is the more dangerous throw: sink under it and let the curl-flat defender rally to the drag.'},
+ {m:{QB:[[180,248],[214,232],[226,214]],WR2:[[336,150],[310,140]],TE:[[268,170],[240,150]],M:[[196,148]]},blocks:[['LT','E1'],['LG','T1'],['RG','T2']],
+  opts:[o('Rally to the quarterback once he crosses the line',[[222,196]],1,{QB:[[226,204]]}),o('Stay in your zone',[[196,146]],0,{QB:[[236,190],[244,140]]}),o('Rush him early',[[212,214]],0,{BALL:[[244,150]],TE:[[244,148]]})],
+  ex:'The quarterback scrambled. Stay in your zone until he crosses the line, then rally and tackle. Leave too early and he flips it over your head.'}
+ ]},
+dcsm:{type:'Pass',name:'Cover 2 vs smash',me:'C2',key:'H',read:'Number 2, the slot. If he runs to the corner behind you, sink under it.',role:'Cover 2 corner: read number 2. Corner route behind you: sink under it and give up the hitch. Nothing behind you: squat on the hitch.',
+ form:{H:[298,208]},dform:{C2:[326,188],F:[96,70],$:[264,70]},base:{...PASSO,RB:[[192,248]],WR2:[[338,180]],TE:[[268,206]]},
+ sc:[
+ {m:{H:[[300,170],[320,122]]},blocks:[],
+  opts:[o('Sink under the corner route',[[330,140]],1,{BALL:[[338,180]]}),o('Squat on the hitch',[[336,184]],0,{BALL:[[324,112]],H:[[328,104]]}),o('Bail to the deep middle',[[270,90]],0,{BALL:[[324,112]]})],
+  ex:'Number 2 broke toward the corner behind you. That throw is the dangerous one: sink under it and take it away. The quarterback can have the short hitch.'},
+ {m:{H:[[294,160],[280,110]]},blocks:[],
+  opts:[o('Sink under the corner route',[[330,140]],0,{BALL:[[338,180]],WR2:[[338,170]]}),o('Squat on the hitch',[[336,184]],1,{BALL:[[338,180]]}),o('Bail to the deep middle',[[270,90]],0,{BALL:[[338,180]]})],
+  ex:'Number 2 went inside up the seam, where the safety has him. Nothing threatens behind you, so squat on the hitch and drive on the throw.'}
+ ]},
+dco:{type:'Pass',name:'Off-man: comeback and stutter',me:'C2',key:'WR2',read:'The receiver\'s hips. They sink before every break.',role:'Off-man coverage: keep your cushion, read his hips, drive on breaks and don\'t bite on stutters.',
+ dform:{C2:[334,150]},base:{...PASSO,RB:[[192,248]],TE:[[290,160]]},
+ sc:[
+ {m:{WR2:[[338,120],[346,140]],C2:[[336,112]]},blocks:[],
+  opts:[o('Plant and drive on the comeback',[[344,136]],1,{WR2:[[346,140]]}),o('Keep bailing deep',[[336,80]],0,{BALL:[[346,140]]}),o('Jump inside for the slant',[[320,130]],0,{BALL:[[346,140]]})],
+  ex:'His hips sank and he broke back toward the sideline. Plant your back foot and drive on the comeback, playing through his hands.'},
+ {m:{WR2:[[338,150],[338,146]],C2:[[336,128]]},blocks:[],
+  opts:[o('Plant and drive on the stutter',[[338,148]],0,{WR2:[[340,50]]}),o('Stay on top; don\'t bite',[[340,96],[340,76]],1,{WR2:[[340,80]]}),o('Jump inside for the slant',[[320,130]],0,{WR2:[[340,50]]})],
+  ex:'He stuttered to fake the comeback, but his hips never sank. Stay on top. If you drive on the stutter, he runs right by you.'}
+ ]},
+dcball:{type:'Pass',name:'Play the catch point',me:'C2',key:'WR2',read:'The receiver\'s eyes and hands. When he looks back, so do you.',role:'Stay in phase on deep balls. Look back only when he does, then play through his hands.',
+ dform:{C2:[336,190]},base:{...PASSO,RB:[[192,248]],TE:[[290,160]],WR2:[[340,150],[342,90]],C2:[[338,150],[338,96]]},
+ sc:[
+ {m:{},blocks:[],
+  opts:[o('Turn your head and play the ball',[[342,76]],1,{BALL:[[344,70]]}),o('Grab him to stop the catch',[[342,86]],0,{BALL:[[344,70]]}),o('Keep running without looking',[[338,60]],0,{BALL:[[344,70]],WR2:[[344,70]]})],
+  ex:'His eyes turned back and his hands came up: the ball is in the air. Turn your head, find the ball and play through his hands at the catch point.'},
+ {m:{WR2:[[344,70]],C2:[[340,76]]},blocks:[],
+  opts:[o('Turn your head and play the ball',[[330,90]],0,{WR2:[[344,40]]}),o('Grab him to stop the catch',[[344,66]],0,{}),o('Stay in phase on his hip',[[344,52]],1,{WR2:[[344,40]]})],
+  ex:'He hasn\'t looked back yet, so the ball isn\'t coming. Stay on his hip. Looking back early slows you down and grabbing him is a penalty.'}
+ ]},
+srob:{type:'Pass',name:'Cover 1 robber',me:'$',key:'QB',read:'The quarterback\'s eyes. As the robber you play the throws in front of you.',role:'Robber in Cover 1: sit in the hole at 10–12 yards, read the quarterback\'s eyes and jump the crossing throws.',
+ dform:{$:[240,150],F:[180,70]},base:{...PASSO,RB:[[192,248]],TE:[[268,206]]},
+ sc:[
+ {m:{WR2:[[336,150],[262,146]],C2:[[300,150]]},blocks:[],
+  opts:[o('Jump the dig',[[262,148]],1,{BALL:[[262,146]]}),o('Stay put in the hole',[[240,150]],0,{BALL:[[256,146]],WR2:[[230,146]]}),o('Bail deep',[[240,100]],0,{BALL:[[262,146]]})],
+  ex:'The quarterback\'s eyes went right to the dig crossing in front of you. That\'s the robber\'s throw: break on it.'},
+ {m:{WR2:[[336,150],[302,102]],C2:[[318,120]]},blocks:[],
+  opts:[o('Jump the dig',[[262,148]],0,{BALL:[[300,104]]}),o('Stay in the hole',[[236,150]],1,{F:[[298,100]]}),o('Chase the post',[[290,110]],0,{TE:[[230,170]]})],
+  ex:'The receiver broke a post and the quarterback looked deep. The free safety has the post. Stay in the hole for the crossers.'}
+ ]},
+smot:{type:'Pass',name:'Motion check',me:'$',key:'H',read:'The motion. The call tells you whether you run with him or rotate.',role:'Before the snap, react to motion by the call: in man, run with your man; in zone, rotate the safeties.',
+ form:{H:[298,208]},base:{H:[[220,212],[120,212]]},
+ sc:[
+ {call:'Cover 3 (zone)',m:{},blocks:[],
+  opts:[o('Rotate to the deep middle',[[180,76]],1,{F:[[110,140]]}),o('Chase the motion man',[[120,190]],0,{}),o('Stay where you are',[[240,95]],0,{})],
+  ex:'Zone call: don\'t chase the motion. The safeties rotate: you spin to the deep middle while the free safety drops into the box on the motion side.'},
+ {call:'Cover 1 (man on the slot)',m:{},blocks:[],
+  opts:[o('Rotate to the deep middle',[[180,76]],0,{}),o('Run with the motion man',[[130,186]],1),o('Stay where you are',[[240,95]],0,{})],
+  ex:'Man call, and the slot is your man. Run with him across the formation. In man, motion that a defender follows is a man-coverage tell for the quarterback, so it can\'t be helped.'}
+ ]},
+s4v:{type:'Pass',name:'Cover 3 vs four verticals',me:'F',key:'QB',read:'The quarterback. Two seams split your middle third.',role:'Stay between the two seams until the ball is thrown, then break on it. Commit early and the other seam is open.',
+ form:{H:[298,208],Y:[62,208]},dform:C3D,base:{...PASSO,RB:[[192,248]],WR1:[[30,120],[34,60]],Y:[[70,150],[76,80]],H:[[290,150],[286,80]],WR2:[[336,120],[336,60]]},
+ sc:[
+ {m:{},blocks:[],
+  opts:[o('Stay between the seams, then break on the throw',[[196,74],[276,82]],1,{BALL:[[284,84]]}),o('Jump the left seam early',[[100,80]],0,{BALL:[[284,84]]}),o('Jump the right seam early',[[270,80]],0,{BALL:[[80,84]]})],
+  ex:'You stayed centered until the quarterback let it go to the right seam, then broke on it. Committing early is exactly what four verticals wants.'},
+ {m:{},blocks:[],
+  opts:[o('Stay between the seams, then break on the throw',[[164,74],[86,82]],1,{BALL:[[80,84]]}),o('Jump the left seam early',[[100,80]],0,{BALL:[[284,84]]}),o('Jump the right seam early',[[270,80]],0,{BALL:[[80,84]]})],
+  ex:'Patience again: centered until the throw, then a break to the left seam. The deep-middle safety wins by reading the quarterback, not the receivers.'}
+ ]}
+});
+SYS.qbr.plays.push({k:'qboot'},{k:'qchk'});SYS.qbp.plays.push({k:'qfv'},{k:'qsf'});
+SYS.wr1.plays.push({k:'wbs'},{k:'wdig'},{k:'wcb'},{k:'wbub'});
+SYS.sg.plays.push({k:'rwheel'},{k:'rchip'});
+SYS.olb.name='Outside (Sam)';SYS.ilb={name:'Inside (Mike)',def:true,front:'43',me:'M',pos:'lb',form:{},plays:[{k:'lmz'},{k:'lmd'},{k:'lmh'}]};
+SYS.cb.plays.push({k:'dcsm'},{k:'dco'},{k:'dcball'});
+SYS.sf.plays.push({k:'srob'},{k:'smot'},{k:'s4v'});
+/* ---------- Stage 2: tight end, offensive line, defensive line reps ---------- */
+const OLZ={LT:[[130,204]],LG:[[158,204]],C:[[186,204]],RG:[[214,204]],RT:[[244,204]]};
+Object.assign(PLAYS,{
+teoz:{type:'Run',name:'Outside zone: reach or run him',me:'TE',key:'E2',read:'The end over you. Does he widen or squeeze inside?',role:'Outside zone: reach the end if you can. If he widens hard, run him past the hole and the back cuts inside.',
+ base:{...OLZ,QB:[[196,232]],RB:[[210,252],[240,240]]},
+ sc:[
+ {m:{E2:[[304,192]]},blocks:[['RT','T2'],['RG','M']],
+  opts:[o('Drive him wide; the back cuts inside',[[300,198]],1,{RB:[[262,222],[270,170],[274,120]]}),o('Try to reach his outside shoulder',[[304,206]],0,{E2:[[270,226]],RB:[[268,230]]}),o('Release to the linebacker',[[254,162]],0,{E2:[[264,230]],RB:[[264,232]]})],
+  ex:'The end widened hard so you couldn\'t reach him. Don\'t fight it: run him past the hole. The back reads it and cuts up inside your block.'},
+ {m:{E2:[[276,196]]},blocks:[['RT','T2'],['RG','M']],
+  opts:[o('Reach his outside shoulder and seal him inside',[[286,198]],1,{RB:[[296,214],[306,170],[310,120]]}),o('Drive him wide',[[300,200]],0,{E2:[[270,222]],RB:[[268,226]]}),o('Release to the linebacker',[[254,162]],0,{E2:[[262,228]],RB:[[262,230]]})],
+  ex:'He squeezed inside, so you can get your head across him. Reach his outside shoulder and seal him in; the back presses the edge.'}
+ ]},
+testk:{type:'Pass',name:'Stick route',me:'TE',key:'S',read:'The linebacker over you after your release.',role:'Release to 5–6 yards. If the linebacker walls you inside, turn out. If he widens to the flat, sit down inside.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],TE:[[268,180]],WR2:[[330,190],[340,184]]},
+ sc:[
+ {m:{S:[[262,174]]},blocks:[],
+  opts:[o('Turn out',[[292,178]],1,{BALL:[[292,178]]}),o('Sit down inside',[[262,178]],0,{S:[[262,176]],BALL:[[262,178]]}),o('Keep running vertical',[[268,120]],0,{$:[[266,124]]})],
+  ex:'He walled you off inside. Turn your route out, away from him, and catch it on the move.'},
+ {m:{S:[[294,182]]},blocks:[],
+  opts:[o('Turn out',[[292,178]],0,{S:[[294,178]],BALL:[[292,178]]}),o('Sit down inside',[[262,176]],1,{BALL:[[262,176]]}),o('Keep running vertical',[[268,120]],0,{$:[[266,124]]})],
+  ex:'He widened toward the flat route. That leaves the inside open: sit down and face the quarterback.'}
+ ]},
+tesm:{type:'Pass',name:'Seam vs one-high or two-high',me:'TE',key:'F',read:'The safeties: one in the middle, or two split wide?',role:'Run the seam. Against two safeties, split them up the middle. Against one, stay on the seam away from him.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],TE:[[268,170],[266,130]],WR2:[[336,150],[336,100]]},
+ sc:[
+ {m:{F:[[100,80]],$:[[276,80]]},blocks:[],
+  opts:[o('Split the safeties up the middle',[[204,96],[188,68]],1,{BALL:[[190,72]]}),o('Stay on the seam',[[266,82]],0,{$:[[266,86]]}),o('Sit down at 10 yards',[[266,132]],0,{S:[[262,136]]})],
+  ex:'Two-high (Cover 2): the middle of the field is empty between the safeties. Bend your seam inside and split them.'},
+ {m:{F:[[184,72]],$:[[262,162]]},blocks:[],
+  opts:[o('Split the safeties up the middle',[[204,96],[188,68]],0,{F:[[190,74]]}),o('Stay on the seam',[[266,80]],1,{BALL:[[266,78]]}),o('Sit down at 10 yards',[[266,132]],0,{S:[[262,136]]})],
+  ex:'One-high (Cover 3): the free safety sits in the middle and the strong safety rotated down. Stay on the seam, away from the middle safety, and the throw goes over the linebackers.'}
+ ]},
+techp:{type:'Pass',name:'Chip and release',me:'TE',key:'E2',read:'The end outside you at the snap.',role:'Chip the end to help the tackle, then release to the flat. If he drops into coverage, find the window he left.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],WR2:[[336,150],[312,120]]},
+ sc:[
+ {m:{E2:[[270,224]]},blocks:[['RT','E2']],
+  opts:[o('Chip him, then release to the flat',[[278,214],[300,200],[318,194]],1,{BALL:[[318,194]]}),o('Release without chipping',[[300,190]],0,{E2:[[200,246]]}),o('Stay in and block him all play',[[274,218]],0,{})],
+  ex:'The end is speed-rushing your tackle. A hard chip slows him down; then get to the flat as the outlet.'},
+ {m:{E2:[[298,170]],S:[[228,206]]},blocks:[['RT','S']],
+  opts:[o('Chip, then release to the flat',[[296,196]],0,{E2:[[300,192]],BALL:[[300,194]]}),o('Release and settle inside the dropping end',[[262,166]],1,{BALL:[[262,166]]}),o('Block the blitzing linebacker',[[240,210]],0,{})],
+  ex:'The end dropped into the flat (a zone blitz) and the tackle picked up the linebacker. Nobody to chip: release and settle in the window the end left inside.'}
+ ]},
+tearc:{type:'Run',name:'Zone read: arc block',me:'TE',key:'S',read:'The first defender outside the end: who is the force player?',role:'On the quarterback keep, arc around the crashing end and block the force defender.',
+ form:{QB:[180,236],RB:[206,236]},base:{LT:[[120,204]],LG:[[148,204]],C:[[176,204]],RG:[[204,204]],RT:[[232,204]],RB:[[176,238],[150,224]],E2:[[240,216]],QB:[[196,240],[246,226]]},
+ sc:[
+ {m:{S:[[278,166]]},blocks:[['RT','T2']],
+  opts:[o('Arc and block the Sam',[[288,190],[280,172]],1,{QB:[[262,200],[270,150],[276,100]]}),o('Block the end',[[248,214]],0,{S:[[256,214]]}),o('Climb to the safety',[[262,126]],0,{S:[[254,220]]})],
+  ex:'The Sam stayed wide as the force player. Arc around the crashing end and block him so the quarterback can turn upfield.'},
+ {m:{S:[[232,196]],$:[[292,160]]},blocks:[['RT','S']],
+  opts:[o('Arc and block the Sam',[[262,196]],0,{$:[[262,212]]}),o('Block the end',[[248,214]],0,{$:[[262,212]]}),o('Arc to the safety',[[290,186],[290,166]],1,{QB:[[262,200],[270,150],[276,100]]})],
+  ex:'The Sam blitzed inside and the tackle took him, and the safety came down to be the force. Arc past and block the safety; the quarterback keeps it behind you.'}
+ ]},
+olz:{type:'Run',name:'Inside zone: covered or uncovered',me:'RG',key:'T2',read:'Is a defender lined up on you (covered) or not (uncovered)?',role:'Inside zone: covered, block the man on you. Uncovered, double-team the down lineman with the center and climb to the linebacker.',
+ base:{QB:[[188,236]],RB:[[196,252],[206,232]]},
+ sc:[
+ {m:{T2:[[212,198]]},blocks:[['C','T1'],['RT','E2'],['LG','W']],
+  opts:[o('Block the man on you',[[214,194]],1,{RB:[[210,212],[214,180],[216,120]]}),o('Double the nose with the center',[[192,200]],0,{T2:[[208,226]]}),o('Climb to the Mike',[[190,162]],0,{T2:[[208,226]]})],
+  ex:'The tackle lined up on you: you\'re covered. Step playside, get your hands inside and block him. The back reads your block.'},
+ {m:{T2:[[244,196]],T1:[[194,198]]},blocks:[['RT','T2'],['LT','E1'],['LG','W']],
+  opts:[o('Step playside; nobody\'s there, so stand still',[[214,204]],0,{M:[[206,212]]}),o('Double the nose with the center, then climb to the Mike',[[198,200],[190,162]],1,{RB:[[210,212],[212,170],[214,120]]}),o('Pull to the edge',[[230,224]],0,{T1:[[200,226]]})],
+  ex:'Nobody on you: you\'re uncovered. Help the center move the nose, with your eyes on the Mike, then come off and block him.'}
+ ]},
+olcb:{type:'Run',name:'Combo block: when to climb',me:'RG',key:'M',read:'The Mike. Eyes on him while your hips are on the double team.',role:'Double-team the nose with the center. When the Mike commits to your side, come off to him. If he goes away, stay and move the nose.',
+ base:{QB:[[188,236]],RB:[[196,252],[206,232]],T1:[[196,198]],C:[[188,202]],RG:[[204,202]]},
+ sc:[
+ {m:{M:[[208,172]]},blocks:[['C','T1'],['RT','T2'],['LG','W']],
+  opts:[o('Come off the double team to the Mike',[[208,178]],1,{RB:[[204,212],[196,170],[192,110]]}),o('Stay on the nose',[[200,200]],0,{M:[[204,216]]}),o('Climb past to the safety',[[230,110]],0,{M:[[204,216]]})],
+  ex:'The Mike filled your side. Come off the double team and take him: the center has the nose under control.'},
+ {m:{M:[[148,164]]},blocks:[['RT','T2'],['LG','W']],
+  opts:[o('Come off to the Mike',[[170,170]],0,{T1:[[200,226]]}),o('Stay on the nose and drive him back',[[196,186]],1,{T1:[[196,180]],RB:[[208,212],[210,170],[212,110]]}),o('Climb past to the safety',[[230,110]],0,{T1:[[200,226]]})],
+  ex:'The Mike flowed away, so there\'s nobody to come off to. Stay on the nose with the center and drive him back.'}
+ ]},
+olpl:{type:'Run',name:'Counter: pulling guard',me:'LG',key:'E2',read:'The end you\'re kicking out: does he stay wide or crash inside?',role:'Pull flat down the line and kick out the end. If he crashes hard inside, log him (turn him in) and the back goes outside.',
+ base:{QB:[[188,236]],RB:[[168,256],[200,244],[230,232]],LG:[[160,222],[214,224]],RG:[[200,198]],RT:[[226,198]],TE:[[256,200]]},
+ sc:[
+ {m:{E2:[[286,200]]},blocks:[['RT','T2'],['TE','S']],
+  opts:[o('Kick him out',[[276,206]],1,{RB:[[246,220],[252,180],[256,120]]}),o('Log him inside',[[292,206]],0,{E2:[[262,214]],RB:[[258,216]]}),o('Turn up and find a linebacker',[[248,170]],0,{E2:[[256,222]],RB:[[252,222]]})],
+  ex:'He stayed wide. Kick him out with your inside shoulder; the back hits the hole inside your block.'},
+ {m:{E2:[[254,212]]},blocks:[['RT','T2'],['TE','S']],
+  opts:[o('Kick him out',[[248,216]],0,{E2:[[242,222]],RB:[[240,224]]}),o('Log him inside',[[262,206]],1,{RB:[[282,218],[292,170],[296,120]]}),o('Turn up and find a linebacker',[[248,170]],0,{E2:[[244,224]],RB:[[242,226]]})],
+  ex:'He crashed hard inside your path, so you can\'t kick him out. Get your head outside him and log him in; the back bounces outside your block.'}
+ ]},
+olps:{type:'Pass',name:'Pass pro: the twist',me:'RG',key:'T2',read:'Your tackle at the snap: does he rush at you or slant away?',role:'When your man slants away, pass him to the tackle and pick up the end looping into your gap. If he comes straight at you, anchor.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],TE:[[268,206]]},
+ sc:[
+ {m:{T2:[[244,212]],E2:[[262,206],[222,214]]},blocks:[['RT','T2'],['LG','T1'],['LT','E1']],
+  opts:[o('Pass him off and pick up the looping end',[[218,220]],1,{}),o('Chase the tackle outside',[[236,216]],0,{E2:[[196,242]]}),o('Help the center',[[194,218]],0,{E2:[[200,242]]})],
+  ex:'A twist: the tackle slanted out and the end looped inside. Pass the tackle to your tackle and take the looper. Chasing your man opens a free lane to the quarterback.'},
+ {m:{T2:[[212,212]]},blocks:[['RT','E2'],['LG','T1'],['LT','E1']],
+  opts:[o('Pass him off',[[224,218]],0,{T2:[[196,240]]}),o('Anchor: sink your hips and stay square',[[210,220]],1,{}),o('Help the center',[[194,218]],0,{T2:[[200,240]]})],
+  ex:'No twist: he\'s bull-rushing right at you. Sink your hips, keep your hands inside and anchor.'}
+ ]},
+olbz:{type:'Pass',name:'Pass pro: the Mike blitz',me:'RG',key:'M',read:'The Mike before the snap. Is he walking up into the A gap?',role:'Inside threats first. If the Mike blitzes your gap while your tackle slants away, take the Mike.',
+ form:{QB:[180,236],RB:[206,236]},base:{...QPASS,RB:[[206,236]],TE:[[268,206]]},
+ sc:[
+ {m:{M:[[196,200],[200,214]],T2:[[244,212]]},blocks:[['RT','T2'],['C','T1'],['LT','E1']],
+  opts:[o('Pick up the blitzing Mike',[[204,220]],1,{}),o('Follow the tackle outside',[[236,216]],0,{M:[[186,242]]}),o('Help the center on the nose',[[190,218]],0,{M:[[186,242]]})],
+  ex:'The Mike came through your A gap while the tackle slanted away. The most dangerous rusher is the one closest to the quarterback: take the Mike.'},
+ {m:{M:[[182,124]],T2:[[212,212]]},blocks:[['C','T1'],['RT','E2'],['LT','E1']],
+  opts:[o('Wait for the Mike',[[200,220]],0,{T2:[[200,240]]}),o('Block the tackle rushing at you',[[210,218]],1,{}),o('Help the center',[[190,218]],0,{T2:[[200,240]]})],
+  ex:'The Mike dropped into coverage. Your tackle is rushing at you: block him.'}
+ ]},
+dlr:{type:'Run',name:'Read the blocker: reach or down block',me:'T2',key:'RG',read:'The guard and tackle around you. Their first step tells you the play.',role:'Three-technique: hands inside, read the blocker\'s head. Reach: press him and keep your gap. Down block from the tackle: get skinny and squeeze.',
+ base:{},
+ sc:[
+ {m:{RG:[[226,200]],QB:[[196,234]],RB:[[210,250],[250,238]],LT:[[132,204]],LG:[[160,204]],C:[[188,204]],RT:[[250,204]]},blocks:[['RT','E2'],['C','M']],
+  opts:[o('Press him and keep your gap',[[232,198]],1,{RB:[[264,226]]}),o('Spin back inside',[[206,208]],0,{RB:[[262,226],[250,180],[248,120]]}),o('Rush upfield past him',[[240,226]],0,{RB:[[262,226],[244,180],[240,120]]})],
+  ex:'The guard stepped outside to reach you: outside zone. Press him with your hands inside and keep him from getting his head across. The run has nowhere to cut back.'},
+ {m:{RT:[[226,198]],LG:[[160,222],[234,226]],RB:[[186,252],[220,238]],TE:[[268,198]],RG:[[200,198]]},blocks:[['RG','T1'],['TE','E2']],
+  opts:[o('Get skinny and squeeze down the line',[[218,210]],1,{RB:[[232,228]]}),o('Fight back outside across his face',[[246,196]],0,{RB:[[236,212],[228,160],[226,110]]}),o('Rush straight upfield',[[222,172]],0,{RB:[[236,212],[228,160],[226,110]]})],
+  ex:'The tackle blocked down on you and the guard is pulling: power. Get skinny, squeeze down the line and close the hole the puller is aiming for.'}
+ ]},
+dlp:{type:'Run/Pass',name:'Guard pulls or sets',me:'T2',key:'RG',read:'The guard in front of you: does he pull or pop up?',role:'Guard pulls away: chase flat down the line behind him. Guard pops up into a pass set: rush.',
+ base:{},
+ sc:[
+ {m:{RG:[[206,220],[150,226]],RB:[[170,250],[140,236]],QB:[[172,234]],C:[[200,206]]},blocks:[['C','T2']],
+  opts:[o('Chase flat down the line behind him',[[200,220],[156,232]],1,{RB:[[150,232]]}),o('Rush upfield at the quarterback',[[214,234]],0,{RB:[[126,220],[120,160],[118,110]]}),o('Hold your spot',[[222,194]],0,{RB:[[126,220],[120,160],[118,110]]})],
+  ex:'The guard pulled away: counter or power to the other side. Chase flat down the line behind him and run the play down from behind.'},
+ {m:{...QPASS,RB:[[206,236]]},blocks:[],
+  opts:[o('Chase flat down the line',[[160,226]],0,{BALL:[[300,150]]}),o('Rush the passer',[[214,230],[188,244]],1,{QB:[[182,250]]}),o('Hold your spot',[[222,194]],0,{BALL:[[300,150]]})],
+  ex:'He popped up into a pass set: it\'s a pass. Rush with a plan and get your hands up if you can\'t get there.'}
+ ]},
+dld:{type:'Run',name:'Double team',me:'T2',key:'RG',read:'Two blockers on you, and where the guard\'s eyes are.',role:'Against a double team, drop your hip and hold your ground. When one blocker leaves for a linebacker, shed the other and make the play.',
+ base:{},
+ sc:[
+ {m:{RG:[[216,200]],RT:[[230,200]],RB:[[196,252],[226,232]],QB:[[192,234]]},blocks:[['RG','T2'],['RT','T2'],['C','M']],
+  opts:[o('Drop your hip and hold your ground',[[222,196]],1,{RB:[[232,216]]}),o('Spin out of it',[[246,216]],0,{RB:[[224,204],[224,150],[224,110]]}),o('Try to split them',[[222,216]],0,{RB:[[224,200],[224,140]]})],
+  ex:'Two blockers on you. Drop your outside hip, stay low and don\'t get moved. Holding your spot keeps the linebackers free to make the tackle.'},
+ {m:{RG:[[216,200],[200,162]],RT:[[230,200]],RB:[[196,252],[226,232]],QB:[[192,234]]},blocks:[['RG','M'],['RT','T2']],
+  opts:[o('Keep holding your ground',[[222,196]],0,{RB:[[236,210],[240,150]]}),o('Shed the tackle and make the play',[[234,212]],1,{RB:[[232,222]]}),o('Try to split them',[[222,216]],0,{RB:[[236,210],[240,150]]})],
+  ex:'The guard left for the Mike: now it\'s one on one. Throw the tackle and make the play.'}
+ ]},
+dlru:{type:'Pass',name:'Pass rush: beat the set',me:'T2',key:'RG',read:'How the guard sets: does he overset outside or sit back soft?',role:'Rush with a plan and a counter. He oversets outside: counter inside. He sits back with high hands: bull rush through his chest.',
+ base:{...QPASS,RB:[[206,236]]},
+ sc:[
+ {m:{RG:[[226,214]]},blocks:[],
+  opts:[o('Counter inside with a swim',[[204,222],[188,242]],1,{QB:[[182,250]]}),o('Bull rush',[[220,222]],0,{BALL:[[300,150]]}),o('Speed rush outside',[[244,226]],0,{BALL:[[300,150]]})],
+  ex:'He oversetted outside to stop your speed. Counter back inside with a swim; the inside lane is open.'},
+ {m:{RG:[[210,214]]},blocks:[],
+  opts:[o('Counter inside with a swim',[[196,224]],0,{BALL:[[300,150]]}),o('Bull rush through his chest',[[214,226],[190,244]],1,{QB:[[182,250]]}),o('Speed rush outside',[[244,226]],0,{BALL:[[300,150]]})],
+  ex:'He sat back soft with his hands high. Get your hands inside, put him on skates and push him into the quarterback.'}
+ ]},
+dlds:{type:'Pass',name:'Draw and screen',me:'T2',key:'RB',read:'The back and the blockers. Rushing lanes that open too easily are a warning.',role:'Rush, but feel the play. Lanes too open with the back still in: draw, so find the back. Linemen releasing: screen, so retrace.',
+ base:{...QPASS},
+ sc:[
+ {m:{RB:[[184,248],[184,244]],RG:[[212,222]]},blocks:[],
+  opts:[o('Stop and find the back on the draw',[[204,224]],1,{RB:[[184,236],[200,226]]}),o('Keep rushing the quarterback',[[186,252]],0,{RB:[[184,236],[210,190],[214,140]]}),o('Drop into coverage',[[220,170]],0,{RB:[[184,236],[210,190],[214,140]]})],
+  ex:'The guard let you go too easily and the back took a late handoff: draw. Stop your rush and find the back.'},
+ {m:{RB:[[200,240],[246,226]],RG:[[214,216],[250,202]],C:[[200,216],[232,206]]},blocks:[],
+  opts:[o('Retrace and chase the screen',[[234,224]],1,{BALL:[[246,226]]}),o('Keep rushing the quarterback',[[186,248]],0,{BALL:[[246,226]],RB:[[262,212],[268,160],[270,100]]}),o('Stop at the line',[[222,200]],0,{BALL:[[246,226]],RB:[[262,212],[268,160],[270,100]]})],
+  ex:'The linemen released downfield and the back slipped out behind them: screen. Turn around and chase it.'}
+ ]}
+});
+SYS.te1={name:'Tight end',pos:'te',form:{QB:[180,228],RB:[180,262]},plays:[{k:'teoz'},{k:'tearc'},{k:'testk'},{k:'tesm'},{k:'techp'}]};
+SYS.ol1={name:'Offensive line',pos:'ol',form:{QB:[180,228],RB:[180,262]},plays:[{k:'olz'},{k:'olcb'},{k:'olpl'},{k:'olps'},{k:'olbz'}]};
+SYS.dl1={name:'Defensive line',def:true,front:'43',me:'T2',pos:'dl',form:{},plays:[{k:'dlr'},{k:'dlp'},{k:'dld'},{k:'dlru'},{k:'dlds'}]};
 
 const NS='http://www.w3.org/2000/svg';
 const svg=$('#field');
@@ -1220,7 +1577,7 @@ const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],[
 let opt=Object.assign({front:'43',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';
 let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
 const firstSys=p=>Object.keys(SYS).find(k=>SYS[k].pos===p);
-if(!['qb','rb','wr','lb','cb','s'].includes(curPos))curPos='rb';
+if(!['qb','rb','wr','te','ol','dl','lb','cb','s'].includes(curPos))curPos='rb';
 sys=store.get('rbSys_'+curPos,null);if(!SYS[sys]||SYS[sys].pos!==curPos)sys=firstSys(curPos);
 const gsName=()=>Object.values(SYS).filter(x=>x.pos===curPos).length>1?SYS[sys].name+': ':'';
 function setPos(p){curPos=p;sys=store.get('rbSys_'+p,null);if(!SYS[sys]||SYS[sys].pos!==p)sys=firstSys(p);cur=0;pick=null;chips();ready()}
@@ -1944,6 +2301,112 @@ SITS={rb:SIT,
  {sb:['Q3 7:00','Tied','3rd & 6','Opp 40','—'],q:'Your route is a curl. Where do you stop?',o:['At 4 yards','Past the first-down marker','At 15 yards'],a:1,w:'On third down, run your route past the sticks. A catch short of them is a punt.'},
  {sb:['Q4 1:40','Up 6','2nd & 8','Own 30','Opp TOs: 0'],q:'You catch a short pass near the sideline.',o:['Step out of bounds','Turn inside and stay in bounds','Lateral it'],a:1,w:'You\'re ahead and they have no timeouts: stay in bounds to keep the clock running.'}]};
 
+/* ---------- Stage 2 content: tight end, offensive line, defensive line ---------- */
+['te','ol','dl'].forEach(k=>POS[k].ready=1);
+FUNDS.te=[
+['Stance and start','"Same stance, run or pass."',['Three-point stance with your weight balanced so you can block or release.','Inside hand down, eyes on your target without staring at it.','First step decides the block: short and fast.']],
+['Drive block','"Low man wins."',['Short power step, then strike with your hands inside his chest.','Pad level below his; roll your hips through contact.','Keep your feet running and finish to the whistle.']],
+['Reach and seal','"Head across, then run your feet."',['Lateral step to gain ground, aim for his outside shoulder.','Get your head across his body, then turn him inside.','If he widens too fast, run him past the hole.']],
+['Combo and down blocks','"Hip to hip with your tackle."',['On a combo, help on the down lineman with your eyes on the linebacker.','Come off when the linebacker commits.','Down block: step with your inside foot, head in front, drive him down the line.']],
+['Releases','"Don\'t get held up at the line."',['Use a swim or rip to get past the end or linebacker.','Get vertical fast; a tight end held up kills the route timing.','Chip first only when the call says so, then release.']],
+['Routes vs zone and man','"Zone: sit. Man: run away."',['Against zone, find the soft spot between linebackers and face the quarterback.','Against man, break away from his leverage.','Know whether the safeties are one-high or two-high before the snap.']],
+['Catching in traffic','"Expect contact."',['Catch with your hands and tuck right away.','Turn upfield and lower your shoulder; you\'re usually bigger than the tackler.','Two hands on the ball when you\'re wrapped up.']],
+['Pass protection','"Set, punch, anchor."',['Kick-step to the edge and keep your inside hand ready.','Punch with your hands inside and stay square.','Edge rushers are faster: give ground with your feet, not your chest.']]];
+FUNDS.ol=[
+['Stance','"Same stance every snap."',['Feet shoulder-width, weight balanced so you can go forward or back.','Don\'t lean or tip run or pass with your weight.','Eyes on your target without staring at him.']],
+['First step','"Win the first step, win the block."',['Short, quick first step in the direction of your block.','Your second step lands as your hands hit.','Stay low: the lower player usually wins.']],
+['Hands','"Inside hands win."',['Strike with your thumbs up and hands inside his chest.','Lock out your arms to control him.','Hands outside his frame are holding calls.']],
+['Zone blocking','"Step together, block your area."',['Covered: block the man on you. Uncovered: help your teammate and climb.','Read the defender\'s movement and take him where he wants to go.','Hip to hip on double teams, eyes on the linebacker.']],
+['Gap blocking and pulling','"Down, double, pull."',['Down blocks: head in front, drive him down the line.','Pull flat and tight to the line of scrimmage.','Kick out the end if he stays wide; log him if he crashes.']],
+['Pass set','"Set, punch, mirror."',['Kick-step back and out; don\'t cross your feet.','Keep your weight back and your chest square to the rusher.','Punch with both hands, then mirror his moves.']],
+['Anchoring','"Sink, don\'t lean."',['Against a bull rush, drop your hips and widen your base.','Re-punch to reset your hands.','Give a little ground, then stop it.']],
+['Communication','"Five players, one brain."',['Identify the Mike before the snap so everyone knows who blocks who.','Call out twists, stunts and blitzers.','Pass off games together: your man slants away, take the looper.']]];
+FUNDS.dl=[
+['Stance and alignment','"Know your technique, own your gap."',['Your technique number tells you which shoulder you line up on.','Weight forward so your first step goes straight ahead.','Same stance on every down.']],
+['Get-off','"Move on the ball, not the count."',['Watch the ball and explode when it moves.','First step is short and low; second step gets you into the blocker.','Beat the blocker to the spot.']],
+['Hands and block destruction','"Hands inside, lock out."',['Strike first with your hands inside his chest.','Lock out your arms to see the ball.','Shed with a rip or a club, then tackle.']],
+['Reading blocks','"His head tells you the play."',['Reach block: press him and keep your gap.','Down block from the outside: get skinny and squeeze.','Pulling guard: chase flat behind him.']],
+['Double teams','"Don\'t get moved."',['Drop your hip and hold your ground.','Make two blockers stay on you so the linebackers run free.','When one leaves, shed the other.']],
+['Pass rush plan','"Have a plan and a counter."',['Pick a main move before the snap based on the set you expect.','Have one counter ready when he stops your main move.','Keep your rush lane: you can\'t let the quarterback escape.']],
+['Draws and screens','"Feel the rush; too easy is a warning."',['Lanes that open too easily mean draw.','Linemen releasing downfield mean screen: retrace.','Get your hands up when you can\'t get there.']],
+['Pursuit','"Chase it to the whistle."',['Defensive linemen make plays downfield by running.','Take the right angle: don\'t follow the same path as the ball carrier.','Strip at the ball when you arrive second.']]];
+DR.push(
+['td1','Start','Stance and release','Partner','A partner with a hand shield over you.','8 each side','Release with a swim or rip and get vertical in two steps.','te'],
+['td2','Blocking','Drive block on a bag','Partner','A partner holding a bag.','10 reps','Short power step, hands inside, roll your hips, run your feet.','te'],
+['td3','Blocking','Reach block footwork','Partner','A partner over your outside shoulder.','8 each way','Lateral step, head across, seal him in.','te'],
+['td4','Blocking','Combo with a tackle','Group','A tackle, a down lineman and a linebacker.','8 reps','Hip to hip, eyes on the linebacker, come off when he commits.','te'],
+['td5','Routes','Stick and seam on air','Partner','A quarterback throwing.','5 each route','Right depth, sit against zone, stay on the seam against one-high.','te'],
+['td6','Catching','Catch and absorb contact','Partner','A partner with a pad hits you as you catch.','10 reps','Catch, tuck, lower your shoulder.','te'],
+['td7','Pass pro','Kick-step and punch','Partner','A rusher from the edge.','8 reps','Kick-step, punch, stay square, give ground with your feet.','te'],
+['td8','Blocking','Chip and release','Partner','A rusher and a quarterback.','6 reps','Hard chip, then get to the flat on time.','te'],
+['od1','Start','Stance and first step','Solo','A line on the field.','10 each direction','Short, fast first step; second step lands with your hands.','ol'],
+['od2','Blocking','Fit and drive','Partner','A partner holding a bag.','10 reps','Hands inside, thumbs up, hips through, run your feet.','ol'],
+['od3','Zone','Zone steps on a line','Group','Linemen on a line with cones for defenders.','8 each way','Step together; covered or uncovered decides the block.','ol'],
+['od4','Zone','Combo to the linebacker','Group','Two linemen, a down lineman and a linebacker.','8 reps','Eyes on the linebacker; come off when he commits.','ol'],
+['od5','Gap','Pull and kick out','Partner','Cones for the pull path and a bag as the end.','6 each way','Pull flat, kick out if he\'s wide, log him if he crashes.','ol'],
+['od6','Pass pro','Kick-slide and punch','Partner','A partner rushing from a two-point stance.','10 reps','Don\'t cross your feet; punch with both hands.','ol'],
+['od7','Pass pro','Mirror drill','Partner','A 5-yard box with cones.','5 reps x 5 sec','Stay square and mirror him without lunging.','ol'],
+['od8','Pass pro','Twist pickup','Group','Two linemen against a tackle and end running a twist.','8 reps','Pass off the slanter, take the looper.','ol'],
+['ld1','Start','Get-off on the ball','Partner','A partner moves a ball.','10 reps','Move on the ball, short first step, low.','dl'],
+['ld2','Hands','Strike and lock out','Partner','A partner with a bag.','10 reps','Hands inside, lock out, eyes on the ball.','dl'],
+['ld3','Run','Read the block','Partner','A partner shows a reach, down block or pull.','10 reps','React to his head: press, squeeze or chase.','dl'],
+['ld4','Run','Hold the double team','Group','Two blockers on you.','6 reps','Drop your hip and hold your ground.','dl'],
+['ld5','Run','Shed and tackle','Partner','A blocker and a ball carrier.','8 reps','Lock out, find the ball, shed and tackle.','dl'],
+['ld6','Pass rush','Rush moves on a bag','Solo','A bag or a partner.','5 each move','Swim, rip, club and bull rush; finish to the quarterback spot.','dl'],
+['ld7','Pass rush','Main move and counter','Partner','A blocker in a pass set.','8 reps','Pick a main move, counter when he stops it.','dl'],
+['ld8','Pursuit','Pursuit angles','Group','A ball carrier running the sideline.','6 reps','Take an angle ahead of the ball, don\'t follow it.','dl']);
+DRL.te=['td1','td2','td3','td4','td5','td6','td7','td8'];DRL.ol=['od1','od2','od3','od4','od5','od6','od7','od8'];DRL.dl=['ld1','ld2','ld3','ld4','ld5','ld6','ld7','ld8'];
+PLANS.te=[['Stance and blocking','Start, drive and reach blocks',[['Stance and drive block',['td1','td2']],['Reach and seal',['td3','td2']],['Simulator: outside zone',['td3']]]],
+['Combo and protection','Working with the tackle',[['Combo blocks',['td4','td2']],['Pass protection',['td7','td8']],['Simulator: chip and release',['td8']]]],
+['Routes','Stick, seam and catching in traffic',[['Routes on air',['td5','td1']],['Catching in traffic',['td6','td5']],['Simulator: stick and seam',['td5']]]],
+['Game ready','Mixing it all',[['Run game',['td3','td4']],['Pass game',['td5','td8','td6']],['Simulator: mixed with the clock',['td1']]]]];
+PLANS.ol=[['Stance and first step','The foundation',[['Stance and first step',['od1','od2']],['Hands',['od2','od1']],['Simulator: inside zone',['od1']]]],
+['Zone blocking','Covered, uncovered and combos',[['Zone steps',['od3','od1']],['Combo to the linebacker',['od4','od3']],['Simulator: combo blocks',['od4']]]],
+['Gap blocking and pass sets','Pulls and protection',[['Pull and kick out',['od5','od2']],['Kick-slide and punch',['od6','od7']],['Simulator: counter and twist',['od5']]]],
+['Game ready','Protection games and full sessions',[['Twists and blitzes',['od8','od6']],['Run game',['od3','od4','od5']],['Simulator: mixed with the clock',['od7']]]]];
+PLANS.dl=[['Get-off and hands','Stance, get-off, strike',[['Get-off',['ld1','ld2']],['Strike and lock out',['ld2','ld1']],['Simulator: read the blocker',['ld1']]]],
+['Run defense','Reading blocks and double teams',[['Read the block',['ld3','ld2']],['Double teams',['ld4','ld5']],['Simulator: double team',['ld4']]]],
+['Pass rush','Moves and counters',[['Rush moves',['ld6','ld1']],['Main move and counter',['ld7','ld6']],['Simulator: beat the set',['ld7']]]],
+['Game ready','Draws, screens and pursuit',[['Pursuit',['ld8','ld5']],['Full session',['ld1','ld3','ld7']],['Simulator: mixed with the clock',['ld8']]]]];
+QZ.te=[['On outside zone, the end widens hard so you can\'t reach him. You…',['Keep trying to reach him','Run him past the hole so the back cuts inside','Let him go'],1,'Take him where he wants to go; the back reads your block.'],
+['On a stick route, the linebacker walls you off inside. You…',['Sit inside anyway','Turn out, away from him','Run deep'],1,'Break away from the defender.'],
+['Two safeties split wide (Cover 2). On the seam, you…',['Stay outside on the seam','Split the safeties up the middle','Stop at 5 yards'],1,'The middle of the field is open between two-high safeties.'],
+['On a combo block, when do you come off to the linebacker?',['Right at the snap','When the linebacker commits to your side','Never'],1,'Eyes on the linebacker; leave when he commits.'],
+['What does a chip block do?',['Blocks the end for the whole play','Slows the rusher to help the tackle before you release','Fakes a run'],1,'A quick hit on the rusher, then you\'re a receiver.'],
+['On a zone read keep, who does the tight end usually arc to?',['The end being read','The force defender outside it','The deep safety'],1,'The read end is left alone; you block the next defender outside.'],
+['Good drive-block technique starts with…',['A big first step','A short power step and hands inside','Reaching with your arms'],1,'Short step, strike inside, roll your hips.'],
+['When you\'re wrapped up after a catch, you…',['Switch hands','Cover the ball with two hands','Spin'],1,'Two hands on the ball in traffic.']];
+QZ.ol=[['On inside zone, a defender lines up on you. You are…',['Uncovered','Covered: block the man on you','Pulling'],1,'Covered means a defender is on you.'],
+['You\'re uncovered on inside zone. You…',['Stand still','Help on the down lineman, then climb to the linebacker','Pull outside'],1,'Uncovered linemen double-team and climb.'],
+['On a counter pull, the end crashes hard inside. You…',['Kick him out anyway','Log him inside and the back bounces','Ignore him'],1,'If you can\'t kick him out, turn him in.'],
+['Your tackle slants away and the end loops into your gap. You…',['Chase the tackle','Pass him off and take the looper','Help the center'],1,'Pass off twists to keep the lanes closed.'],
+['Against a bull rush, you…',['Lean forward','Sink your hips and anchor','Turn and run'],1,'Lower hips and a wider base stop power.'],
+['Why does the line identify the Mike before the snap?',['To decide the snap count','So everyone knows who blocks who','To call a timeout'],1,'Protections and run schemes are built off the Mike.'],
+['In a pass set, you should never…',['Punch','Cross your feet','Keep your chest square'],1,'Crossing your feet ruins your balance.'],
+['Where should your hands be?',['Outside his shoulders','Inside his chest, thumbs up','On his helmet'],1,'Inside hands control the defender and avoid holding.']];
+QZ.dl=[['The guard steps outside to reach you. You…',['Spin inside','Press him and keep your gap','Rush upfield'],1,'Don\'t let him get his head across; keep your gap.'],
+['The tackle blocks down on you. You…',['Fight back outside','Get skinny and squeeze down the line','Stop'],1,'Close the hole the puller is aiming for.'],
+['The guard pulls away from you. You…',['Rush the quarterback','Chase flat down the line behind him','Hold your spot'],1,'Follow the puller and chase from behind.'],
+['Against a double team, you…',['Spin out','Drop your hip and hold your ground','Back up'],1,'Holding your spot keeps the linebackers free.'],
+['The guard oversets outside on a pass. You…',['Speed rush outside','Counter inside','Stop rushing'],1,'Attack the space he gave you.'],
+['The rush lane opens too easily and the back is still in. Think…',['Play-action','Draw','Screen'],1,'Easy lanes with the back in usually mean draw.'],
+['The linemen release downfield. Think…',['Draw','Screen','Run'],1,'Retrace and chase the screen.'],
+['What wins at the snap?',['Moving on the snap count','Moving on the ball','Waiting for the blocker'],1,'Watch the ball, not the quarterback\'s cadence.']];
+VIDS.te=[['Blocking',[['UiYHR608jD0','George Kittle\'s tight end drills','NFL · footwork, blocking, catching and yards after the catch'],['WcKB2byUGGw','LSU tight end zone blocking drills','Zone blocking progression, start to finish'],['RAeMxldRf0k','Tight end and tackle combo blocks','University of Michigan tight ends coach']]],
+ ['Routes and the game',[['SPDIbCDdN8Y','George Kittle on routes, motion and run blocking','NFL Film Session'],['_5IUxo684eE','Tight end drills','Will Bryant, Texas State'],['raZtR3wm5Eg','Tight end drills and technique','Sean Lampkin, Newberry']]]];
+VIDS.ol=[['Pass protection',[['RHF2k6WdSdg','How to teach pass protection sets','Doug Marrone, New Orleans Saints'],['yJj4Ecx02mU','Everyday pass protection drills','Christopher Browne, Arkansas'],['YrX6KhMI5CM','3 daily drills for pass protectors','Ramon Chinyoung Sr., Dallas Cowboys'],['Pz5WyZbz3J0','3 ways to drill hands in pass protection','Coach Allen']]],
+ ['Run blocking',[['O-AK4tTa1bQ','Inside zone footwork','Offensive line drills at home'],['ETz_viOw4ZM','3 drills for double-team blocks','Marty Costello, Winnipeg Blue Bombers'],['Czmy79mXBcg','Zone block unison drill','USA Football · Northwestern'],['h2pJNA1hTbI','Two step, two count','Run blocking fundamentals']]]];
+VIDS.dl=[['Get-off and hands',[['XCbRpIRjVEU','Defensive line get-off drill','Roosevelt Maggitt Jr., FAU'],['U3w9GuypQgU','Ball get-off drills','Corey Burns, Fordham'],['vq-XASnTWGA','Maxx Crosby\'s pass rush drills','Get-off, hands, the edge and the spin']]],
+ ['Pass rush',[['i65JcZlZa9U','Pass rush drills','Winston DeLattibourde III, Arizona Cardinals'],['bTW8vnlkolU','Pass rush moves, drills and film','Randy Wright, Lake Forest College'],['wogfE9lj8Qw','Pass rush hoop drills','Ryan Arnold, Pleasant Valley HS']]],
+ ['Run defense',[['yWYpe9HkSNA','4 drills to get off blocks','Chuka Ndulue, Los Angeles Chargers'],['Cc3j5K6sIQs','Coaching block destruction','Randy Wright, Lake Forest College'],['etmpTJg8Ijk','Read and react vs run blocks','Mike Isom, Central Arkansas']]]];
+SITS.te=[{sb:['Q4 0:40','Down 3','3rd & 4','Opp 30','Your TOs: 1'],q:'You run a stick route on third down. Where do you sit?',o:['At 3 yards','Past the first-down marker','At 15 yards'],a:1,w:'Sit past the sticks. A catch short of them brings up fourth down.'},
+ {sb:['Q4 1:50','Up 4','2nd & 6','Own 40','Opp TOs: 0'],q:'You catch a pass near the sideline.',o:['Step out of bounds','Stay in bounds','Lateral it'],a:1,w:'You\'re ahead and they have no timeouts: stay in bounds and keep the clock running.'},
+ {sb:['Q2 5:00','Tied','4th & 1','Opp 35','—'],q:'Short-yardage run behind you.',o:['Block high and wide','Stay low and drive your man','Release for a pass'],a:1,w:'Short yardage is won by pad level. Get under him and move him.'}];
+SITS.ol=[{sb:['Q4 0:50','Down 2','1st & 10','Opp 40','Your TOs: 0'],q:'A completion in bounds, clock running.',o:['Walk back slowly','Sprint to the line and set for the spike','Huddle up'],a:1,w:'No timeouts: everyone sprints to the line so the quarterback can spike it.'},
+ {sb:['Q3 8:00','Up 7','3rd & 2','Own 45','—'],q:'Before the snap, the defense shifts and shows a blitz.',o:['Ignore it','Make the line call and identify the new Mike','Call timeout'],a:1,w:'A new front means a new Mike. Make the call so everyone blocks the right player.'},
+ {sb:['Q4 2:00','Up 3','3rd & 5','Own 30','Opp TOs: 1'],q:'The defensive end jumps offside and hits you.',o:['Shove him back','Stay calm and let the official call it','Leave the field'],a:1,w:'Don\'t retaliate: it would offset the penalty. Let the official throw the flag.'}];
+
+
 /* ---------- Hub ---------- */
 const HUBT=['Practice','Role','Skills','Drills','Plan','Quiz','Videos'];
 if(!POS[curHub])curHub='rb';
@@ -2030,6 +2493,7 @@ $('#las').addEventListener('click',e=>{const b=e.target.closest('.asg');if(!b)re
 $('#lpr').addEventListener('click',e=>{const b=e.target.closest('.try');if(!b)return;const p=b.dataset.p,E=LIB[LCUR];if(SYS[E.sys].pos===p)openPractice(p,E.sys,SYS[E.sys].plays.findIndex(v=>v.k===E.k));else openPractice(p)});
 llist();
 
+LIB.forEach(e=>{if(e.side==='Offense'){if(!e.pr.includes('ol'))e.pr.push('ol');if(/zone|Power|Counter|Iso|Toss|read|Play-action/i.test(e.t)&&!e.pr.includes('te'))e.pr.push('te')}else if(!e.pr.includes('dl'))e.pr.push('dl')});
 /* ---------- IQ quiz ---------- */
 let iqi=0,iqs=0;
 function iq(){const b=$('#iqbox');if(iqi>=QIQ.length){b.innerHTML=`<p class="qt">${iqs} / ${QIQ.length}</p><p>${iqs>=11?'Strong football IQ.':'Review Coverages and Plays & reads, then go again.'}</p><button class="go" id="iqr">Start over</button>`;$('#iqr').onclick=()=>{iqi=0;iqs=0;iq()};return}
