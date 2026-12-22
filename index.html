@@ -321,6 +321,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <ol>
 <li><b>Pick a group and a play</b> from the chips at the top. <b>Mixed</b> shuffles every play in the group.</li>
 <li><b>Read the card above the field:</b> the play, the defense or the coverage call, <b>Watch</b> (your key) and <b>Your job</b>.</li>
+<li><b>See the play call.</b> On offense, dashed gold lines show every route before the snap (your own is brighter), with route names on pass concepts. They clear at the snap. Turn them off in Options → Pre-snap routes.</li>
 <li><b>Find yourself on the field.</b> You're the solid gold player. The player with the <b>dashed gold ring</b> is the one to watch. Circles are offense; letters are defense.</li>
 <li><b>Tap Snap.</b> Everyone moves. Keep your eyes on your key.</li>
 <li><b>Pick your choice.</b> The play finishes and you get the right answer and why.</li>
@@ -1745,7 +1746,8 @@ function covGen(C){
    const d=near(end);return o(op.t,p,0,{[d]:[[end[0]+3,end[1]+2]],BALL:[end]})});
   sc.push({cov:c,df,m,blocks:C.me==='QB'?RUSH4:[],opts,ex:`${K.n}. ${T.ex}`});
  }
- return {type:'Pass',name:C.name,me:C.me,key:C.key,read:C.read,role:C.role,form:C.form,base:C.base,sc,cv:C.tab,copts:C.opts.map(x=>x.t)};
+ const rn=C.me==='QB'?Object.fromEntries(C.opts.filter(x=>x.r).map(x=>[x.r,x.t.replace(/^Throw (the )?/,'').replace(/^hot to the slot/,'hot route').replace(/^Check down to the back/,'check-down').replace(/ to the left$/,'').replace(/^it away$/,'')])):{};
+ return {type:'Pass',name:C.name,me:C.me,key:C.key,read:C.read,role:C.role,form:C.form,base:C.base,sc,cv:C.tab,copts:C.opts.map(x=>x.t),rn};
 }
 const FQ={QB:[180,236],RB:[206,236]},FQH={...FQ,H:[298,208]};
 const CONC={
@@ -2221,9 +2223,9 @@ const Mm=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,v.map(Mp)])
 const dpos=(f,id)=>FR[f].p[id]||BASE[id];
 const boxN=f=>DIDS.filter(id=>{const p=dpos(f,id);return p[0]>=88&&p[0]<=300&&p[1]>=130&&p[1]<200}).length;
 const shell=f=>dpos(f,'F')[1]<110&&dpos(f,'$')[1]<110?2:1;
-const LEVELS={beg:{n:'Beginner',d:'Slow speed, plays always go right, no clock or extra questions. Best for learning a new play.',v:{speed:'1.6',dir:'R',pre:'off',clock:'off',blocks:'on',key:'on'}},
- game:{n:'Game ready',d:'Normal speed, either direction, pre-snap questions and a 3-second clock.',v:{speed:'1',dir:'X',pre:'on',clock:'3',blocks:'on',key:'on'}},
- exp:{n:'Expert',d:'Fast, 2-second clock, no key ring and no blocking lines: find everything yourself, like a game.',v:{speed:'0.6',dir:'X',pre:'on',clock:'2',blocks:'off',key:'off'}}};
+const LEVELS={beg:{n:'Beginner',d:'Slow speed, plays always go right, no clock or extra questions. Best for learning a new play.',v:{speed:'1.6',dir:'R',pre:'off',clock:'off',blocks:'on',key:'on',routes:'on'}},
+ game:{n:'Game ready',d:'Normal speed, either direction, pre-snap questions and a 3-second clock.',v:{speed:'1',dir:'X',pre:'on',clock:'3',blocks:'on',key:'on',routes:'on'}},
+ exp:{n:'Expert',d:'Fast, 2-second clock, no key ring, no blocking lines and no pre-snap routes: find everything yourself, like a game.',v:{speed:'0.6',dir:'X',pre:'on',clock:'2',blocks:'off',key:'off',routes:'off'}}};
 function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const OPTD={front:'Which defensive front lines up against you on running back plays. Random mixes them. Defensive positions always use their own front.',
  dir:'Which way the play goes. Random flips plays left or right so you learn both sides.',
@@ -2232,9 +2234,10 @@ const OPTD={front:'Which defensive front lines up against you on running back pl
  clock:'Gives you 3 or 2 seconds to choose after the play stops. Builds game speed.',
  blocks:'Shows white lines between blockers and the players they block.',
  key:'Shows the dashed gold ring on the player to watch. Turn it off to find your key yourself.',
+ routes:'On offense, shows the play call before the snap: every route (and the ball carrier\'s path on runs). The lines clear at the snap.',
  cov:'For coverage reps: pick one coverage to drill, or Mixed for all of them.'};
-const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
-let opt=Object.assign({sit:'off',cov:'rand',front:'rand',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';opt.sit='off';if(!store.get('rbFrontR',0)){opt.front='rand';store.set('rbFrontR',1);store.set('rbOpt',opt)}
+const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['routes','Pre-snap routes',[['on','On'],['off','Off']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
+let opt=Object.assign({routes:'on',sit:'off',cov:'rand',front:'rand',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';opt.sit='off';if(!store.get('rbFrontR',0)){opt.front='rand';store.set('rbFrontR',1);store.set('rbOpt',opt)}
 let rev=false,pI=0;
 let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
 const firstSys=p=>Object.keys(SYS).find(k=>SYS[k].pos===p);
@@ -2264,8 +2267,15 @@ function draw(){
   els[id]=g;
  }
  _car=null;if(ballMode()){carBall();_car='QB'}
- place();
+ place();preRoutes();
 }
+function preRoutes(){window._pre&&window._pre.remove();window._pre=null;if(opt.routes==='off'||SYS[sys].def)return;
+ const g=mk('g',{class:'preroutes'});window._pre=g;svg.insertBefore(g,svg.children[1]||null);
+ if(!svg.querySelector('#rarr')){const d=mk('defs',{});const m=mk('marker',{id:'rarr',viewBox:'0 0 8 8',refX:6,refY:4,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},d);mk('path',{d:'M0,0 L8,4 L0,8 z',fill:'#f0dfa0'},m);svg.insertBefore(d,svg.firstChild)}
+ const ids=['WR1','WR2','H','Y','TE','RB'].concat(ballMode()==='run'&&P.me!=='QB'?[]:[]);
+ for(const id of ids){const mv=P.base[id];if(!mv||!pos[id])continue;const pts=[pos[id],...mv.map(Mp)];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(L<14)continue;
+  const isMe=id===P.me;mk('polyline',{points:pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:isMe?'#d4af37':'#f0dfa0','stroke-opacity':isMe?.95:.7,'stroke-width':isMe?2.4:1.8,'stroke-dasharray':'5 4','stroke-linecap':'round','marker-end':'url(#rarr)'},g);
+  const nm=(P.rn&&P.rn[id])||'';if(nm){const e=pts[pts.length-1],t=mk('text',{x:Math.min(340,Math.max(20,e[0])),y:e[1]-8,'text-anchor':'middle',fill:'#f0dfa0','font-size':9,'font-weight':700,'font-family':'Barlow Condensed,sans-serif',stroke:'#14492a','stroke-width':3,'paint-order':'stroke'},g);t.textContent=nm}}}
 function figure(mk,g,id,P){
  const me=id===P.me,off=OFF.includes(id);
  if(id===P.key&&opt.key==='on')mk('circle',{r:12.5,fill:'none',stroke:'#f0dfa0','stroke-width':2,'stroke-dasharray':'3 3'},g);
@@ -2348,7 +2358,7 @@ function preSnap(){
  };
 }
 function snap(){
- if(busy)return;busy=true;window._bx.innerHTML='';stage('<p class="fb">Ball is snapped… watch your key.</p>');
+ if(busy)return;busy=true;window._bx.innerHTML='';if(window._pre){window._pre.remove();window._pre=null}stage('<p class="fb">Ball is snapped… watch your key.</p>');
  const flow={};if(!sc.fr)for(const d of DIDS)if(FR[fr].p[d]&&!(sc.df&&sc.df[d]))flow[d]=[BASE[d]];
  if(ballMode()){const c=snapCar();_car=c==='QB'?'QB':{to:c}}const st0={};for(const id in pos)st0[id]=[...pos[id]];
  tween(Mm({...flow,...P.base,...sc.m}),1500,()=>{
