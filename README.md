@@ -13,6 +13,7 @@ An interactive football training app for every position. It's a single HTML page
   - **Role, Skills, Drills, Plan and Quiz.**
   - **Videos:** narrated play breakdowns and coaching clips.
 - **Coming next:** special teams (stage 3). It already has a role guide.
+- **Coverage engine:** pass concepts (curl-flat, smash, four verticals, mesh, stick, flood, plus receiver and tight end route reads) are drilled against Cover 0, 1, 2, 3, 4 and Tampa 2. The defense aligns and moves by the coverage (man defenders trail, zone defenders drop to landmarks, blitzers rush), and the right read changes with it. Pick a coverage under Options, or leave it mixed.
 - **Options:** offensive direction, speed, a decision clock, pre-snap IDs, game situations, a larger-text setting and a first-visit tour.
 
 ## Hosting
