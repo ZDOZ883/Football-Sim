@@ -1724,6 +1724,59 @@ testk:{name:'Stick vs coverage',me:'TE',key:'S',read:'Man or zone, then where th
   c0:{a:1,m:{F:[[282,190],[284,180]]},ex:'Man with outside leverage and a blitz: break inside, away from him, and get your head around fast.'}}}};
 for(const [k,C] of Object.entries(CONC))PLAYS[k]=covGen(C);
 SYS.qbp.plays=[{k:'qcf'},{k:'qsm'},{k:'qfv'},{k:'qmesh'},{k:'qstk'},{k:'qfl'},{k:'qsf'},{k:'qhot'},{k:'qps'}];
+/* ---------- Defensive coverage engine: you get the call, the offense runs its concept ---------- */
+function defMoves(C,c){
+ const K=CVG[c],df={...K.df},m={},start=id=>df[id]||BASE[id],rpath=r=>[C.form[r]||BASE[r],...(C.base[r]||[])];
+ if(K.man){
+  const free=[...K.man],take=(d,r)=>{free.splice(free.indexOf(d),1);const P=rpath(r),s0=start(d),dx=Math.max(-8,Math.min(8,s0[0]-P[0][0]))*.6;m[d]=P.slice(1).map(p=>[p[0]+dx,p[1]+7])};
+  for(const [d,r] of [['C1','WR1'],['C2','WR2']])if(C.rec.includes(r))take(d,r);
+  for(const r of C.rec.filter(r=>r!=='WR1'&&r!=='WR2')){if(!free.length)break;const p=rpath(r)[0];const d=free.slice().sort((a,b)=>Math.abs(start(a)[0]-p[0])-Math.abs(start(b)[0]-p[0]))[0];take(d,r)}
+  for(const [d,p] of Object.entries({...(K.deep||{}),...(K.rob||{})}))m[d]=[p];
+  for(const d of [...(K.blitz||[]),...free])m[d]=[[186+(d.charCodeAt(0)%5)*4,238]];
+ } else for(const [d,p] of Object.entries(K.z))m[d]=[p];
+ return {df,m,rpath};
+}
+const DESC={qcf:{n1:'curl',v1:0,n2:'flat',r2:'H',v2:0},qsm:{n1:'hitch',v1:0,n2:'corner route',r2:'H',v2:1},qfv:{n1:'go',v1:1,n2:'seam',r2:'H',v2:1},
+ qstk:{n1:'fade',v1:1,n2:'flat',r2:'H',v2:0},qfl:{n1:'go',v1:1,n2:'deep out',r2:'H',v2:0},qmesh:{n1:'corner route',v1:1,n2:'shallow cross',r2:'TE',v2:0}};
+const DROLE={
+ C2:{name:'Corner',key:'WR2',read:'The call first, then #1 (the outside receiver) and #2 (the next receiver inside).',role:'Know your job in the call: man, deep third, flat (Cover 2) or deep quarter. Then react to the routes in your area.',
+  opts:['Stay deep over the top','Drive on the short route in front of you','Sink under the route behind you','Run with your man'],
+  rule(c,D,P,end){const man=c==='c0'||c==='c1';
+   if(man)return {a:3,open:'WR2',ex:`Man: #1 is yours wherever he goes. He ran a ${D.n1}: stay on him.${c==='c0'?' Nobody is deep behind you, so don\'t give up anything over the top.':' The free safety is deep in the middle, so you can play with outside leverage.'}`};
+   if(c==='c3'){const deep=D.v1||D.n2==='corner route';return deep?{a:0,open:D.v1?'WR2':D.r2,ex:`You own the deep outside third. The ${D.v1?D.n1:D.n2} is threatening it: stay on top. Nothing gets behind you in Cover 3.`}:{a:1,open:'WR2',to:end('WR2'),ex:`Nothing threatens your deep third, so drive on the ${D.n1} in front of you.`}}
+   if(c==='c2'||c==='t2'){const fl=/flat/.test(D.n2);return fl?{a:1,open:D.r2,to:end(D.r2),ex:`You're the flat defender. #2 went to the ${D.n2}: squat on it. The deep safety has #1 over the top.`}:{a:2,open:D.v2?D.r2:'WR2',ex:`Nothing came to the flat, so sink under the ${D.v2?D.n2:D.n1} behind you. The deep-half safety is over the top.`}}
+   return D.v1?{a:0,open:'WR2',ex:`Quarters: you're deep over #1. He ran a ${D.n1}: stay on top of it.`}:{a:1,open:'WR2',to:end('WR2'),ex:`#1 ran a short ${D.n1}. Quarters corners stay over the top until he breaks, then drive on it.`}},
+  path:(a,c,R)=>[[[334,92]],[R.to||[336,170]],[[332,138]],R.trail][a]},
+ $:{name:'Safety',key:'H',read:'The call first, then #2 (the inside receiver) and #1.',role:'Know your job in the call: deep half, quarter, curl-flat or man. Then read #2 to #1.',
+  opts:['Stay deep over the top','Carry #2 up the field','Drive on the route in front of you','Run with your man'],
+  rule(c,D,P,end){if(c==='c0'||c==='c1')return {a:3,open:D.r2,ex:`Man: #2 is yours. He ran the ${D.n2}: stay on him.${c==='c0'?' There\'s no help anywhere, so stay tight.':''}`};
+   if(c==='c2'||c==='t2')return (D.v1||D.v2)?{a:0,open:D.v2?D.r2:'WR2',ex:`Deep half: the ${D.v2?D.n2:D.n1} is threatening your half. Stay deep over the top and keep everything in front of you.`}:{a:2,open:'WR2',to:end('WR2'),ex:`Nothing is going deep in your half, so drive on the ${D.n1} in front of you.`};
+   if(c==='c4')return D.v2?{a:1,open:D.r2,ex:`Quarters: you read #2. He went vertical on the ${D.n2}, so carry him.`}:D.v1?{a:0,open:'WR2',ex:`#2 stayed short (${D.n2}), so help over the top of #1's ${D.n1}.`}:{a:2,open:'WR2',to:end('WR2'),ex:`#2 stayed short and #1 ran a ${D.n1}: drive on it.`};
+   return D.v2?{a:1,open:D.r2,ex:`Cover 3: you rotated down as the curl-flat defender. #2 went vertical on the ${D.n2}, so carry him until the deep defender takes over.`}:{a:2,open:D.r2,to:end(D.r2),ex:`Cover 3: you rotated down as the curl-flat defender. #2 ran the ${D.n2} in front of you: drive on it.`}},
+  path:(a,c,R)=>[[[280,84]],[[R.p2[0],100]],[R.to||[300,176]],R.trail][a]},
+ M:{name:'Mike',key:'QB',read:'The call first, then the quarterback\'s eyes and anything crossing your face.',role:'Know your job in the call: hook zone, deep middle (Tampa 2), robber (Cover 1) or blitzer (Cover 0).',
+  opts:['Sink to your hook and wall the crossers','Run the deep middle','Sit in the middle as the robber','Blitz the A gap'],
+  rule(c){return {c0:{a:3,ex:'Cover 0: you\'re a blitzer. Get to the quarterback fast. Nobody is deep, so the pressure has to get home.'},c1:{a:2,ex:'Cover 1: you\'re the robber. Sit at about 10 yards in the middle and break on crossers and digs.'},t2:{a:1,ex:'Tampa 2: you run the deep middle between the safeties. Open up and sprint; the seam is yours.'}}[c]||{a:0,ex:`${CVG[c].n}: sink to your hook zone, wall off anything crossing your face and keep your eyes on the quarterback.`}},
+  path:a=>[[[190,164]],[[184,96]],[[186,174]],[[190,238]]][a]}};
+function dcovGen(k,me){
+ const C=CONC[k],D=DESC[k],R0=DROLE[me],sc=[];
+ for(const c of Object.keys(C.tab)){
+  const {df,m,rpath}=defMoves(C,c);delete m[me];
+  const end=r=>{const p=rpath(r);return p[p.length-1]};
+  const R=R0.rule(c,D,C,end);R.trail=(rpath(me==='$'?D.r2:'WR2').slice(1).map(p=>[p[0]+5,p[1]+7]));R.p2=end(D.r2);
+  let open=R.open,to;if(!open){const q=C.opts[C.tab[c].a];open=q.r;to=(C.tab[c].at&&C.tab[c].at[C.tab[c].a])||q.at}else to=end(open);
+  const opts=R0.opts.map((t,i)=>{const p=R0.path(i,c,R),e=p[p.length-1];
+   if(i===R.a)return me==='M'&&i===3?o(t,p,1,{QB:[[182,250]]}):o(t,p,1,{BALL:[[e[0]-2,e[1]-2]]});
+   return o(t,p,0,{BALL:[to],[open]:[to]})});
+  sc.push({cov:c,call:CVG[c].n,df,m,blocks:[],opts,ex:`${CVG[c].n} vs ${C.name.toLowerCase()}. ${R.ex}`});
+ }
+ return {type:'Pass',name:`vs ${C.name}`,me,key:R0.key,read:R0.read,role:R0.role,form:C.form,base:C.base,sc};
+}
+for(const [me,pos,sk] of [['C2','cb','cbcov'],['$','s','scov'],['M','lb','lbcov']]){
+ const ks=Object.keys(CONC).filter(k=>k[0]==='q');
+ for(const k of ks)PLAYS['d'+me.replace('$','S')+k]=dcovGen(k,me);
+ SYS[sk]={name:'Coverage calls',def:true,front:'43',me,pos,form:{},plays:ks.map(k=>({k:'d'+me.replace('$','S')+k}))};
+}
 
 const NS='http://www.w3.org/2000/svg';
 const svg=$('#field');
