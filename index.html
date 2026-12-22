@@ -3465,14 +3465,24 @@ const LA={pos:{},els:{},tok:0,hl:[]};
 const lsvg=()=>$('#lfield');
 const lmk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||lsvg()).appendChild(e);return e};
 function lfig(id,P,hl){const g=lmk('g',{}),on=hl.includes(id),off=OFF.includes(id);
- if(off)lmk('circle',{r:on?9.5:7.5,fill:on?'#d4af37':'#22703f',stroke:'#fff','stroke-width':2.2},g);
+ if(off){lmk('circle',{r:on?9.5:7.5,fill:on?'#d4af37':'#22703f',stroke:'#fff','stroke-width':2.2},g);const lb=offLab(id,P);if(lb){const t=lmk('text',{'text-anchor':'middle',y:2.6,fill:on?'#141414':'#fff','font-family':'Barlow Condensed,sans-serif','font-weight':700,'font-size':on?8:7,'pointer-events':'none'},g);t.textContent=lb}}
  else{if(on)lmk('circle',{r:10,fill:'#d4af37',stroke:'#fff','stroke-width':2.2},g);const t=lmk('text',{'text-anchor':'middle',y:5,fill:on?'#141414':'#fff','font-family':'Barlow Condensed,sans-serif','font-weight':700,'font-size':15},g);t.textContent=DL[id]}
  return g}
 function ldraw(P,hl){const s=lsvg();s.innerHTML='';LA.pos={};LA.els={};
  lmk('rect',{x:0,y:0,width:360,height:300,fill:'#22703f'});for(let y=20;y<300;y+=40)lmk('line',{x1:0,y1:y,x2:360,y2:y,stroke:'#fff','stroke-opacity':.22,'stroke-width':1.5});
- lmk('line',{x1:0,y1:200,x2:360,y2:200,stroke:'#9fd0ff','stroke-width':2,'stroke-dasharray':'6 5','stroke-opacity':.8});LA.tr=lmk('g',{});
- for(const id of new Set(Object.keys(BASE).concat(Object.keys(P.form)))){LA.pos[id]=[...(OFF.includes(id)?(P.form[id]||BASE[id]):(P.dform[id]||dpos('43',id)))];LA.els[id]=lfig(id,P,hl)}lplace()}
-function lplace(){for(const id in LA.els)LA.els[id].setAttribute('transform',`translate(${LA.pos[id][0].toFixed(1)},${LA.pos[id][1].toFixed(1)})`)}
+ lmk('line',{x1:0,y1:200,x2:360,y2:200,stroke:'#9fd0ff','stroke-width':2,'stroke-dasharray':'6 5','stroke-opacity':.8});LA.dg=lmk('g',{});LA.tr=lmk('g',{});
+ for(const id of new Set(Object.keys(BASE).concat(Object.keys(P.form)))){LA.pos[id]=[...(OFF.includes(id)?(P.form[id]||BASE[id]):(P.dform[id]||dpos('43',id)))];LA.els[id]=lfig(id,P,hl)}LA.car=null;ldiag(P);lplace()}
+function ldiag(P){const g=LA.dg,sc0=P.sc[0],e=LIB[LCUR];if(!g)return;
+ if(!lsvg().querySelector('#larr')){const d=lmk('defs',{});const m=lmk('marker',{id:'larr',viewBox:'0 0 8 8',refX:6,refY:4,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},d);lmk('path',{d:'M0,0 L8,4 L0,8 z',fill:'#f0dfa0'},m)}
+ if(e&&e.side==='Defense'&&sc0.cov){const K=CVG[sc0.cov],Z=ZLAB[sc0.cov]||{},pts={...(K.z||{}),...(K.deep||{}),...(K.rob||{})};
+  for(const [d,p] of Object.entries(pts)){const deep=p[1]<120;lmk('ellipse',{cx:p[0],cy:p[1],rx:deep?(sc0.cov==='c4'?36:sc0.cov==='c3'?44:58):30,ry:deep?26:16,fill:'rgba(255,255,255,.10)',stroke:'#fff','stroke-opacity':.45,'stroke-width':1.2,'stroke-dasharray':'4 3'},g);const t=lmk('text',{x:Math.min(340,Math.max(22,p[0])),y:p[1]+3,'text-anchor':'middle',fill:'#fff','fill-opacity':.75,'font-size':8,'font-weight':700,'font-family':'Barlow Condensed,sans-serif'},g);t.textContent=Z[d]||''}
+  for(const [d,r] of sc0.man||[]){const a=LA.pos[d],b=LA.pos[r];if(a&&b)lmk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#fff','stroke-opacity':.55,'stroke-width':1.4,'stroke-dasharray':'4 3'},g)}
+  const lg=lmk('text',{x:6,y:294,fill:'#fff','fill-opacity':.8,'font-size':9,'font-family':'Barlow Condensed,sans-serif','font-weight':700},g);lg.textContent=K.n+(K.man?': man':': zone');return}
+ for(const id of ['WR1','WR2','H','Y','TE','RB']){const mv=P.base[id];if(!mv||!LA.pos[id])continue;const pts=[LA.pos[id],...mv];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(L<14)continue;
+  lmk('polyline',{points:pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#f0dfa0','stroke-opacity':.7,'stroke-width':1.8,'stroke-dasharray':'5 4','stroke-linecap':'round','marker-end':'url(#larr)'},g);
+  const nm=(P.rn&&P.rn[id])||'';if(nm){const q=pts[pts.length-1],t=lmk('text',{x:Math.min(340,Math.max(20,q[0])),y:q[1]-8,'text-anchor':'middle',fill:'#f0dfa0','font-size':9,'font-weight':700,'font-family':'Barlow Condensed,sans-serif',stroke:'#14492a','stroke-width':3,'paint-order':'stroke'},g);t.textContent=nm}}}
+function lplace(){if(LA.car&&LA.els.LB){if(typeof LA.car==='object'){const t=LA.car.to;if(LA.pos.QB&&LA.pos[t]&&Math.hypot(LA.pos.QB[0]-LA.pos[t][0],LA.pos.QB[1]-LA.pos[t][1])<16)LA.car=t}const k=typeof LA.car==='object'?'QB':LA.car;if(LA.pos[k])LA.pos.LB=[LA.pos[k][0]+6,LA.pos[k][1]-4]}
+ for(const id in LA.els)LA.els[id].setAttribute('transform',`translate(${LA.pos[id][0].toFixed(1)},${LA.pos[id][1].toFixed(1)})`)}
 function ltween(moves,dur){const tok=LA.tok;return new Promise(res=>{const paths={};for(const id in moves){if(!LA.pos[id])continue;const pts=[[...LA.pos[id]],...moves[id]];let L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));paths[id]={pts,L}}
  const t0=performance.now();const step=now=>{if(tok!==LA.tok)return res(false);const t=RM?1:Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
  for(const id in paths){const {pts,L}=paths[id],tot=L[L.length-1];if(!tot)continue;const d=e*tot;let i=1;while(i<L.length-1&&L[i]<d)i++;const f=(d-L[i-1])/((L[i]-L[i-1])||1);LA.pos[id]=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]}lplace();t<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
@@ -3480,10 +3490,15 @@ let LCUR=0,LHL='';
 function lres(e){const i=SYS[e.sys].plays.findIndex(v=>v.k===e.k),r=resolve(e.sys,i);if(r.sc[0].df)r.dform={...r.dform,...r.sc[0].df};return r}
 async function lplay(){const e=LIB[LCUR],P=lres(e),sc=P.sc[0],ok=sc.opts.find(x=>x.ok),tok=++LA.tok;const hl=LHL?HL[LHL]:[P.me];
  ldraw(P,hl);$('#lplay').textContent='Playing…';
+ const bm=!P.type||P.type==='Run'?'run':/Run\/Pass|RPO/.test(P.type)?'mixed':null;
+ if(bm){const g=lmk('g',{});lmk('ellipse',{rx:3.6,ry:5.4,fill:'#8b4513',stroke:'#fff','stroke-width':1.3},g);lmk('line',{x1:0,y1:-2.2,x2:0,y2:2.2,stroke:'#fff','stroke-width':1},g);LA.els.LB=g;LA.pos.LB=[...LA.pos.QB];
+  const c=P.carrier||(bm!=='run'?'QB':SYS[e.sys].def?'RB':P.me==='QB'?'QB':['RB','H','WR1','WR2'].includes(P.me)?P.me:'RB');LA.car=c==='QB'?'QB':{to:c};lplace()}
  if(!await ltween({...P.base,...sc.m},1800)||tok!==LA.tok)return;
- if(ok.d&&ok.d.BALL){const g=lmk('g',{});lmk('ellipse',{rx:3.2,ry:5,fill:'#a0522d',stroke:'#fff','stroke-width':1},g);LA.els.BALL=g;LA.pos.BALL=[...LA.pos.QB];lplace()}
+ if(LA.car&&typeof LA.car==='object')LA.car=LA.car.to;
+ if(LA.car){let D=ok.d||{};if(D.BALL&&bm!=='run'){LA.els.LB.remove();delete LA.els.LB;LA.car=null}else{let best=null,bl=24;const c={...D};if(['RB','QB','H','WR1','WR2'].includes(P.me))c[P.me]=ok.p;for(const id of ['RB','QB','H','WR1','WR2','TE']){if(!c[id]||!LA.pos[id])continue;let L=0,a=LA.pos[id];for(const q of c[id]){L+=Math.hypot(q[0]-a[0],q[1]-a[1]);a=q}if(L>bl){bl=L;best=id}}if(best)LA.car=best}}
+ if(ok.d&&ok.d.BALL&&!LA.car){const g=lmk('g',{});lmk('ellipse',{rx:3.2,ry:5,fill:'#a0522d',stroke:'#fff','stroke-width':1},g);LA.els.BALL=g;LA.pos.BALL=[...LA.pos.QB];lplace()}
  lmk('polyline',{points:[[...LA.pos[P.me]],...ok.p].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#f0dfa0','stroke-width':2.5,'stroke-dasharray':'5 4','stroke-opacity':.8},LA.tr);
- await ltween({[P.me]:ok.p,...(ok.d||{})},1700);if(tok===LA.tok)$('#lplay').textContent='▶ Play it again'}
+ {const D=LA.car&&ok.d&&ok.d.BALL?(({BALL,...r})=>r)(ok.d):(ok.d||{});await ltween({[P.me]:ok.p,...D},1700)}if(tok===LA.tok)$('#lplay').textContent='▶ Play it again'}
 function lopen(i){LCUR=i;LHL='';const e=LIB[i],P=lres(e),ks=Object.keys(e.as);
  $('#llist').hidden=true;$('#ldetail').hidden=false;
  $('#ltitle').textContent=e.t;$('#lside').textContent=e.side;$('#lwhat').textContent=e.what;$('#lread').textContent=e.read;$('#lvs').textContent=e.vs;
