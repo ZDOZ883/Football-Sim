@@ -104,7 +104,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .legend{font-size:14px;color:#cfe3d5;margin:4px 0 10px}
 </style>
 <header class="bar"><div class="wrap"><a href="#home" id="homebtn" class="homebtn">‹ Home</a><span id="bartitle">Playbook</span><button id="menubtn" class="homebtn menubtn" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
-<nav id="menu" class="menu" hidden aria-label="All sections"><div class="wrap"><div class="mhead"><b>Sections</b><button id="menuclose" class="homebtn">Close</button></div><div id="mlist"></div><div class="mset"><button id="tourbtn">How it works</button><button id="lgbtn" aria-live="polite">Text size: standard</button></div></div></nav>
+<nav id="menu" class="menu" hidden aria-label="All sections"><div class="wrap"><div class="mhead"><b>Sections</b><button id="menuclose" class="homebtn">Close</button></div><div id="mlist"></div><div class="mset"><button id="helpbtn">How to use</button><button id="tourbtn">Welcome tour</button><button id="lgbtn" aria-live="polite">Text size: standard</button></div></div></nav>
 
 <style>
 .homehero{background:var(--turf);color:#fff;padding:34px 0 30px}
@@ -128,7 +128,8 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .tile.big .go{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px}
 @media(max-width:600px){.tile.big{grid-template-columns:minmax(0,1fr)}.tile.big .art{display:none}.tile.big .go{margin-top:10px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;border-left-width:5px}.tile b{font-size:21px}.tile span{font-size:14px}.tile small{margin-top:8px}}
 </style>
-<div id="tour" class="tour" role="dialog" aria-modal="true" aria-labelledby="tourT" hidden><div class="tbox"><small id="tourStep"></small><h2 id="tourT"></h2><div id="tourA"></div><p id="tourD"></p><div class="dots" aria-hidden="true" id="tourDots"></div><div class="tbtns"><button class="ghost" id="tourBack">Back</button><button class="go" id="tourNext">Next</button><button class="go" id="tourGo" hidden>See how plays work</button><button class="ghost" id="tourSkip" hidden>Pick my position</button><button class="ghost" id="tourSkip2">Skip</button></div></div></div>
+<div id="walk" class="walk" role="dialog" aria-modal="true" aria-labelledby="wT" hidden><div id="wspot"></div><div id="wbox"><small id="wStep"></small><h3 id="wT"></h3><p id="wD"></p><div class="tbtns"><button class="ghost" id="wBack">Back</button><button class="go" id="wNext">Next</button><button class="ghost" id="wSkip">Skip</button></div></div></div>
+<div id="tour" class="tour" role="dialog" aria-modal="true" aria-labelledby="tourT" hidden><div class="tbox"><small id="tourStep"></small><h2 id="tourT"></h2><div id="tourA"></div><p id="tourD"></p><div class="dots" aria-hidden="true" id="tourDots"></div><div class="tbtns"><button class="ghost" id="tourBack">Back</button><button class="go" id="tourNext">Next</button><button class="go" id="tourGo" hidden>Walk me through Practice</button><button class="ghost" id="tourSkip" hidden>Explore on my own</button><button class="ghost" id="tourSkip2">Skip</button></div></div></div>
 <section class="view" id="glossary"><div class="wrap">
 <h2>Glossary</h2>
 <p class="lede">Football words used in this playbook, in plain language.</p>
@@ -279,6 +280,78 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .cov dt{font-weight:700;font-size:13px;color:var(--mute);padding-top:2px}.cov dd{margin:0}
 .cov .two{gap:12px;margin-top:10px}
 </style>
+<section class="view" id="help"><div class="wrap" style="max-width:760px">
+<h2>How to use this app</h2>
+<p class="lede">Everything in one place: getting around, practicing, every setting, and how your progress is saved. Tap a section to open it.</p>
+<div class="hbtns"><button class="go" id="hTour">Replay the welcome tour</button><button class="ghost" id="hWalk">Walk me through Practice</button></div>
+
+<details class="hsec" open><summary>1. Getting around</summary>
+<ul>
+<li><b>Home</b> has two parts: <b>Pick your position</b> (your own training) and <b>Football IQ</b> (how football works for everyone).</li>
+<li><b>Menu</b> (top right) lists every position and section. It's the fastest way to jump anywhere.</li>
+<li><b>‹ Home</b> (top left) always brings you back.</li>
+<li>Sections marked <b>Coming soon</b> show the role guide only for now.</li>
+</ul></details>
+
+<details class="hsec"><summary>2. Your position's tabs</summary>
+<p>Open a position from Home or the Menu. Each position has the same tabs, left to right:</p>
+<dl class="roledl">
+<dt>Practice</dt><dd>The simulator. You read a live play and choose what to do. This is the core of the app.</dd>
+<dt>Role</dt><dd>Where you line up, who you watch, and your job on runs and passes.</dd>
+<dt>Skills</dt><dd>The fundamentals, one card each, with a short cue to remember.</dd>
+<dt>Drills</dt><dd>Drills you can do on a field. Filter by category, then tap a drill for setup, reps and coaching points.</dd>
+<dt>Plan</dt><dd>A week-by-week program, three sessions a week. Tick sessions off as you go; your progress bar fills up.</dd>
+<dt>Quiz</dt><dd>Quick questions on your position's reads and rules.</dd>
+<dt>Videos</dt><dd><b>Play breakdowns</b> are narrated animations of the simulator plays; <b>Coaching videos</b> are free YouTube clips that load only when you tap them.</dd>
+</dl></details>
+
+<details class="hsec"><summary>3. How a Practice rep works</summary>
+<ol>
+<li><b>Pick a group and a play</b> from the chips at the top. <b>Mixed</b> shuffles every play in the group.</li>
+<li><b>Read the card above the field:</b> the play, the defense or the coverage call, <b>Watch</b> (your key) and <b>Your job</b>.</li>
+<li><b>Find yourself on the field.</b> You're the solid gold player. The player with the <b>dashed gold ring</b> is the one to watch. Circles are offense; letters are defense.</li>
+<li><b>Tap Snap.</b> Everyone moves. Keep your eyes on your key.</li>
+<li><b>Pick your choice.</b> The play finishes and you get the right answer and why.</li>
+<li><b>Tap Next rep.</b> Each play has several looks, so the same play can need a different answer.</li>
+</ol>
+<p>Your correct answers, reps and streak show under the field. <b>Accuracy by play</b> (below Options) shows where you're strong and weak.</p></details>
+
+<details class="hsec"><summary>4. Every Practice option explained</summary>
+<p>Open <b>Options</b> under the field. Settings save automatically and apply to every position.</p>
+<dl class="roledl" id="hopts"></dl>
+<p><b>Suggested progression:</b> start with the defaults. When you're getting most reps right, turn on <b>Pre-snap ID</b>, then set <b>Direction</b> to Random, then add a <b>Decision clock</b>. Turn <b>Key ring</b> off last; in a game nobody circles your key for you.</p></details>
+
+<details class="hsec"><summary>5. Coverage reps (the defense decides)</summary>
+<p>On offense, the play is set, but the <b>defense picks the coverage</b>: Cover 0, 1, 2, 3, 4 or Tampa 2. The same concept needs a different answer against each one.</p>
+<ul>
+<li><b>Quarterback:</b> Practice → <b>Pass game</b>. Curl-flat, smash, four verticals, mesh, stick and flood each have one look per coverage.</li>
+<li><b>Receiver and tight end:</b> the plays ending in "vs coverage". Against zone, sit down in the window. Against man, break away from the defender.</li>
+<li><b>Corner, safety and linebacker:</b> the <b>Coverage calls</b> group. You get the call before the snap ("Call: Cover 3"); the offense runs a random concept, and your job comes from the call plus the routes.</li>
+<li><b>Drill one coverage:</b> Options → <b>Coverage</b> → pick it. Set it back to <b>Mixed</b> for game-like variety.</li>
+<li>With <b>Pre-snap ID</b> on, offensive coverage reps ask "one-high or two-high?" before the snap. That's the first clue to the coverage.</li>
+</ul>
+<p>To study it first, open <b>Coverages</b> (each card lists which throw beats it) and <b>Plays & reads</b> (each concept lists its answer against every coverage).</p></details>
+
+<details class="hsec"><summary>6. Football IQ sections</summary>
+<dl class="roledl">
+<dt>Plays & reads</dt><dd>Animated plays for the whole team. Tap <b>Play</b> to watch, tap a position to highlight its job, and use <b>Practice as…</b> to jump straight into reps.</dd>
+<dt>Coverages</dt><dd>Man vs zone and each coverage, with a diagram, weak spots and what beats it.</dd>
+<dt>Fronts & fits</dt><dd>Defensive fronts and run fits. <b>Try it</b> sets that front in the simulator.</dd>
+<dt>Formations, Gaps & reads, Glossary</dt><dd>Reference pages. Use the Glossary whenever a word is new.</dd>
+<dt>IQ quiz</dt><dd>Mixed questions from every part of the game.</dd>
+</dl></details>
+
+<details class="hsec"><summary>7. Progress, settings and starting over</summary>
+<ul>
+<li><b>Everything saves on this device</b> in this browser: scores, plan ticks, your last position and your settings. There's no account, so a different phone or browser starts fresh.</li>
+<li><b>Text size:</b> Menu → <b>Text size</b> switches between standard and large.</li>
+<li><b>Reset your scores:</b> Practice → Options → <b>Reset stats</b>. Plan ticks and settings stay.</li>
+<li><b>Start completely over:</b> clear this site's data in your browser settings. That removes everything, including plan ticks.</li>
+<li><b>Videos won't play?</b> They need an internet connection; everything else works offline once the page has loaded.</li>
+</ul></details>
+<div class="hbtns"><a class="ghost hlink" href="#home">‹ Back to Home</a></div>
+</div></section>
+
 <section class="view" id="coverages"><div class="wrap">
 <h2>Coverages</h2>
 <p class="lede">Man and zone, Cover 0 to Cover 4 and Tampa 2: who covers what, and how the offense attacks it.</p>
@@ -486,6 +559,15 @@ button:hover{border-color:#3a414d}
 .homehero{display:none}
 </style>
 <style id="a11y">
+.walk{position:fixed;inset:0;z-index:60}
+#wspot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(8,9,12,.78);outline:2px solid #f5b700;pointer-events:none;transition:all .25s}
+#wbox{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:#17191f;border:1px solid #f5b700;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#wbox h3{margin:2px 0 6px;font-size:19px}#wbox p{margin:0 0 12px;line-height:1.45}#wbox small{color:#f5b700;font-weight:700}
+.orow .ohelp{grid-column:1/-1}.ohelp{display:block;flex-basis:100%;color:var(--mute);font-size:13px;margin:4px 0 2px;line-height:1.35}
+.hsec{background:var(--card,#17191f);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 16px;margin:10px 0}
+.hsec summary{font-weight:700;font-size:18px;cursor:pointer}.hsec li{margin:6px 0;line-height:1.45}.hsec p{line-height:1.5}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.hlink{text-decoration:none;display:inline-block;padding:10px 16px}
+
 .pgrp h4{margin:14px 0 8px;font-size:13px;color:var(--mute);font-weight:700}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .ptile{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:84px}
@@ -1798,6 +1880,15 @@ const Mm=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,v.map(Mp)])
 const dpos=(f,id)=>FR[f].p[id]||BASE[id];
 const boxN=f=>DIDS.filter(id=>{const p=dpos(f,id);return p[0]>=88&&p[0]<=300&&p[1]>=130&&p[1]<200}).length;
 const shell=f=>dpos(f,'F')[1]<110&&dpos(f,'$')[1]<110?2:1;
+const OPTD={front:'Which defensive front lines up against you on running back plays. Random mixes them. Defensive positions always use their own front.',
+ dir:'Which way the play goes. Random flips plays left or right so you learn both sides.',
+ speed:'How fast players move after the snap. Slow is best while learning a new play.',
+ pre:'Before the snap, answers one quick question: box count, safety shell, or formation strength.',
+ clock:'Gives you 3 or 2 seconds to choose after the play stops. Builds game speed.',
+ blocks:'Shows white lines between blockers and the players they block.',
+ key:'Shows the dashed gold ring on the player to watch. Turn it off to find your key yourself.',
+ sit:'Adds a game situation (score, down, clock) with a decision about it after the rep.',
+ cov:'For coverage reps: pick one coverage to drill, or Mixed for all of them.'};
 const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['sit','Situations',[['off','Off'],['on','On']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
 let opt=Object.assign({cov:'rand',front:'43',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';
 let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
@@ -1962,7 +2053,7 @@ function acc(){
  $('#acc').innerHTML=(rows.length?rows.map(([k,v])=>{const p=Math.round(v.r/v.n*100);return `<div class="ar"><span>${k}</span><div class="ab"><i style="width:${p}%;background:${p>=80?'#7de3a1':p>=50?'#ffd27a':'#ffb4a8'}"></i></div><b>${p}%</b><small>${v.r}/${v.n}</small></div>`}).join(''):'<p>No reps yet.</p>')+(stats.pre.n?`<p>Pre-snap IDs: ${stats.pre.r}/${stats.pre.n} correct</p>`:'')+(stats.sit.n?`<p>Situations: ${stats.sit.r}/${stats.sit.n} correct</p>`:'')+'<p class="sm">Weakest plays are listed first.</p>';
 }
 function optui(){
- $('#optui').innerHTML=OPTS.map(([k,l,vs])=>`<div class="orow"><span>${l}</span><div class="seg" data-o="${k}">${vs.map(([v,n])=>`<button data-v="${v}" aria-pressed="${opt[k]===v}">${n}</button>`).join('')}</div></div>`).join('');
+ $('#optui').innerHTML=OPTS.map(([k,l,vs])=>`<div class="orow"><span>${l}</span><div class="seg" data-o="${k}">${vs.map(([v,n])=>`<button data-v="${v}" aria-pressed="${opt[k]===v}">${n}</button>`).join('')}</div><small class="ohelp">${OPTD[k]||''}</small></div>`).join('');
 }
 $('#optui').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;opt[b.parentNode.dataset.o]=b.dataset.v;store.set('rbOpt',opt);optui();ready()});
 $('#reset').onclick=()=>{stats={right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}};store.set('rbSim',stats);score();acc()};
@@ -2398,17 +2489,50 @@ $('#gq').addEventListener('input',e=>glos(e.target.value));glos('');
 
 /* ---------- Welcome tour ---------- */
 const TOUR=[
-['Welcome to the playbook','Learn how plays work for all 11 players, then train your own position: reads, skills, drills and quizzes. Your progress saves on this device.',''],
-['How a rep works','The gold player is you. The dashed gold ring marks the player to <b>watch</b>. Tap <b>Snap</b>, watch that player, then pick what you\'d do. You\'ll see why it\'s right or wrong.',`<svg viewBox="0 0 300 120" role="img" aria-label="Example: gold circle for you, dashed ring for the player to watch"><rect width="300" height="120" rx="12" fill="#22703f"/><line x1="0" y1="62" x2="300" y2="62" stroke="#9fd0ff" stroke-dasharray="6 5"/><text x="150" y="44" text-anchor="middle" fill="#fff" font-weight="700" font-size="18" font-family="Barlow Condensed,sans-serif">T</text><circle cx="150" cy="38" r="15" fill="none" stroke="#ffd25c" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="110" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="190" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="150" cy="100" r="11" fill="#f5b700" stroke="#fff" stroke-width="2.5"/><text x="172" y="105" fill="#fff" font-size="13" font-family="Barlow,sans-serif">You</text><text x="174" y="32" fill="#ffd25c" font-size="13" font-family="Barlow,sans-serif">Watch</text></svg>`],
-['Pick your position','Choose a position for its own practice reps, role, skills, drills, plan, quiz and videos. Switch anytime from the Menu.',''],
-['Build your football IQ','Plays & reads shows how every play works for the whole team. Coverages, fronts and the Glossary cover the rest. You can replay this tour from the Menu.','']];
+['Welcome to the playbook','Train any position and build football IQ for the whole game. This quick tour shows you around. It takes about a minute, and you can replay it anytime from <b>Menu → How to use</b>.',''],
+['Getting around','<b>Home</b> has two parts: <b>Pick your position</b> for your own training, and <b>Football IQ</b> for how the game works. The <b>Menu</b> button (top right) jumps anywhere; <b>‹ Home</b> (top left) brings you back.',''],
+['Your position\'s tabs','Every position has the same tabs: <b>Practice</b> (the simulator), <b>Role</b>, <b>Skills</b>, <b>Drills</b>, <b>Plan</b> (a week-by-week program), <b>Quiz</b> and <b>Videos</b>.',''],
+['How a rep works','You\'re the solid gold player. The dashed gold ring marks the player to <b>watch</b>. Read your job, tap <b>Snap</b>, watch that player, then pick what you\'d do. You\'ll see the right answer and why.',`<svg viewBox="0 0 300 120" role="img" aria-label="Example: gold circle for you, dashed ring for the player to watch"><rect width="300" height="120" rx="12" fill="#22703f"/><line x1="0" y1="62" x2="300" y2="62" stroke="#9fd0ff" stroke-dasharray="6 5"/><text x="150" y="44" text-anchor="middle" fill="#fff" font-weight="700" font-size="18" font-family="Barlow Condensed,sans-serif">T</text><circle cx="150" cy="38" r="15" fill="none" stroke="#ffd25c" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="110" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="190" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="150" cy="100" r="11" fill="#f5b700" stroke="#fff" stroke-width="2.5"/><text x="172" y="105" fill="#fff" font-size="13" font-family="Barlow,sans-serif">You</text><text x="174" y="32" fill="#ffd25c" font-size="13" font-family="Barlow,sans-serif">Watch</text></svg>`],
+['Make it harder as you improve','Under the field, <b>Options</b> changes the defense, direction, speed, decision clock and game situations. <b>Coverage</b> lets you drill one coverage, like Cover 2, because the defense decides what you see.',''],
+['Ready?','Your scores, plan ticks and settings save on this device. Next, a short walkthrough points at each part of the Practice screen. The full guide is always in <b>Menu → How to use</b>.','']];
 let ti=0;
 function tour(i){ti=i;const [t,d,a]=TOUR[i];$('#tourT').textContent=t;$('#tourD').innerHTML=d;$('#tourA').innerHTML=a;$('#tourDots').innerHTML=TOUR.map((x,j)=>`<i class="${j===i?'on':''}"></i>`).join('');$('#tourStep').textContent=`Step ${i+1} of ${TOUR.length}`;
  $('#tourBack').hidden=i===0;$('#tourNext').hidden=i===TOUR.length-1;$('#tourGo').hidden=$('#tourSkip').hidden=i!==TOUR.length-1;if(i<TOUR.length-1)$('#tourSkip2').hidden=false;else $('#tourSkip2').hidden=true;}
 function openTour(){$('#tour').hidden=false;document.body.style.overflow='hidden';tour(0);setTimeout(()=>$('#tourNext').focus(),30)}
 function closeTour(){$('#tour').hidden=true;document.body.style.overflow='';store.set('rbTour',1)}
 $('#tourNext').onclick=()=>{tour(ti+1);(ti===TOUR.length-1?$('#tourGo'):$('#tourNext')).focus()};$('#tourBack').onclick=()=>tour(ti-1);
-$('#tourSkip').onclick=$('#tourSkip2').onclick=closeTour;$('#tourGo').onclick=()=>{closeTour();go('library')};
+$('#tourSkip').onclick=$('#tourSkip2').onclick=closeTour;$('#tourGo').onclick=()=>{closeTour();startWalk()};
+/* ---------- Help guide + Practice walkthrough ---------- */
+function hopts(){$('#hopts').innerHTML=OPTS.map(([k,l,vs])=>`<dt>${l}</dt><dd>${OPTD[k]||''} <small style="color:var(--mute)">Choices: ${vs.map(v=>v[1]).join(', ')}.</small></dd>`).join('')}
+hopts();
+$('#hTour').onclick=()=>openTour();
+$('#hWalk').onclick=()=>startWalk();
+/* Practice walkthrough: a spotlight that points at each part of the screen */
+const WALK=[
+ ['#hubtabs','Your position\'s tabs','Practice is where you train reads. Role, Skills, Drills, Plan, Quiz and Videos are the other tabs. Swipe the row to see them all.'],
+ ['#pos .pick','1. Pick what to practice','The top row picks a group (like Run game or Coverage calls). The second row picks a play. Mixed shuffles every play in the group.'],
+ ['#phead','2. Read this first','The play name, the defense or coverage call, <b>Watch</b> (your key) and <b>Your job</b>. Read it before every snap.'],
+ ['#field','3. Find yourself','You\'re the solid gold player. The dashed gold ring is the player to watch. Circles are offense; letters are defense.'],
+ ['#stage','4. Snap and decide','Tap <b>Snap</b>, watch your key, then pick what you\'d do. You\'ll see the right answer and why, then tap <b>Next rep</b>.'],
+ ['#pos .score','5. Your score','Correct answers, total reps and your current streak.'],
+ ['#pos .optbox','6. Options: make it harder','Tap <b>Options</b> to change the defense, direction, speed, pre-snap questions, decision clock, situations and coverage. Each setting has a short explanation under it.',1],
+ ['#pos .accbox','7. Find your weak spots','Accuracy by play shows your success rate on every play, so you know what to rep next.'],
+ ['#menubtn','8. Go anywhere','The Menu lists every position and section, plus Text size and How to use (this guide) anytime.']];
+let wi=0;
+function startWalk(){const p=POS[curHub]&&POS[curHub].ready?curHub:'rb';TABI['hub'+p]=0;store.set('rbWalk',1);if(location.hash.slice(1)!==p)go(p);setTimeout(()=>{$('#walk').hidden=false;walk(0)},350)}
+function endWalk(){$('#walk').hidden=true;const ob=document.querySelector('#pos .optbox');if(ob)ob.open=false;window.removeEventListener('resize',wpos);window.removeEventListener('scroll',wpos)}
+function wpos(){const s=WALK[wi],el=document.querySelector(s[0]);if(!el)return;const r=el.getBoundingClientRect(),pad=6,sp=$('#wspot'),tb=$('#wbox');
+ sp.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${Math.min(r.height+pad*2,innerHeight-20)}px`;
+ if(innerWidth>700){tb.style.margin='0';tb.style.right='auto';tb.style.left=Math.min(Math.max(12,r.left),innerWidth-tb.offsetWidth-12)+'px'}else{tb.style.margin='';tb.style.right='';tb.style.left=''}
+ const below=r.bottom+12+tb.offsetHeight<innerHeight;tb.style.top=(below?Math.min(r.bottom+12,innerHeight-tb.offsetHeight-8):Math.max(8,r.top-12-tb.offsetHeight))+'px'}
+function walk(i){wi=i;const [sel,t,d,open]=WALK[i],el=document.querySelector(sel);
+ const ob=document.querySelector('#pos .optbox');if(ob)ob.open=!!open;
+ $('#wT').textContent=t;$('#wD').innerHTML=d;$('#wStep').textContent=`${i+1} of ${WALK.length}`;$('#wBack').hidden=i===0;$('#wNext').textContent=i===WALK.length-1?'Done':'Next';
+ if(el){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-180)window.scrollTo(0,scrollY+r.top-90)}
+ requestAnimationFrame(()=>requestAnimationFrame(wpos));window.addEventListener('resize',wpos);window.addEventListener('scroll',wpos,{passive:true});$('#wNext').focus()}
+$('#wNext').onclick=()=>wi===WALK.length-1?endWalk():walk(wi+1);$('#wBack').onclick=()=>walk(wi-1);$('#wSkip').onclick=endWalk;
+$('#walk').addEventListener('keydown',e=>{if(e.key==='Escape')endWalk()});
+
 $('#tour').addEventListener('keydown',e=>{if(e.key==='Escape')closeTour();if(e.key==='Tab'){const f=[...$('#tour').querySelectorAll('button:not([hidden])')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 /* text size */
 const setLg=v=>{document.documentElement.classList.toggle('lg',v);store.set('rbLg',v);const b=$('#lgbtn');if(b)b.textContent=v?'Text size: large':'Text size: standard'};
@@ -2652,6 +2776,7 @@ function hub(p){
   cvR(p);V.sys=Object.keys(SYS).find(k=>SYS[k].pos===p);V.i=0;vload();
  }
  tabs($('#hubtabs'),panels.filter(x=>!x.dataset.off),'hub'+p);
+ if(P0.ready&&store.get('rbTour',0)&&!store.get('rbWalk',0)&&(TABI['hub'+p]||0)===0){store.set('rbWalk',1);setTimeout(()=>{$('#walk').hidden=false;walk(0)},450)}
  if(!P0.ready)panels.filter(x=>x.dataset.off).forEach(x=>x.hidden=true);
 }
 let PEND=null;
@@ -2745,17 +2870,17 @@ const PGRP=[['Offense',['qb','rb','wr','te','ol']],['Defense',['dl','lb','cb','s
 function home(){
  const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';
  $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>accuracy</span></div><div><b>${Object.keys(stats.by||{}).length}</b><span>plays tried</span></div>`;
- $('#hgroups').innerHTML=`<div class="homecap"><h1>Playbook</h1><p>Build football IQ, then train your position.</p><button class="how" id="howbtn">New here? See how it works ›</button></div>
+ $('#hgroups').innerHTML=`<div class="homecap"><h1>Playbook</h1><p>Build football IQ, then train your position.</p><button class="how" id="howbtn">New here? Take the tour ›</button> <a class="how" href="#help">How to use ›</a></div>
  <div class="grp"><h3>Pick your position</h3></div>`+PGRP.map(([g,L])=>`<div class="pgrp"><h4>${g}</h4><div class="pgrid">${L.map(k=>`<a class="ptile${POS[k].ready?'':' soonp'}" href="#${k}"><b>${POS[k].a}</b><span>${POS[k].n}</span>${POS[k].ready?'':'<i>Coming soon</i>'}</a>`).join('')}</div></div>`).join('')+
  `<div class="grp"><h3>Football IQ: for every position</h3><div class="tiles">${VIEWS.map(([id,t,,d,m])=>`<a class="tile" href="#${id}"><b>${t}</b><span>${d}</span><small>${m()}</small></a>`).join('')}</div></div>`;
 }
 VIEWS.forEach(([id],i)=>{const sec=$('#'+id);if(!sec)return;const nx=VIEWS[i+1];const d=document.createElement('div');d.className='wrap nextnav';d.innerHTML=`<a href="#home">‹ Home</a>${nx?`<a href="#${nx[0]}">Next: ${nx[1]} ›</a>`:''}`;sec.appendChild(d)});
 function route(){
  let h=location.hash.slice(1);if(h==='simulator')h='rb';if(h==='dsim')h='lb';
- const isPos=!!POS[h],id=isPos?'pos':(VIEWS.some(v=>v[0]===h)?h:'home');
+ const isPos=!!POS[h],id=isPos?'pos':h==='help'?'help':(VIEWS.some(v=>v[0]===h)?h:'home');
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
  document.querySelector('.bar').hidden=id==='home';
- $('#bartitle').textContent=id==='home'?'Playbook':isPos?POS[h].n:VIEWS.find(v=>v[0]===id)[1];
+ $('#bartitle').textContent=id==='home'?'Playbook':id==='help'?'How to use':isPos?POS[h].n:VIEWS.find(v=>v[0]===id)[1];
  if(id==='home')home();
  if(isPos)hub(h);
  if(typeof vstop==='function'&&V.running&&!isPos)vstop();
@@ -2765,7 +2890,7 @@ function menu(open){$('#menu').hidden=!open;$('#menubtn').setAttribute('aria-exp
 $('#menubtn').onclick=()=>menu(true);$('#menuclose').onclick=()=>menu(false);$('#mlist').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 $('#hgroups').addEventListener('click',e=>{if(e.target.closest('#howbtn'))openTour()});
-$('#tourbtn').onclick=()=>{menu(false);openTour()};$('#lgbtn').onclick=()=>setLg(!document.documentElement.classList.contains('lg'));setLg(!!store.get('rbLg',false));
+$('#tourbtn').onclick=()=>{menu(false);openTour()};$('#helpbtn').onclick=()=>{menu(false);go('help')};$('#lgbtn').onclick=()=>setLg(!document.documentElement.classList.contains('lg'));setLg(!!store.get('rbLg',false));
 function go(id){if(location.hash.slice(1)===id)route();else location.hash=id}
 addEventListener('hashchange',route);route();
 if(!store.get('rbTour',0))openTour();
