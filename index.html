@@ -356,7 +356,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 <dt>Coverages</dt><dd>Man vs zone and each coverage, with a diagram, weak spots and what beats it.</dd>
 <dt>Fronts & fits</dt><dd>Defensive fronts and run fits. <b>Try it</b> sets that front in the simulator.</dd>
 <dt>Formations, Gaps & reads, Glossary</dt><dd>Reference pages. Use the Glossary whenever a word is new.</dd>
-<dt>Situational football</dt><dd>Scoreboard decisions by category: red zone, two-minute, 3rd and 4th down, backed up, points after touchdowns and the clock.</dd>
+<dt>Situational football</dt><dd>Scoreboard decisions by category: red zone, two-minute, 3rd and 4th down, backed up, points after touchdowns and the clock, plus a tab for each position group.</dd>
 <dt>IQ quiz</dt><dd>Mixed questions from every part of the game.</dd>
 </dl></details>
 
@@ -949,7 +949,7 @@ const SIT=[
 {sb:['Q4 1:30','Up 6','3rd & 3','Own 40','Opp TOs: 3'],q:'You break past the first-down marker with open field ahead.',o:['Score as fast as you can','Get the first down, then go down in bounds','Step out of bounds safely'],a:1,w:'A first down can let your offense run out the clock, while a quick score gives them the ball back with time. Coaches differ here, so know your coach\'s call before the game. The usual default: get the first down, stay in bounds, protect the ball.'},
 {sb:['Q4 0:55','Down 2','2nd & 4','Opp 38','Your TOs: 1'],q:'A draw goes for 6 up the middle and you\'re about to be wrapped up.',o:['Fight in the pile for an extra yard','Go down, get up fast, hustle back to the line','Try to pitch the ball to a teammate'],a:1,w:'In the two-minute drill, every second in a pile costs you. Take the 6, get down, and sprint back so the offense can line up or spike it.'},
 {sb:['Q1 6:00','Tied','3rd & 12','Own 25','—'],q:'You catch a check-down at 4 yards with a linebacker closing.',o:['Dance to make him miss','Turn upfield right away and finish forward','Reverse field for space'],a:1,w:'Check-downs on 3rd & long rarely convert, but every yard helps the punt and field position. Catch, turn upfield and fall forward. Dancing backward loses yards.'},
-{sb:['Q3 4:10','Down 3','2nd & goal','Opp 2','—'],q:'You\'re stopped just short of the goal line, still on your feet, ball in your outside arm.',o:['Reach the ball out with one hand','Keep both hands on it and drive your legs','Pitch it to a teammate'],a:1,w:'Stretching the ball out with one hand is how goal-line fumbles happen. Cover it and keep driving; you get another down. If her coach teaches the reach, use it only when you\'re clearly at the plane and not surrounded.'}
+{sb:['Q3 4:10','Down 3','2nd & goal','Opp 2','—'],q:'You\'re stopped just short of the goal line, still on your feet, ball in your outside arm.',o:['Reach the ball out with one hand','Keep both hands on it and drive your legs','Pitch it to a teammate'],a:1,w:'Stretching the ball out with one hand is how goal-line fumbles happen. Cover it and keep driving; you get another down. If your coach teaches the reach, use it only when you\'re clearly at the plane and not surrounded.'}
 ];
 /* ---------- Defense: plays for OLB, corner, safety ---------- */
 const PASSO={QB:[[180,246]],LT:[[120,218]],LG:[[150,216]],C:[[180,216]],RG:[[210,216]],RT:[[240,218]],E1:[[104,222]],T1:[[160,212]],T2:[[214,212]],E2:[[282,214]],WR1:[[30,120]]};
@@ -2220,9 +2220,9 @@ const Mm=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,v.map(Mp)])
 const dpos=(f,id)=>FR[f].p[id]||BASE[id];
 const boxN=f=>DIDS.filter(id=>{const p=dpos(f,id);return p[0]>=88&&p[0]<=300&&p[1]>=130&&p[1]<200}).length;
 const shell=f=>dpos(f,'F')[1]<110&&dpos(f,'$')[1]<110?2:1;
-const LEVELS={beg:{n:'Beginner',d:'Slow speed, plays always go right, no clock or extra questions. Best for learning a new play.',v:{speed:'1.6',dir:'R',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off'}},
- game:{n:'Game ready',d:'Normal speed, either direction, pre-snap questions, game situations and a 3-second clock.',v:{speed:'1',dir:'X',pre:'on',clock:'3',blocks:'on',key:'on',sit:'on'}},
- exp:{n:'Expert',d:'Fast, 2-second clock, no key ring and no blocking lines: find everything yourself, like a game.',v:{speed:'0.6',dir:'X',pre:'on',clock:'2',blocks:'off',key:'off',sit:'on'}}};
+const LEVELS={beg:{n:'Beginner',d:'Slow speed, plays always go right, no clock or extra questions. Best for learning a new play.',v:{speed:'1.6',dir:'R',pre:'off',clock:'off',blocks:'on',key:'on'}},
+ game:{n:'Game ready',d:'Normal speed, either direction, pre-snap questions and a 3-second clock.',v:{speed:'1',dir:'X',pre:'on',clock:'3',blocks:'on',key:'on'}},
+ exp:{n:'Expert',d:'Fast, 2-second clock, no key ring and no blocking lines: find everything yourself, like a game.',v:{speed:'0.6',dir:'X',pre:'on',clock:'2',blocks:'off',key:'off'}}};
 function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const OPTD={front:'Which defensive front lines up against you on running back plays. Random mixes them. Defensive positions always use their own front.',
  dir:'Which way the play goes. Random flips plays left or right so you learn both sides.',
@@ -2231,10 +2231,9 @@ const OPTD={front:'Which defensive front lines up against you on running back pl
  clock:'Gives you 3 or 2 seconds to choose after the play stops. Builds game speed.',
  blocks:'Shows white lines between blockers and the players they block.',
  key:'Shows the dashed gold ring on the player to watch. Turn it off to find your key yourself.',
- sit:'Adds a game situation (score, down, clock) with a decision about it after the rep.',
  cov:'For coverage reps: pick one coverage to drill, or Mixed for all of them.'};
-const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['sit','Situations',[['off','Off'],['on','On']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
-let opt=Object.assign({cov:'rand',front:'43',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';
+const OPTS=[['front','Defense',[['43','4-3 Over'],['34','3-4'],['nk','Nickel'],['bear','Bear'],['pr','Pressure'],['rand','Random']]],['dir','Direction',[['R','Right'],['L','Left'],['X','Random']]],['speed','Speed',[['1.6','Slow'],['1','Normal'],['0.6','Fast']]],['pre','Pre-snap ID',[['on','On'],['off','Off']]],['clock','Decision clock',[['off','Off'],['3','3 sec'],['2','2 sec']]],['blocks','Blocking lines',[['on','On'],['off','Off']]],['key','Key ring',[['on','On'],['off','Off']]],['cov','Coverage (pass plays)',[['rand','Mixed'],['c0','Cover 0'],['c1','Cover 1'],['c2','Cover 2'],['c3','Cover 3'],['c4','Cover 4'],['t2','Tampa 2']]]];
+let opt=Object.assign({sit:'off',cov:'rand',front:'43',dir:'R',speed:'1',pre:'off',clock:'off',blocks:'on',key:'on',sit:'off',coach:'off'},store.get('rbOpt',{}));opt.coach='off';opt.sit='off';
 let rev=false,pI=0;
 let curPos=store.get('rbPos','rb'),sys=null,cur=0,sc=null,P=null,pos={},els={},busy=false,timer=null,pick=null,SI=null,stats=Object.assign({right:0,reps:0,streak:0,by:{},pre:{r:0,n:0},sit:{r:0,n:0}},store.get('rbSim',{})),deck={};
 const firstSys=p=>Object.keys(SYS).find(k=>SYS[k].pos===p);
@@ -2840,7 +2839,7 @@ const TOUR=[
 ['Getting around','<b>Home</b> has two parts: <b>Pick your position</b> for your own training, and <b>Football IQ</b> for how the game works. The <b>Menu</b> button (top right) jumps anywhere; <b>‹ Home</b> (top left) brings you back.',''],
 ['Your position\'s tabs','Every position has the same tabs: <b>Practice</b> (the simulator), <b>Role</b>, <b>Skills</b>, <b>Drills</b>, <b>Plan</b> (a week-by-week program), <b>Quiz</b> and <b>Videos</b>.',''],
 ['How a rep works','You\'re the solid gold player. The dashed gold ring marks the player to <b>watch</b>. Read your job, tap <b>Snap</b>, watch that player, then pick what you\'d do. You\'ll see the right answer and why.',`<svg viewBox="0 0 300 120" role="img" aria-label="Example: gold circle for you, dashed ring for the player to watch"><rect width="300" height="120" rx="12" fill="#22703f"/><line x1="0" y1="62" x2="300" y2="62" stroke="#9fd0ff" stroke-dasharray="6 5"/><text x="150" y="44" text-anchor="middle" fill="#fff" font-weight="700" font-size="18" font-family="Barlow Condensed,sans-serif">T</text><circle cx="150" cy="38" r="15" fill="none" stroke="#f0dfa0" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="110" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="190" cy="74" r="9" fill="#22703f" stroke="#fff" stroke-width="2.5"/><circle cx="150" cy="100" r="11" fill="#d4af37" stroke="#fff" stroke-width="2.5"/><text x="172" y="105" fill="#fff" font-size="13" font-family="Barlow,sans-serif">You</text><text x="174" y="32" fill="#f0dfa0" font-size="13" font-family="Barlow,sans-serif">Watch</text></svg>`],
-['Make it harder as you improve','Under the field, <b>Level</b> sets everything at once: Beginner, Game ready or Expert. <b>Options</b> fine-tunes it: it changes the defense, direction, speed, decision clock and game situations. <b>Coverage</b> lets you drill one coverage, like Cover 2, because the defense decides what you see.',''],
+['Make it harder as you improve','Under the field, <b>Level</b> sets everything at once: Beginner, Game ready or Expert. <b>Options</b> fine-tunes it: it changes the defense, direction, speed and decision clock. <b>Coverage</b> lets you drill one coverage, like Cover 2, because the defense decides what you see.',''],
 ['Ready?','Your scores, plan ticks and settings save on this device. Next, a short walkthrough points at each part of the Practice screen. The full guide is always in <b>Menu → How to use</b>.','']];
 let ti=0;
 function tour(i){ti=i;const [t,d,a]=TOUR[i];$('#tourT').textContent=t;$('#tourD').innerHTML=d;$('#tourA').innerHTML=a;$('#tourDots').innerHTML=TOUR.map((x,j)=>`<i class="${j===i?'on':''}"></i>`).join('');$('#tourStep').textContent=`Step ${i+1} of ${TOUR.length}`;
@@ -2863,7 +2862,7 @@ const WALK=[
  ['#stage','4. Snap and decide','Tap <b>Snap</b>, watch your key, then pick what you\'d do. You\'ll see the right answer and why, then tap <b>Next rep</b>.'],
  ['#pos .score','5. Your score','Correct answers, total reps and your current streak. <b>Review my misses</b>, just below, replays only the looks you got wrong. Stuck during a rep? Tap <b>Hint</b>.'],
  ['#pos .lvl','6. Pick your level','<b>Beginner</b>, <b>Game ready</b> or <b>Expert</b> sets every option at once. Start with Beginner.'],
- ['#pos .optbox','7. Fine-tune with Options','Tap <b>Options</b> to change the defense, direction, speed, pre-snap questions, decision clock, situations and coverage. Each setting has a short explanation under it.',1],
+ ['#pos .optbox','7. Fine-tune with Options','Tap <b>Options</b> to change the defense, direction, speed, pre-snap questions, decision clock and coverage. Each setting has a short explanation under it.',1],
  ['#pos .accbox','8. Find your weak spots','Accuracy by play shows your success rate on every play, so you know what to rep next.'],
  ['#menubtn','9. Go anywhere','The Menu lists every position and section, plus Text size, How to use and Back up progress. Underlined words anywhere are glossary terms: tap one for a definition.']];
 let wi=0;
@@ -3271,6 +3270,9 @@ const SF={
  {sb:['Q4 1:40','Up 3','1st & 10','Opp 30','Opp TOs: 0'],q:'Offense: why might you not score right away?',o:['You might want to kneel or run to burn clock; a quick score gives them time to answer','Scoring is always bad','The rules say so'],a:0,w:'If they can\'t stop the clock, three kneels could end the game. Scoring quickly gives them the ball and time.'},
  {sb:['Q2 0:30','Tied','3rd & 3','Own 25','Your TOs: 3'],q:'Is a deep throw worth the risk?',o:['Yes, always','Only a safe one; an interception here gives them a cheap field goal','Never throw before halftime'],a:1,w:'A turnover at your own 25 hands them points. Take a calculated shot only if it\'s safe.'},
  {sb:['Q4 3:00','Down 10','—','Defense','Your TOs: 3'],q:'When do you use your timeouts on defense?',o:['Save them for the next possession','Use them right after their plays to stop the clock and get the ball back','Never use them'],a:1,w:'Down two scores, you need the ball back with time left. Use timeouts after their runs to save as much clock as possible.'}]};
+const SFP=[['For quarterbacks','qb'],['For running backs','rb'],['For receivers','wr'],['For tight ends','te'],['For linemen','ol']];
+for(const [n,k] of SFP)if(SITS&&SITS[k])SF[n]=SITS[k].filter(x=>x.sb[3]!=='Opp 2'||k!=='rb');
+SF['For defenders']=DSIT;
 let sfc=Object.keys(SF)[0],sfi=0,sfs=0;
 function sfTabs(){$('#sftabs').innerHTML=Object.keys(SF).map(k=>`<button aria-pressed="${k===sfc}" data-c="${k}">${k}</button>`).join('')}
 function sfDraw(){const L=SF[sfc],b=$('#sfbox');
