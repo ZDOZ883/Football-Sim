@@ -580,9 +580,10 @@ button:hover{border-color:#3a414d}
 .homehero{display:none}
 </style>
 <style id="a11y">
+#bartitle{line-height:1.35;padding:2px 0 3px}
 .brand{display:flex;align-items:center;gap:14px;margin:6px 0 4px}.brand .crown{width:64px;height:auto}.brand .word{width:120px;height:auto}
 .barlogo{width:26px;height:auto;margin-right:8px;vertical-align:middle}
-.homecap h1{background:linear-gradient(180deg,#f0dfa0,#d4af37 55%,#a88424);-webkit-background-clip:text;background-clip:text;color:transparent}
+.homecap h1{line-height:1.2;padding-bottom:.14em;margin-bottom:0;background:linear-gradient(180deg,#f0dfa0,#d4af37 55%,#a88424);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 .gl{all:unset;cursor:pointer;color:inherit;border-bottom:1.5px dotted #d4af37}.gl:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
 .glpop{position:fixed;z-index:70;max-width:320px;background:#17191f;border:1px solid #d4af37;border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.glpop p{margin:6px 0 10px;line-height:1.45}
@@ -3295,7 +3296,7 @@ const PGRP=[['Offense',['qb','rb','wr','te','ol']],['Defense',['dl','lb','cb','s
 function home(){
  const pct=stats.reps?Math.round(stats.right/stats.reps*100)+'%':'–';
  $('#hstats').innerHTML=`<div><b>${stats.reps}</b><span>reads made</span></div><div><b>${pct}</b><span>accuracy</span></div><div><b>${Object.keys(stats.by||{}).length}</b><span>plays tried</span></div>`;
- $('#hgroups').innerHTML=`<div class="homecap"><div class="brand"><img class="crown" src="${LOGO.crown}" alt=""><img class="word" src="${LOGO.word}" alt="Los Angeles Legends"></div><h1>Legends Football IQ</h1><p>Concept simulator: learn how plays work, then train your position.</p>${contHTML()}<button class="how" id="howbtn">New here? Take the tour ›</button> <a class="how" href="#help">How to use ›</a></div>
+ $('#hgroups').innerHTML=`<div class="homecap"><div class="brand"><img class="crown" src="${LOGO.crown}" alt="Los Angeles Legends crown"></div><h1>Legends Football IQ</h1><p>Concept simulator: learn how plays work, then train your position.</p>${contHTML()}<button class="how" id="howbtn">New here? Take the tour ›</button> <a class="how" href="#help">How to use ›</a></div>
  <div class="grp"><h3>Pick your position</h3></div>`+PGRP.map(([g,L])=>`<div class="pgrp"><h4>${g}</h4><div class="pgrid">${L.map(k=>`<a class="ptile${POS[k].ready?'':' soonp'}" href="#${k}"><b>${POS[k].a}</b><span>${POS[k].n}</span>${POS[k].ready?'':'<i>Coming soon</i>'}</a>`).join('')}</div></div>`).join('')+
  `<div class="grp"><h3>Football IQ: for every position</h3><div class="tiles">${VIEWS.map(([id,t,,d,m])=>`<a class="tile" href="#${id}"><b>${t}</b><span>${d}</span><small>${m()}</small></a>`).join('')}</div></div>`;
 }
